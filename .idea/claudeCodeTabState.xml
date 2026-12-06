@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ClaudeCodeTabState">
+    <option name="tabSessions">
+      <map>
+        <entry key="0">
+          <value>
+            <TabSessionState>
+              <option name="projectPath" value="$PROJECT_DIR$" />
+              <option name="provider" value="codex" />
+              <option name="sessionId" value="01a2455c-8bc4-7842-b7e2-c6a6663ad3b2" />
+              <option name="cwd" value="$PROJECT_DIR$" />
+              <option name="model" value="gpt-6.2-sol" />
+              <option name="permissionMode" value="default" />
+              <option name="claudeSupplierId" value="__session_supplier_unavailable__" />
+              <option name="codexSupplierId" value="__codex_cli_login__" />
+              <option name="ompApprovalMode" value="" />
+              <option name="reviewTargetId" value="2fe35ef1-8edc-44f8-a470-5b3751a9afe7" />
+            </TabSessionState>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>
