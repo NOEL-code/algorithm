@@ -1,57 +1,58 @@
-# Python 사용자용 Java 알고리즘 연습
+# Java 알고리즘 풀이
 
-이 폴더의 Java 파일 222개는 기본 문법으로 읽고 따라 쓸 수 있도록 정리했습니다.
+`python/` 아래의 Python 파일 272개를 같은 하위 디렉토리의 Java 파일로 옮겼습니다. 백준 문제는 `Boj_문제번호.java`와 `public class Boj_문제번호` 형식을 사용합니다. 각 파일 첫 줄에서 Python 원본 경로를 확인할 수 있습니다.
 
-- `백준/`: Python 풀이에 대응하는 Java 파일 213개. 각 파일을 단독으로 실행합니다.
-- `library/coding_test/`: BFS, DFS, 이분 탐색 등 기본 구현 예제 9개.
+모든 풀이에서 `BufferedReader`로 입력받고 `StringBuilder`에 결과를 모아 `BufferedWriter`로 출력합니다. 공백 구분 입력에는 `StringTokenizer`를 사용합니다. 필요한 도우미는 각 파일 안에 있으므로 별도 공통 라이브러리 없이 파일 하나만 제출할 수 있습니다. 큰 합·거리에는 `long`, 하노이·큰 피보나치 수에는 `BigInteger`를 사용합니다.
 
-## 코드에서 사용하는 기준
+## 실행
 
-입력은 표준 `Scanner`를 직접 사용합니다. 배열도 `for`문 안에서 하나씩 읽습니다. 입력용 사용자 정의 클래스나 배열 입력 함수를 따로 만들지 않습니다.
-
-```java
-Scanner scanner = new Scanner(System.in);
-int n = scanner.nextInt();
-int[] numbers = new int[n];
-
-for (int i = 0; i < n; i++) {
-    numbers[i] = scanner.nextInt();
-}
-```
-
-`Scanner`를 사용하려면 파일 위에 `import java.util.Scanner;`를 적습니다. Python의 `int(input())`와 달리 `nextInt()`는 공백이나 줄바꿈으로 나뉜 정수 하나를 읽습니다.
-
-반복문과 조건문에는 항상 `{ }`를 씁니다. 변수 선언은 한 줄에 하나씩 적습니다. 삼항식·람다식·스트림 대신 `if/else`와 일반 반복문을 쓰며, `values[index++]`처럼 여러 동작을 섞지 않습니다.
-
-```java
-values[index] = number;
-index++;
-```
-
-## 자주 보는 Python과 Java 표현
-
-| Python | Java | 의미 |
-| --- | --- | --- |
-| `len(values)` | `values.length` | 배열의 길이 |
-| `len(items)` | `items.size()` | List·Set·Map의 크기 |
-| `values[i]` | `values[i]` | 배열의 i번째 값 |
-| `items[i]` | `items.get(i)` | List의 i번째 값 |
-| `items.append(value)` | `items.add(value)` | List 끝에 추가 |
-| `for value in values:` | `for (int value : values) { ... }` | 원소를 하나씩 읽는 기본 반복문 |
-| `def bfs(...):` | `static void bfs(...) { ... }` | 값을 반환하지 않는 메서드 |
-| `True`, `False`, `None` | `true`, `false`, `null` | 참, 거짓, 값 없음 |
-
-숫자 배열은 `int[]`, 좌표 두 개는 `int[] position = {row, col};`로 표현할 수 있습니다. 그래프 탐색에서 큐에 넣는 좌표도 이런 배열입니다. `Queue`, `ArrayDeque`, `ArrayList`는 직접 구현한 입력 도구가 아니라 Java 표준 자료구조입니다.
-
-정렬 기준이 여러 개인 문제는 `Comparator` 클래스로 비교 순서를 적습니다. `compare(first, second)`가 음수이면 `first`가 먼저, 양수이면 `second`가 먼저입니다.
-
-## 실행과 검증
-
-백준 풀이의 실행·제출 방법은 [백준 안내](백준/README.md), 알고리즘 예제는 [기본 구현 안내](library/coding_test/README.md)를 참고하세요.
+JDK 17 이상이 필요합니다. 저장소 루트에서 다음과 같이 실행합니다.
 
 ```bash
-bash java/백준/run.sh "그래프/BFS/1012 유기농 배추.java" < input.txt
-python3 java/백준/verify.py
+bash java/run.sh "백준/수학/Boj_1193.java" < input.txt
+bash java/run.sh "library/coding_test/bfs.java"
 ```
 
-학습용 입력은 `Scanner`로 통일했습니다. 입력이 매우 많을 때의 실행 속도는 별도 문제이므로, 실제 제출에서 시간 제한에 걸리면 `BufferedReader`와 `StringTokenizer`를 직접 사용하는 입력 방식을 적용할 수 있습니다.
+IntelliJ에서는 저장소 루트나 `java/` 폴더를 열 수 있습니다. 패키지는 `java/` 아래의 폴더 구조를 따릅니다. 공백·쉼표·하이픈이 들어간 폴더는 IntelliJ에서 밑줄이 들어간 패키지 접두사를 지정합니다. 예를 들어 `백준/자료구조/덱, 큐`의 패키지는 `백준.자료구조.덱_큐`입니다. 14888번은 각각 `백준.백트래킹`과 `백준.부르트_포스` 패키지에 있습니다.
+
+백준에 제출할 때는 클래스명을 `Main`으로 바꾸고, `package` 선언이 있으면 지웁니다.
+
+직접 컴파일하고 실행하는 예시는 다음과 같습니다.
+
+```bash
+mkdir -p /tmp/algorithm-java-example
+javac --release 17 -encoding UTF-8 -d /tmp/algorithm-java-example "java/백준/수학/Boj_1193.java"
+java -cp /tmp/algorithm-java-example 백준.수학.Boj_1193 < input.txt
+```
+
+## 옮기면서 보완한 부분
+
+원본 중 빈 파일·미완성 코드·실행 오류가 있는 파일은 식별 가능한 문제의 의도에 맞춰 완성했습니다. 대표적인 변경은 다음과 같습니다.
+
+| 경로 또는 문제 | 보완 내용 |
+|---|---|
+| `수학/10830`, `백트래킹/16987`, `그래프/BFS/12851` | 비어 있던 행렬 제곱·계란 치기·최단 경로 개수 풀이 구현 |
+| `그래프/1043`, `투포인터/1027`, `부르트 포스/14888` | 미완성 풀이 완성 |
+| `투포인터/trie` | 비어 있던 파일에 삽입·단어 검색·접두사 검색과 실행 예제 추가 |
+| `집합과 맵/Union_find/1976` | 인접 행렬 및 여행 계획 입력에 맞게 구현 |
+| `그래프/BFS/2206`, `16953`, `2178` | 상태 배열·큐·거리 및 시작점 방문 처리 보완 |
+| `그래프/BFS/11724`, `부르트 포스/19532` | 연속된 두 풀이가 입력을 두 번 읽던 부분을 단일 풀이로 정리 |
+| `재귀/2448` | 원본의 사각형 별 패턴을 파일명에 해당하는 2448 삼각형 패턴으로 수정 |
+| `library` | 이진 탐색·정렬의 반환 누락, 경계 처리, 힙 빈 상태 처리 보완 |
+| `이코테` | 잘못된 자료형·대입·함수 인자·DP 초기화·그래프 갱신 등을 보완하고 연습 버전별 경로 유지 |
+
+Java 파일명에는 듣보잡 1764번, 스택 2 28278번, 상근이의 여행 9372번을 사용합니다.
+
+`pratice.java`는 원본의 solved.ac 학교 순위 조회 스크립트입니다. JDK의 HTTP 클라이언트와 파일 내부의 JSON 파서를 사용합니다. 실행하면 원본과 같이 외부 API에 요청하므로 일반 문제 풀이와 구분해서 실행하세요.
+
+`python/pratice.js`는 원래부터 JavaScript인 보조 파일이어서 `java/pratice.js`에 원문을 복사해 보관했습니다. Python 소스 272개의 Java 변환 대상에는 포함하지 않습니다. `library/coding_test/README.md`는 Java 사용법에 맞게 옮겼습니다.
+
+## 검증
+
+```bash
+python3 scripts/check_java_migration.py
+```
+
+이 명령은 Python 원본과의 대응 관계와 입출력 도구를 확인하고, 전체 Java 소스를 JDK 17 기준으로 한 번에 컴파일합니다. 이어서 `tests/java_migration_cases.json`의 입력·출력 사례를 실행합니다. 크롤러는 외부 통신 없이 티어 변환과 JSON 파서를 검사합니다.
+
+컴파일과 로컬 사례 검증은 백준 전체 테스트 통과를 의미하지 않습니다.

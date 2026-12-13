@@ -1,36 +1,67 @@
 // 원본: python/백준/자료구조/덱, 큐/대관람차.py
-// 각 파일을 Main.java로 복사하여 단독 컴파일하거나 run.sh로 실행하세요.
-// 변환 참고: 문제 번호와 입력 규격이 없는 연습 코드입니다. 원본의 고정 데이터 [2, 3, 1, 5]를
-// 유지했습니다.
-import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Deque;
-import java.util.List;
 
-public class Main {
-    public static void main(String[] args) {
-        StringBuilder out = new StringBuilder();
-        int capacity = 4;
-        Deque<Integer> waiting = new ArrayDeque<>(Arrays.asList(3, 1, 5));
-        List<Integer> wheel = new ArrayList<>(Arrays.asList(2, 0, 0, 0));
-        int elapsed = 0;
-        while (!wheel.isEmpty()) {
-            elapsed++;
-            for (int i = 0; i < wheel.size(); i++) {
-                wheel.set(i, wheel.get(i) - 1);
+package 백준.자료구조.덱_큐;
+
+import java.io.*;
+import java.util.*;
+
+class FerrisWheel {
+    static final Input in = new Input();
+    static final StringBuilder out = new StringBuilder();
+
+    public static void main(String[] args) throws Exception {
+        solve();
+        BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(System.out));
+        writer.write(out.toString());
+        writer.flush();
+    }
+
+    static void println(Object value) {
+        out.append(value).append('\n');
+    }
+
+    static class Input {
+        final BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
+        StringTokenizer tokens;
+
+        String next() throws IOException {
+            while (tokens == null || !tokens.hasMoreTokens()) {
+                String line = reader.readLine();
+                if (line == null) return null;
+                tokens = new StringTokenizer(line);
             }
-            if (wheel.get(0) <= 0) {
-                wheel.remove(0);
-            }
-            if (!waiting.isEmpty() && wheel.size() < capacity) {
-                wheel.add(waiting.removeFirst());
-            }
-            if (!wheel.isEmpty()) {
-                wheel.add(wheel.remove(0));
-            }
+            return tokens.nextToken();
         }
-        out.append(elapsed);
-        System.out.print(out);
+
+        int nextInt() throws IOException {
+            return Integer.parseInt(next());
+        }
+
+        long nextLong() throws IOException {
+            return Long.parseLong(next());
+        }
+
+        String line() throws IOException {
+            tokens = null;
+            return reader.readLine();
+        }
+    }
+
+    static void solve() throws Exception {
+        int roomSize = 4;
+        int[] people = {2, 3, 1, 5};
+        ArrayDeque<Integer> q = new ArrayDeque<>();
+        q.add(people[0]);
+        for (int i = 1; i < roomSize; i++) q.add(0);
+        int next = 1, time = 0;
+        while (!q.isEmpty()) {
+            time++;
+            int size = q.size();
+            for (int i = 0; i < size; i++) q.addLast(q.removeFirst() - 1);
+            if (q.peekFirst() <= 0) q.removeFirst();
+            if (next < people.length && q.size() < roomSize) q.addLast(people[next++]);
+            if (!q.isEmpty()) q.addLast(q.removeFirst());
+        }
+        println(time);
     }
 }

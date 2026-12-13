@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="VcsDirectoryMappings">
+<<<<<<<< HEAD:.idea/vcs.xml
+    <mapping directory="" vcs="Git" />
+========
+    <mapping directory="$PROJECT_DIR$/.." vcs="Git" />
+>>>>>>>> 632a53d2a2fbf4fd395c6394157dee8135dad0f4:java/.idea/vcs.xml
+  </component>
+</project>
