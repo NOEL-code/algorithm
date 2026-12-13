@@ -1,66 +1,91 @@
-import java.util.Arrays;
-import java.util.Comparator;
-import java.util.PriorityQueue;
+// 원본: python/library/coding_test/dijkstra.py
 
-/**
- * 다익스트라: 음수 간선이 없는 그래프의 한 출발점 최단 거리.
- * O((V + E) log(E + 2)), 단순 그래프에서는 O((V + E) log V).
- */
-public class Dijkstra {
-    public static final long INF = Long.MAX_VALUE;
+package library.coding_test;
 
-    /** 정점 1~N. graph[u] = {{도착 정점, 비용}, ...}. 도달 불가능하면 INF. */
-    public static long[] dijkstra(int[][][] graph, int start) {
-        long[] distance = new long[graph.length];
-        Arrays.fill(distance, INF);
-        distance[start] = 0;
-        // (거리, 정점) 순서. 뺄셈 비교는 오버플로할 수 있으므로 비교자를 사용한다.
-        PriorityQueue<long[]> heap = new PriorityQueue<>(new DistanceComparator());
-        heap.offer(new long[] {0, start});
-        while (!heap.isEmpty()) {
-            long[] state = heap.poll();
-            long currentDist = state[0];
-            int node = (int) state[1];
-            if (currentDist > distance[node]) {
-                continue;
-            } // 오래된 항목 무시
-            for (int[] edge : graph[node]) {
-                int next = edge[0];
-                int weight = edge[1];
-                long newDist = currentDist + weight;
-                if (newDist < distance[next]) {
-                    distance[next] = newDist;
-                    heap.offer(new long[] {newDist, next});
+import java.io.*;
+import java.util.*;
+
+class CodingTest_dijkstra {
+    static final Input in = new Input();
+    static final StringBuilder out = new StringBuilder();
+    static final long INF = Long.MAX_VALUE / 4;
+
+    public static void main(String[] args) throws Exception {
+        solve();
+        BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(System.out));
+        writer.write(out.toString());
+        writer.flush();
+    }
+
+    static void println(Object value) {
+        out.append(value).append('\n');
+    }
+
+    static class Input {
+        final BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
+        StringTokenizer tokens;
+
+        String next() throws IOException {
+            while (tokens == null || !tokens.hasMoreTokens()) {
+                String line = reader.readLine();
+                if (line == null) return null;
+                tokens = new StringTokenizer(line);
+            }
+            return tokens.nextToken();
+        }
+
+        int nextInt() throws IOException {
+            return Integer.parseInt(next());
+        }
+
+        long nextLong() throws IOException {
+            return Long.parseLong(next());
+        }
+
+        String line() throws IOException {
+            tokens = null;
+            return reader.readLine();
+        }
+    }
+
+    static List<List<int[]>> graph(int n) {
+        List<List<int[]>> g = new ArrayList<>();
+        for (int i = 0; i < n; i++) g.add(new ArrayList<>());
+        return g;
+    }
+
+    static long[] dijkstra(List<List<int[]>> g, int start) {
+        long[] d = new long[g.size()];
+        Arrays.fill(d, INF);
+        d[start] = 0;
+        PriorityQueue<long[]> q = new PriorityQueue<>(Comparator.comparingLong(a -> a[0]));
+        q.add(new long[] {0, start});
+        while (!q.isEmpty()) {
+            long[] cur = q.poll();
+            int u = (int) cur[1];
+            if (cur[0] != d[u]) continue;
+            for (int[] e : g.get(u))
+                if (d[e[0]] > d[u] + e[1]) {
+                    d[e[0]] = d[u] + e[1];
+                    q.add(new long[] {d[e[0]], e[0]});
                 }
-            }
         }
-        return distance;
+        return d;
     }
 
-    public static void main(String[] args) {
-        // 방향 그래프. 무방향이면 반대 방향 간선도 추가한다.
-        int[][][] graph = {{}, {{2, 2}, {3, 5}}, {{3, 1}, {4, 4}}, {{4, 1}}, {}, {}};
-        long[] distance = dijkstra(graph, 1);
-        String[] output = new String[distance.length - 1];
-        for (int node = 1; node < distance.length; node++) {
-            if (distance[node] == INF) {
-                output[node - 1] = "inf";
-            } else {
-                output[node - 1] = Long.toString(distance[node]);
-            }
+    static void solve() throws Exception {
+        List<List<int[]>> g = graph(6);
+        g.get(1).add(new int[] {2, 2});
+        g.get(1).add(new int[] {3, 5});
+        g.get(2).add(new int[] {3, 1});
+        g.get(2).add(new int[] {4, 4});
+        g.get(3).add(new int[] {4, 1});
+        long[] d = dijkstra(g, 1);
+        out.append('[');
+        for (int i = 1; i < d.length; i++) {
+            if (i > 1) out.append(", ");
+            out.append(d[i] == INF ? "inf" : d[i]);
         }
-        System.out.println(Arrays.toString(output)); // [0, 2, 3, 4, inf]
-    }
-
-    // 거리부터 비교하고, 거리가 같으면 정점 번호를 비교합니다.
-    // 정렬 기준: compare가 음수이면 first를 앞에 놓습니다.
-    static class DistanceComparator implements Comparator<long[]> {
-        @Override
-        public int compare(long[] first, long[] second) {
-            if (first[0] != second[0]) {
-                return Long.compare(first[0], second[0]);
-            }
-            return Long.compare(first[1], second[1]);
-        }
+        out.append("]\n");
     }
 }

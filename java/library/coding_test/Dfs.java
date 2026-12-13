@@ -1,81 +1,105 @@
-import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.Deque;
-import java.util.List;
+// 원본: python/library/coding_test/dfs.py
 
-/** DFS: 연결 여부와 연결 요소. O(V + E). 정점 1~N, graph[0]은 미사용. */
-public class Dfs {
-    public static List<Integer> dfsRecursive(int[][] graph, int start) {
-        boolean[] visited = new boolean[graph.length];
-        List<Integer> order = new ArrayList<>();
-        dfs(graph, start, visited, order);
-        return order;
+package library.coding_test;
+
+import java.io.*;
+import java.util.*;
+
+class CodingTest_dfs {
+    static final Input in = new Input();
+    static final StringBuilder out = new StringBuilder();
+
+    public static void main(String[] args) throws Exception {
+        solve();
+        BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(System.out));
+        writer.write(out.toString());
+        writer.flush();
     }
 
-    private static void dfs(int[][] graph, int node, boolean[] visited, List<Integer> order) {
-        visited[node] = true;
-        order.add(node);
-        for (int next : graph[node]) {
-            if (!visited[next]) {
-                dfs(graph, next, visited, order);
+    static void println(Object value) {
+        out.append(value).append('\n');
+    }
+
+    static class Input {
+        final BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
+        StringTokenizer tokens;
+
+        String next() throws IOException {
+            while (tokens == null || !tokens.hasMoreTokens()) {
+                String line = reader.readLine();
+                if (line == null) return null;
+                tokens = new StringTokenizer(line);
             }
+            return tokens.nextToken();
+        }
+
+        int nextInt() throws IOException {
+            return Integer.parseInt(next());
+        }
+
+        long nextLong() throws IOException {
+            return Long.parseLong(next());
+        }
+
+        String line() throws IOException {
+            tokens = null;
+            return reader.readLine();
         }
     }
 
-    /** 깊은 그래프는 StackOverflowError를 피하도록 스택 버전을 사용한다. */
-    public static List<Integer> dfsStack(int[][] graph, int start) {
-        boolean[] visited = new boolean[graph.length];
-        Deque<Integer> stack = new ArrayDeque<>();
+    static void solve() throws Exception {
+        int[][] g = {{}, {2, 3}, {1, 4, 5}, {1}, {2}, {2}, {}};
+        println(dfsRecursive(g, 1));
+        println(dfsStack(g, 1));
+        println(countComponents(g));
+    }
+
+    // 정점 1~N. 스택 버전은 깊은 그래프에서도 재귀 스택을 쓰지 않습니다.
+    static List<Integer> dfsRecursive(int[][] g, int start) {
         List<Integer> order = new ArrayList<>();
-        stack.push(start);
-        while (!stack.isEmpty()) {
-            int node = stack.pop();
-            if (visited[node]) {
-                continue;
-            } // 같은 정점이 여러 번 들어올 수 있다.
-            visited[node] = true;
-            order.add(node);
-            // LIFO: 역순 삽입해야 재귀 DFS와 방문 순서가 같다.
-            for (int i = graph[node].length - 1; i >= 0; i--) {
-                int next = graph[node][i];
-                if (!visited[next]) {
-                    stack.push(next);
-                }
-            }
+        visit(g, start, new boolean[g.length], order);
+        return order;
+    }
+
+    static void visit(int[][] g, int u, boolean[] seen, List<Integer> order) {
+        seen[u] = true;
+        order.add(u);
+        for (int v : g[u]) if (!seen[v]) visit(g, v, seen, order);
+    }
+
+    static List<Integer> dfsStack(int[][] g, int start) {
+        List<Integer> order = new ArrayList<>();
+        boolean[] seen = new boolean[g.length];
+        ArrayDeque<Integer> s = new ArrayDeque<>();
+        s.push(start);
+        while (!s.isEmpty()) {
+            int u = s.pop();
+            if (seen[u]) continue;
+            seen[u] = true;
+            order.add(u);
+            for (int i = g[u].length - 1; i >= 0; i--) if (!seen[g[u][i]]) s.push(g[u][i]);
         }
         return order;
     }
 
-    /** 무방향 그래프의 연결 요소 개수. 고립된 정점도 하나로 센다. */
-    public static int countComponents(int[][] graph) {
-        boolean[] visited = new boolean[graph.length];
+    static int countComponents(int[][] g) {
+        boolean[] seen = new boolean[g.length];
         int count = 0;
-        Deque<Integer> stack = new ArrayDeque<>();
-        for (int start = 1; start < graph.length; start++) {
-            if (visited[start]) {
-                continue;
-            }
-            count++;
-            visited[start] = true;
-            stack.push(start);
-            while (!stack.isEmpty()) {
-                int node = stack.pop();
-                for (int next : graph[node]) {
-                    if (!visited[next]) {
-                        visited[next] = true;
-                        stack.push(next);
-                    }
+        for (int u = 1; u < g.length; u++)
+            if (!seen[u]) {
+                count++;
+                ArrayDeque<Integer> s = new ArrayDeque<>();
+                s.push(u);
+                seen[u] = true;
+                while (!s.isEmpty()) {
+                    int v = s.pop();
+                    for (int w : g[v])
+                        if (!seen[w]) {
+                            seen[w] = true;
+                            s.push(w);
+                        }
                 }
             }
-        }
         return count;
-    }
-
-    public static void main(String[] args) {
-        // 무방향 간선은 양쪽에 저장. 6번 정점은 고립되어 있다.
-        int[][] graph = {{}, {2, 3}, {1, 4, 5}, {1}, {2}, {2}, {}};
-        System.out.println(dfsRecursive(graph, 1)); // [1, 2, 4, 5, 3]
-        System.out.println(dfsStack(graph, 1)); // [1, 2, 4, 5, 3]
-        System.out.println(countComponents(graph)); // 2
     }
 }

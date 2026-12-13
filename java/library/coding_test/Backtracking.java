@@ -1,61 +1,95 @@
-import java.util.ArrayList;
-import java.util.List;
+// 원본: python/library/coding_test/backtracking.py
 
-/** 백트래킹: 선택 → 재귀 → 원상복구. */
-public class Backtracking {
-    /**
-     * 1~n에서 중복 없이 length개를 순서 있게 선택. 0 <= length <= n.
-     * 결과 복사 포함 O(length * n! / (n-length)!) 규모이므로 작은 입력용.
-     */
-    public static List<List<Integer>> permutations(int n, int length) {
-        List<List<Integer>> result = new ArrayList<>();
-        permute(n, length, new boolean[n + 1], new ArrayList<>(), result);
-        return result;
+package library.coding_test;
+
+import java.io.*;
+import java.util.*;
+
+class CodingTest_backtracking {
+    static final Input in = new Input();
+    static final StringBuilder out = new StringBuilder();
+
+    public static void main(String[] args) throws Exception {
+        solve();
+        BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(System.out));
+        writer.write(out.toString());
+        writer.flush();
     }
 
-    private static void permute(
-        int n, int length, boolean[] used, List<Integer> path, List<List<Integer>> result) {
-        if (path.size() == length) {
-            result.add(new ArrayList<>(path)); // 복사해야 같은 리스트를 공유하지 않는다.
-            return;
-        }
-        for (int value = 1; value <= n; value++) {
-            if (used[value]) {
-                continue;
+    static void println(Object value) {
+        out.append(value).append('\n');
+    }
+
+    static class Input {
+        final BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
+        StringTokenizer tokens;
+
+        String next() throws IOException {
+            while (tokens == null || !tokens.hasMoreTokens()) {
+                String line = reader.readLine();
+                if (line == null) return null;
+                tokens = new StringTokenizer(line);
             }
-            used[value] = true;
-            path.add(value);
-            permute(n, length, used, path, result);
-            path.remove(path.size() - 1);
-            used[value] = false; // 다른 경로에서 다시 선택하도록 복구
+            return tokens.nextToken();
+        }
+
+        int nextInt() throws IOException {
+            return Integer.parseInt(next());
+        }
+
+        long nextLong() throws IOException {
+            return Long.parseLong(next());
+        }
+
+        String line() throws IOException {
+            tokens = null;
+            return reader.readLine();
         }
     }
 
-    /** 1~n에서 length개를 순서 없이 선택. 0 <= length <= n. */
-    public static List<List<Integer>> combinations(int n, int length) {
+    static void solve() throws Exception {
+        println(permutations(3, 2));
+        println(combinations(3, 2));
+    }
+
+    static List<List<Integer>> permutations(int n, int length) {
         List<List<Integer>> result = new ArrayList<>();
-        combine(n, length, 1, new ArrayList<>(), result);
+        permutationDfs(n, length, new ArrayList<>(), new boolean[n + 1], result);
         return result;
     }
 
-    private static void combine(
-        int n, int length, int start, List<Integer> path, List<List<Integer>> result) {
+    static void permutationDfs(
+            int n, int length, List<Integer> path, boolean[] used, List<List<Integer>> result) {
         if (path.size() == length) {
             result.add(new ArrayList<>(path));
             return;
         }
-        int needed = length - path.size();
-        // 남은 수로 length개를 채울 수 없는 가지는 탐색하지 않는다.
-        for (int value = start; value <= n - needed + 1; value++) {
-            path.add(value);
-            combine(n, length, value + 1, path, result);
-            path.remove(path.size() - 1);
-        }
+        for (int i = 1; i <= n; i++)
+            if (!used[i]) {
+                used[i] = true;
+                path.add(i);
+                permutationDfs(n, length, path, used, result);
+                path.remove(path.size() - 1);
+                used[i] = false;
+            }
     }
 
-    public static void main(String[] args) {
-        System.out.println(permutations(3, 2)); // [[1, 2], [1, 3], [2, 1], [2, 3], [3, 1], [3, 2]]
-        System.out.println(combinations(3, 2)); // [[1, 2], [1, 3], [2, 3]]
-        // 후보가 많으면 전부 저장하는 대신 답 갱신/출력을 고려한다.
+    static List<List<Integer>> combinations(int n, int length) {
+        List<List<Integer>> result = new ArrayList<>();
+        combinationDfs(n, length, 1, new ArrayList<>(), result);
+        return result;
+    }
+
+    static void combinationDfs(
+            int n, int length, int start, List<Integer> path, List<List<Integer>> result) {
+        if (path.size() == length) {
+            result.add(new ArrayList<>(path));
+            return;
+        }
+        for (int i = start; i <= n - (length - path.size()) + 1; i++) {
+            path.add(i);
+            combinationDfs(n, length, i + 1, path, result);
+            path.remove(path.size() - 1);
+        }
     }
 }
