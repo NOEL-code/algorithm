@@ -2,8 +2,14 @@
 
 package 백준.그래프.BFS;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.ArrayDeque;
+import java.util.Arrays;
+import java.util.StringTokenizer;
 
 public class Boj_2589 {
     static final Input in = new Input();
@@ -28,7 +34,9 @@ public class Boj_2589 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -37,26 +45,21 @@ public class Boj_2589 {
         int nextInt() throws IOException {
             return Integer.parseInt(next());
         }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
-        }
     }
 
     static void solve() throws Exception {
         int n = in.nextInt(), m = in.nextInt(), ans = 0;
         char[][] a = new char[n][];
-        for (int i = 0; i < n; i++) a[i] = in.next().toCharArray();
-        for (int r = 0; r < n; r++)
-            for (int c = 0; c < m; c++)
+        for (int i = 0; i < n; i++) {
+            a[i] = in.next().toCharArray();
+        }
+        for (int r = 0; r < n; r++) {
+            for (int c = 0; c < m; c++) {
                 if (a[r][c] == 'L') {
                     int[][] d = new int[n][m];
-                    for (int[] row : d) Arrays.fill(row, -1);
+                    for (int[] row : d) {
+                        Arrays.fill(row, -1);
+                    }
                     ArrayDeque<Integer> q = new ArrayDeque<>();
                     q.add(r * m + c);
                     d[r][c] = 0;
@@ -65,18 +68,16 @@ public class Boj_2589 {
                         ans = Math.max(ans, d[x][y]);
                         for (int k = 0; k < 4; k++) {
                             int nx = x + DR[k], ny = y + DC[k];
-                            if (nx >= 0
-                                    && nx < n
-                                    && ny >= 0
-                                    && ny < m
-                                    && a[nx][ny] == 'L'
-                                    && d[nx][ny] < 0) {
+                            if (nx >= 0 && nx < n && ny >= 0 && ny < m && a[nx][ny] == 'L'
+                                && d[nx][ny] < 0) {
                                 d[nx][ny] = d[x][y] + 1;
                                 q.add(nx * m + ny);
                             }
                         }
                     }
                 }
+            }
+        }
         println(ans);
     }
 }

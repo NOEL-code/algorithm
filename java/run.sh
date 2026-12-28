@@ -17,4 +17,27 @@ if [[ ! -f "$source_file" || "$source_file" != *.java ]]; then
     exit 2
 fi
 
-exec java -Dfile.encoding=UTF-8 --source 17 "$source_file" "$@"
+main_class=$(awk '
+    /^[[:space:]]*package[[:space:]]/ {
+        package_name = $2
+        sub(/;$/, ".", package_name)
+    }
+    /^[[:space:]]*([[:alnum:]_]+[[:space:]]+)*class[[:space:]]/ {
+        for (i = 1; i < NF; i++) {
+            if ($i == "class") {
+                class_name = $(i + 1)
+                sub(/\{.*/, "", class_name)
+                print package_name class_name
+                exit
+            }
+        }
+    }
+' "$source_file")
+if [[ -z "$main_class" ]]; then
+    exec java -Dfile.encoding=UTF-8 --source 17 "$source_file" "$@"
+fi
+
+work_dir="$(mktemp -d "${TMPDIR:-/tmp}/algorithm-java.XXXXXX")"
+trap 'rm -rf -- "$work_dir"' EXIT
+javac --release 17 -encoding UTF-8 -d "$work_dir" "$source_file"
+java -Dfile.encoding=UTF-8 -cp "$work_dir" "$main_class" "$@"

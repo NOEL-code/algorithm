@@ -2,8 +2,13 @@
 
 package 백준.구현;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.Arrays;
+import java.util.StringTokenizer;
 
 public class Boj_1475 {
     static final Input in = new Input();
@@ -27,29 +32,20 @@ public class Boj_1475 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
-        }
-
-        int nextInt() throws IOException {
-            return Integer.parseInt(next());
-        }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
         }
     }
 
     static void solve() throws Exception {
         int[] count = new int[10];
-        for (char c : in.next().toCharArray()) count[c - '0']++;
+        for (char c : in.next().toCharArray()) {
+            count[c - '0']++;
+        }
         count[6] = count[9] = (count[6] + count[9] + 1) / 2;
         println(Arrays.stream(count).max().getAsInt());
     }

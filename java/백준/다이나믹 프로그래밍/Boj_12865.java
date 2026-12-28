@@ -2,8 +2,12 @@
 
 package 백준.다이나믹_프로그래밍;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.StringTokenizer;
 
 public class Boj_12865 {
     static final Input in = new Input();
@@ -27,7 +31,9 @@ public class Boj_12865 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -36,15 +42,6 @@ public class Boj_12865 {
         int nextInt() throws IOException {
             return Integer.parseInt(next());
         }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
-        }
     }
 
     static void solve() throws Exception {
@@ -52,7 +49,9 @@ public class Boj_12865 {
         int[] d = new int[w + 1];
         while (n-- > 0) {
             int weight = in.nextInt(), value = in.nextInt();
-            for (int j = w; j >= weight; j--) d[j] = Math.max(d[j], d[j - weight] + value);
+            for (int j = w; j >= weight; j--) {
+                d[j] = Math.max(d[j], d[j - weight] + value);
+            }
         }
         println(d[w]);
     }

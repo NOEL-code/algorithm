@@ -2,8 +2,13 @@
 
 package 백준.자료구조.덱_큐;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.ArrayDeque;
+import java.util.StringTokenizer;
 
 public class Boj_13335 {
     static final Input in = new Input();
@@ -22,7 +27,9 @@ public class Boj_13335 {
 
     static int[] ints(int n) throws IOException {
         int[] a = new int[n];
-        for (int i = 0; i < n; i++) a[i] = in.nextInt();
+        for (int i = 0; i < n; i++) {
+            a[i] = in.nextInt();
+        }
         return a;
     }
 
@@ -33,7 +40,9 @@ public class Boj_13335 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -42,22 +51,15 @@ public class Boj_13335 {
         int nextInt() throws IOException {
             return Integer.parseInt(next());
         }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
-        }
     }
 
     static void solve() throws Exception {
         int n = in.nextInt(), w = in.nextInt(), limit = in.nextInt();
         int[] a = ints(n);
         ArrayDeque<Integer> bridge = new ArrayDeque<>();
-        for (int i = 0; i < w; i++) bridge.add(0);
+        for (int i = 0; i < w; i++) {
+            bridge.add(0);
+        }
         int i = 0, load = 0, time = 0;
         while (i < n || load > 0) {
             time++;
@@ -65,7 +67,9 @@ public class Boj_13335 {
             if (i < n && load + a[i] <= limit) {
                 load += a[i];
                 bridge.add(a[i++]);
-            } else bridge.add(0);
+            } else {
+                bridge.add(0);
+            }
         }
         println(time);
     }

@@ -2,8 +2,14 @@
 
 package 백준.그래프.BFS;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.ArrayDeque;
+import java.util.Arrays;
+import java.util.StringTokenizer;
 
 public class Boj_12851 {
     static final Input in = new Input();
@@ -27,7 +33,9 @@ public class Boj_12851 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -35,15 +43,6 @@ public class Boj_12851 {
 
         int nextInt() throws IOException {
             return Integer.parseInt(next());
-        }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
         }
     }
 
@@ -61,13 +60,20 @@ public class Boj_12851 {
             int[] next = {u * 2, u - 1, u + 1};
             for (int i = 0; i < 3; i++) {
                 int v = next[i], cost = 1;
-                if (v < 0 || v > limit) continue;
+                if (v < 0 || v > limit) {
+                    continue;
+                }
                 if (d[v] > d[u] + cost) {
                     d[v] = d[u] + cost;
                     ways[v] = ways[u];
-                    if (cost == 0) q.addFirst(v);
-                    else q.addLast(v);
-                } else if (d[v] == d[u] + cost) ways[v] += ways[u];
+                    if (cost == 0) {
+                        q.addFirst(v);
+                    } else {
+                        q.addLast(v);
+                    }
+                } else if (d[v] == d[u] + cost) {
+                    ways[v] += ways[u];
+                }
             }
         }
         println(d[end]);

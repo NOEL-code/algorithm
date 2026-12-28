@@ -2,8 +2,12 @@
 
 package 백준.백트래킹;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.StringTokenizer;
 
 public class Boj_15650 {
     static final Input in = new Input();
@@ -16,10 +20,6 @@ public class Boj_15650 {
         writer.flush();
     }
 
-    static void println(Object value) {
-        out.append(value).append('\n');
-    }
-
     static class Input {
         final BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
         StringTokenizer tokens;
@@ -27,7 +27,9 @@ public class Boj_15650 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -36,22 +38,15 @@ public class Boj_15650 {
         int nextInt() throws IOException {
             return Integer.parseInt(next());
         }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
-        }
     }
 
     static void solve() throws Exception {
         n = in.nextInt();
         m = in.nextInt();
         values = new int[n];
-        for (int i = 0; i < n; i++) values[i] = i + 1;
+        for (int i = 0; i < n; i++) {
+            values[i] = i + 1;
+        }
         path = new int[m];
         used = new boolean[n];
         enumerate(0, 0);
@@ -63,13 +58,17 @@ public class Boj_15650 {
 
     static void enumerate(int depth, int start) {
         if (depth == m) {
-            for (int x : path) out.append(x).append(' ');
+            for (int x : path) {
+                out.append(x).append(' ');
+            }
             out.append('\n');
             return;
         }
         Integer last = null;
         for (int i = start; i < n; i++) {
-            if ((last != null && last == values[i])) continue;
+            if ((last != null && last == values[i])) {
+                continue;
+            }
             last = values[i];
             used[i] = true;
             path[depth] = values[i];

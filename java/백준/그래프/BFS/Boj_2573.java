@@ -2,8 +2,13 @@
 
 package 백준.그래프.BFS;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.ArrayDeque;
+import java.util.StringTokenizer;
 
 public class Boj_2573 {
     static final Input in = new Input();
@@ -23,13 +28,17 @@ public class Boj_2573 {
 
     static int[] ints(int n) throws IOException {
         int[] a = new int[n];
-        for (int i = 0; i < n; i++) a[i] = in.nextInt();
+        for (int i = 0; i < n; i++) {
+            a[i] = in.nextInt();
+        }
         return a;
     }
 
     static int[][] matrix(int n, int m) throws IOException {
         int[][] a = new int[n][];
-        for (int i = 0; i < n; i++) a[i] = ints(m);
+        for (int i = 0; i < n; i++) {
+            a[i] = ints(m);
+        }
         return a;
     }
 
@@ -40,7 +49,9 @@ public class Boj_2573 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -48,15 +59,6 @@ public class Boj_2573 {
 
         int nextInt() throws IOException {
             return Integer.parseInt(next());
-        }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
         }
     }
 
@@ -66,8 +68,8 @@ public class Boj_2573 {
         while (true) {
             int groups = 0;
             boolean[][] seen = new boolean[n][m];
-            for (int r = 0; r < n; r++)
-                for (int c = 0; c < m; c++)
+            for (int r = 0; r < n; r++) {
+                for (int c = 0; c < m; c++) {
                     if (a[r][c] > 0 && !seen[r][c]) {
                         groups++;
                         ArrayDeque<Integer> q = new ArrayDeque<>();
@@ -77,32 +79,33 @@ public class Boj_2573 {
                             int u = q.remove(), x = u / m, y = u % m;
                             for (int k = 0; k < 4; k++) {
                                 int nx = x + DR[k], ny = y + DC[k];
-                                if (nx >= 0
-                                        && nx < n
-                                        && ny >= 0
-                                        && ny < m
-                                        && a[nx][ny] > 0
-                                        && !seen[nx][ny]) {
+                                if (nx >= 0 && nx < n && ny >= 0 && ny < m && a[nx][ny] > 0
+                                    && !seen[nx][ny]) {
                                     seen[nx][ny] = true;
                                     q.add(nx * m + ny);
                                 }
                             }
                         }
                     }
+                }
+            }
             if (groups != 1) {
                 println(groups >= 2 ? years : 0);
                 return;
             }
             int[][] next = new int[n][m];
-            for (int r = 0; r < n; r++)
+            for (int r = 0; r < n; r++) {
                 for (int c = 0; c < m; c++) {
                     int water = 0;
                     for (int k = 0; k < 4; k++) {
                         int nr = r + DR[k], nc = c + DC[k];
-                        if (nr >= 0 && nr < n && nc >= 0 && nc < m && a[nr][nc] == 0) water++;
+                        if (nr >= 0 && nr < n && nc >= 0 && nc < m && a[nr][nc] == 0) {
+                            water++;
+                        }
                     }
                     next[r][c] = Math.max(0, a[r][c] - water);
                 }
+            }
             a = next;
             years++;
         }

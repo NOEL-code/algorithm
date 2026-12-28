@@ -2,8 +2,16 @@
 
 package 백준.그래프.DFS;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.StringTokenizer;
 
 public class Boj_1167 {
     static final Input in = new Input();
@@ -27,7 +35,9 @@ public class Boj_1167 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -36,20 +46,13 @@ public class Boj_1167 {
         int nextInt() throws IOException {
             return Integer.parseInt(next());
         }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
-        }
     }
 
     static List<List<int[]>> graph(int n) {
         List<List<int[]>> g = new ArrayList<>();
-        for (int i = 0; i < n; i++) g.add(new ArrayList<>());
+        for (int i = 0; i < n; i++) {
+            g.add(new ArrayList<>());
+        }
         return g;
     }
 
@@ -76,12 +79,15 @@ public class Boj_1167 {
         int best = start;
         while (!q.isEmpty()) {
             int u = q.remove();
-            if (d[u] > d[best]) best = u;
-            for (int[] e : g.get(u))
+            if (d[u] > d[best]) {
+                best = u;
+            }
+            for (int[] e : g.get(u)) {
                 if (d[e[0]] < 0) {
                     d[e[0]] = d[u] + e[1];
                     q.add(e[0]);
                 }
+            }
         }
         return new long[] {best, d[best]};
     }

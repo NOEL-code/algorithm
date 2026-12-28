@@ -2,8 +2,13 @@
 
 package 백준.자료구조.스택_집합;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.ArrayDeque;
+import java.util.StringTokenizer;
 
 public class Boj_12789 {
     static final Input in = new Input();
@@ -22,7 +27,9 @@ public class Boj_12789 {
 
     static int[] ints(int n) throws IOException {
         int[] a = new int[n];
-        for (int i = 0; i < n; i++) a[i] = in.nextInt();
+        for (int i = 0; i < n; i++) {
+            a[i] = in.nextInt();
+        }
         return a;
     }
 
@@ -33,7 +40,9 @@ public class Boj_12789 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -42,23 +51,17 @@ public class Boj_12789 {
         int nextInt() throws IOException {
             return Integer.parseInt(next());
         }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
-        }
     }
 
     static void solve() throws Exception {
         int n = in.nextInt(), next = 1;
         ArrayDeque<Integer> s = new ArrayDeque<>();
         for (int x : ints(n)) {
-            if (x == next) next++;
-            else s.push(x);
+            if (x == next) {
+                next++;
+            } else {
+                s.push(x);
+            }
             while (!s.isEmpty() && s.peek() == next) {
                 s.pop();
                 next++;

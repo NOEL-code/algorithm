@@ -2,8 +2,13 @@
 
 package 백준.재귀;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.Arrays;
+import java.util.StringTokenizer;
 
 public class Boj_2448 {
     static final Input in = new Input();
@@ -27,7 +32,9 @@ public class Boj_2448 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -36,30 +43,27 @@ public class Boj_2448 {
         int nextInt() throws IOException {
             return Integer.parseInt(next());
         }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
-        }
     }
 
     static void solve() throws Exception {
         int n = in.nextInt();
         char[][] a = new char[n][2 * n - 1];
-        for (char[] row : a) Arrays.fill(row, ' ');
+        for (char[] row : a) {
+            Arrays.fill(row, ' ');
+        }
         star(a, 0, n - 1, n);
-        for (char[] row : a) println(new String(row));
+        for (char[] row : a) {
+            println(new String(row));
+        }
     }
 
     static void star(char[][] a, int r, int c, int n) {
         if (n == 3) {
             a[r][c] = '*';
             a[r + 1][c - 1] = a[r + 1][c + 1] = '*';
-            for (int j = -2; j <= 2; j++) a[r + 2][c + j] = '*';
+            for (int j = -2; j <= 2; j++) {
+                a[r + 2][c + j] = '*';
+            }
             return;
         }
         int h = n / 2;

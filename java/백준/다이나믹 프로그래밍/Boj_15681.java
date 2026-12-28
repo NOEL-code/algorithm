@@ -2,8 +2,15 @@
 
 package 백준.다이나믹_프로그래밍;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.StringTokenizer;
 
 public class Boj_15681 {
     static final Input in = new Input();
@@ -27,7 +34,9 @@ public class Boj_15681 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -36,20 +45,13 @@ public class Boj_15681 {
         int nextInt() throws IOException {
             return Integer.parseInt(next());
         }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
-        }
     }
 
     static List<List<int[]>> graph(int n) {
         List<List<int[]>> g = new ArrayList<>();
-        for (int i = 0; i < n; i++) g.add(new ArrayList<>());
+        for (int i = 0; i < n; i++) {
+            g.add(new ArrayList<>());
+        }
         return g;
     }
 
@@ -65,14 +67,20 @@ public class Boj_15681 {
         int count = 1;
         order[0] = root;
         parent[root] = -1;
-        for (int i = 0; i < count; i++)
-            for (int[] e : g.get(order[i]))
+        for (int i = 0; i < count; i++) {
+            for (int[] e : g.get(order[i])) {
                 if (e[0] != parent[order[i]]) {
                     parent[e[0]] = order[i];
                     order[count++] = e[0];
                 }
+            }
+        }
         Arrays.fill(size, 1);
-        for (int i = n - 1; i > 0; i--) size[parent[order[i]]] += size[order[i]];
-        while (q-- > 0) println(size[in.nextInt()]);
+        for (int i = n - 1; i > 0; i--) {
+            size[parent[order[i]]] += size[order[i]];
+        }
+        while (q-- > 0) {
+            println(size[in.nextInt()]);
+        }
     }
 }

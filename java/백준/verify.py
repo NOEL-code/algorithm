@@ -4,6 +4,7 @@ import argparse
 import concurrent.futures
 import json
 from pathlib import Path
+import re
 import subprocess
 import tempfile
 
@@ -20,10 +21,14 @@ def verify(source, cases, compile_only):
     relative = source.relative_to(ROOT).as_posix()
     try:
         with tempfile.TemporaryDirectory(prefix="boj-verify-") as directory:
-            main = Path(directory) / "Main.java"
-            main.write_text(source.read_text(encoding="utf-8"), encoding="utf-8")
+            text = source.read_text(encoding="utf-8")
+            package = re.search(r"^package ([\w.]+);", text, re.MULTILINE)
+            entry = re.search(r"^(?:public )?class (\w+)\s*\{", text, re.MULTILINE)
+            if not entry:
+                return relative, 0, "실행할 클래스를 찾을 수 없습니다."
+            class_name = f"{package[1]}.{entry[1]}" if package else entry[1]
             compiled = subprocess.run(
-                ["javac", "--release", "17", "-encoding", "UTF-8", "-d", directory, str(main)],
+                ["javac", "--release", "17", "-encoding", "UTF-8", "-d", directory, str(source)],
                 capture_output=True, text=True, timeout=60,
             )
             if compiled.returncode:
@@ -35,7 +40,7 @@ def verify(source, cases, compile_only):
                 return relative, 0, "검증 사례가 없습니다."
             for index, case in enumerate(matching, 1):
                 run = subprocess.run(
-                    ["java", "-Xmx512m", "-cp", directory, "Main"],
+                    ["java", "-Xmx512m", "-cp", directory, class_name],
                     input=case["input"], capture_output=True, text=True, timeout=15,
                 )
                 if run.returncode:
@@ -52,7 +57,7 @@ def verify(source, cases, compile_only):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--problem", help="파일명 시작 부분으로 선택 (예: 9465)")
+    parser.add_argument("--problem", help="문제 번호 또는 파일명 시작 부분으로 선택 (예: 9465)")
     parser.add_argument("--compile-only", action="store_true")
     parser.add_argument("--jobs", type=int, default=4)
     args = parser.parse_args()
@@ -60,7 +65,9 @@ def main():
         parser.error("--jobs는 1 이상이어야 합니다.")
     sources = sorted(ROOT.rglob("*.java"))
     if args.problem:
-        sources = [source for source in sources if source.stem.startswith(args.problem)]
+        sources = [source for source in sources
+                   if source.stem.startswith(args.problem)
+                   or source.stem.removeprefix("Boj_").startswith(args.problem)]
     if not sources:
         parser.error("선택된 Java 파일이 없습니다.")
     cases = json.loads((ROOT / "tests/cases.json").read_text(encoding="utf-8"))

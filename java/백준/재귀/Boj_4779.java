@@ -2,8 +2,13 @@
 
 package 백준.재귀;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.Arrays;
+import java.util.StringTokenizer;
 
 public class Boj_4779 {
     static final Input in = new Input();
@@ -27,23 +32,12 @@ public class Boj_4779 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
-        }
-
-        int nextInt() throws IOException {
-            return Integer.parseInt(next());
-        }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
         }
     }
 
@@ -51,7 +45,9 @@ public class Boj_4779 {
         String token;
         while ((token = in.next()) != null) {
             int n = Integer.parseInt(token), len = 1;
-            for (int i = 0; i < n; i++) len *= 3;
+            for (int i = 0; i < n; i++) {
+                len *= 3;
+            }
             char[] a = new char[len];
             Arrays.fill(a, '-');
             cantor(a, 0, len);
@@ -60,7 +56,9 @@ public class Boj_4779 {
     }
 
     static void cantor(char[] a, int start, int len) {
-        if (len == 1) return;
+        if (len == 1) {
+            return;
+        }
         int t = len / 3;
         Arrays.fill(a, start + t, start + 2 * t, ' ');
         cantor(a, start, t);

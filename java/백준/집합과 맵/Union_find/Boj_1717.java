@@ -2,8 +2,12 @@
 
 package 백준.집합과_맵.Union_find;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.StringTokenizer;
 
 public class Boj_1717 {
     static final Input in = new Input();
@@ -27,7 +31,9 @@ public class Boj_1717 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -35,15 +41,6 @@ public class Boj_1717 {
 
         int nextInt() throws IOException {
             return Integer.parseInt(next());
-        }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
         }
     }
 
@@ -70,7 +67,9 @@ public class Boj_1717 {
         boolean union(int a, int b) {
             a = find(a);
             b = find(b);
-            if (a == b) return false;
+            if (a == b) {
+                return false;
+            }
             if (size[a] < size[b]) {
                 int t = a;
                 a = b;
@@ -87,8 +86,11 @@ public class Boj_1717 {
         DSU d = new DSU(n + 1);
         while (m-- > 0) {
             int op = in.nextInt(), a = in.nextInt(), b = in.nextInt();
-            if (op == 0) d.union(a, b);
-            else println(d.find(a) == d.find(b) ? "YES" : "NO");
+            if (op == 0) {
+                d.union(a, b);
+            } else {
+                println(d.find(a) == d.find(b) ? "YES" : "NO");
+            }
         }
     }
 }

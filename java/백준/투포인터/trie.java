@@ -2,8 +2,14 @@
 
 package 백준.투포인터;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.StringTokenizer;
 
 class TrieExample {
     static final Input in = new Input();
@@ -27,7 +33,9 @@ class TrieExample {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -61,7 +69,9 @@ class TrieExample {
 
         void insert(String s) {
             Trie node = this;
-            for (char c : s.toCharArray()) node = node.children.computeIfAbsent(c, k -> new Trie());
+            for (char c : s.toCharArray()) {
+                node = node.children.computeIfAbsent(c, k -> new Trie());
+            }
             node.terminal = true;
         }
 
@@ -69,7 +79,9 @@ class TrieExample {
             Trie node = this;
             for (char c : s.toCharArray()) {
                 node = node.children.get(c);
-                if (node == null) return null;
+                if (node == null) {
+                    return null;
+                }
             }
             return node;
         }

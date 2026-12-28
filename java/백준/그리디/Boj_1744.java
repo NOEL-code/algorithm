@@ -2,8 +2,17 @@
 
 package 백준.그리디;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
+import java.util.StringTokenizer;
 
 public class Boj_1744 {
     static final Input in = new Input();
@@ -27,7 +36,9 @@ public class Boj_1744 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -35,15 +46,6 @@ public class Boj_1744 {
 
         int nextInt() throws IOException {
             return Integer.parseInt(next());
-        }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
         }
     }
 
@@ -53,15 +55,21 @@ public class Boj_1744 {
         long ans = 0;
         while (n-- > 0) {
             int x = in.nextInt();
-            if (x > 1) pos.add(x);
-            else if (x <= 0) neg.add(x);
-            else ans++;
+            if (x > 1) {
+                pos.add(x);
+            } else if (x <= 0) {
+                neg.add(x);
+            } else {
+                ans++;
+            }
         }
         pos.sort(Comparator.reverseOrder());
         Collections.sort(neg);
-        for (List<Integer> a : Arrays.asList(pos, neg))
-            for (int i = 0; i < a.size(); i += 2)
+        for (List<Integer> a : Arrays.asList(pos, neg)) {
+            for (int i = 0; i < a.size(); i += 2) {
                 ans += i + 1 < a.size() ? (long) a.get(i) * a.get(i + 1) : a.get(i);
+            }
+        }
         println(ans);
     }
 }

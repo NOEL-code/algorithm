@@ -2,8 +2,14 @@
 
 package 백준.그래프.BFS;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.ArrayDeque;
+import java.util.Arrays;
+import java.util.StringTokenizer;
 
 public class Boj_16928 {
     static final Input in = new Input();
@@ -27,7 +33,9 @@ public class Boj_16928 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -36,21 +44,14 @@ public class Boj_16928 {
         int nextInt() throws IOException {
             return Integer.parseInt(next());
         }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
-        }
     }
 
     static void solve() throws Exception {
         int n = in.nextInt(), m = in.nextInt();
         int[] jump = new int[101], d = new int[101];
-        for (int i = 0; i < n + m; i++) jump[in.nextInt()] = in.nextInt();
+        for (int i = 0; i < n + m; i++) {
+            jump[in.nextInt()] = in.nextInt();
+        }
         Arrays.fill(d, -1);
         ArrayDeque<Integer> q = new ArrayDeque<>();
         q.add(1);
@@ -59,7 +60,9 @@ public class Boj_16928 {
             int u = q.remove();
             for (int i = 1; i <= 6 && u + i <= 100; i++) {
                 int v = u + i;
-                if (jump[v] != 0) v = jump[v];
+                if (jump[v] != 0) {
+                    v = jump[v];
+                }
                 if (d[v] == -1) {
                     d[v] = d[u] + 1;
                     q.add(v);

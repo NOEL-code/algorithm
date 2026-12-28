@@ -2,8 +2,12 @@
 
 package 백준.그래프.DFS;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.StringTokenizer;
 
 public class Boj_1987 {
     static final Input in = new Input();
@@ -28,7 +32,9 @@ public class Boj_1987 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -37,22 +43,15 @@ public class Boj_1987 {
         int nextInt() throws IOException {
             return Integer.parseInt(next());
         }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
-        }
     }
 
     static void solve() throws Exception {
         n = in.nextInt();
         m = in.nextInt();
         a = new char[n][];
-        for (int i = 0; i < n; i++) a[i] = in.next().toCharArray();
+        for (int i = 0; i < n; i++) {
+            a[i] = in.next().toCharArray();
+        }
         walk(0, 0, 1 << (a[0][0] - 'A'), 1);
         println(best);
     }
@@ -66,7 +65,9 @@ public class Boj_1987 {
             int nr = r + DR[k], nc = c + DC[k];
             if (nr >= 0 && nr < n && nc >= 0 && nc < m) {
                 int bit = 1 << (a[nr][nc] - 'A');
-                if ((mask & bit) == 0) walk(nr, nc, mask | bit, length + 1);
+                if ((mask & bit) == 0) {
+                    walk(nr, nc, mask | bit, length + 1);
+                }
             }
         }
     }

@@ -2,8 +2,13 @@
 
 package 백준.부르트_포스;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.Arrays;
+import java.util.StringTokenizer;
 
 public class Boj_17626 {
     static final Input in = new Input();
@@ -27,7 +32,9 @@ public class Boj_17626 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -36,15 +43,6 @@ public class Boj_17626 {
         int nextInt() throws IOException {
             return Integer.parseInt(next());
         }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
-        }
     }
 
     static void solve() throws Exception {
@@ -52,8 +50,11 @@ public class Boj_17626 {
         int[] d = new int[n + 1];
         Arrays.fill(d, 4);
         d[0] = 0;
-        for (int i = 1; i <= n; i++)
-            for (int j = 1; j * j <= i; j++) d[i] = Math.min(d[i], d[i - j * j] + 1);
+        for (int i = 1; i <= n; i++) {
+            for (int j = 1; j * j <= i; j++) {
+                d[i] = Math.min(d[i], d[i - j * j] + 1);
+            }
+        }
         println(d[n]);
     }
 }

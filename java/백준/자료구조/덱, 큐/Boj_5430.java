@@ -2,8 +2,12 @@
 
 package 백준.자료구조.덱_큐;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.StringTokenizer;
 
 public class Boj_5430 {
     static final Input in = new Input();
@@ -27,7 +31,9 @@ public class Boj_5430 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -35,15 +41,6 @@ public class Boj_5430 {
 
         int nextInt() throws IOException {
             return Integer.parseInt(next());
-        }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
         }
     }
 
@@ -56,20 +53,27 @@ public class Boj_5430 {
             String[] a = raw.substring(1, raw.length() - 1).split(",");
             int l = 0, r = n - 1;
             boolean reverse = false, error = false;
-            for (char c : commands.toCharArray())
-                if (c == 'R') reverse = !reverse;
-                else if (l > r) {
+            for (char c : commands.toCharArray()) {
+                if (c == 'R') {
+                    reverse = !reverse;
+                } else if (l > r) {
                     error = true;
                     break;
-                } else if (reverse) r--;
-                else l++;
+                } else if (reverse) {
+                    r--;
+                } else {
+                    l++;
+                }
+            }
             if (error) {
                 println("error");
                 continue;
             }
             out.append('[');
             for (int i = 0; i <= r - l; i++) {
-                if (i > 0) out.append(',');
+                if (i > 0) {
+                    out.append(',');
+                }
                 out.append(a[reverse ? r - i : l + i]);
             }
             out.append("]\n");

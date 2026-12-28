@@ -2,8 +2,12 @@
 
 package 백준.구현;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.StringTokenizer;
 
 public class Boj_14890 {
     static final Input in = new Input();
@@ -22,13 +26,17 @@ public class Boj_14890 {
 
     static int[] ints(int n) throws IOException {
         int[] a = new int[n];
-        for (int i = 0; i < n; i++) a[i] = in.nextInt();
+        for (int i = 0; i < n; i++) {
+            a[i] = in.nextInt();
+        }
         return a;
     }
 
     static int[][] matrix(int n, int m) throws IOException {
         int[][] a = new int[n][];
-        for (int i = 0; i < n; i++) a[i] = ints(m);
+        for (int i = 0; i < n; i++) {
+            a[i] = ints(m);
+        }
         return a;
     }
 
@@ -39,7 +47,9 @@ public class Boj_14890 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -48,25 +58,22 @@ public class Boj_14890 {
         int nextInt() throws IOException {
             return Integer.parseInt(next());
         }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
-        }
     }
 
     static void solve() throws Exception {
         int n = in.nextInt(), l = in.nextInt(), ans = 0;
         int[][] a = matrix(n, n);
         for (int i = 0; i < n; i++) {
-            if (slope(a[i], l)) ans++;
+            if (slope(a[i], l)) {
+                ans++;
+            }
             int[] col = new int[n];
-            for (int j = 0; j < n; j++) col[j] = a[j][i];
-            if (slope(col, l)) ans++;
+            for (int j = 0; j < n; j++) {
+                col[j] = a[j][i];
+            }
+            if (slope(col, l)) {
+                ans++;
+            }
         }
         println(ans);
     }
@@ -75,11 +82,17 @@ public class Boj_14890 {
         boolean[] used = new boolean[a.length];
         for (int i = 0; i < a.length - 1; i++) {
             int diff = a[i + 1] - a[i];
-            if (diff == 0) continue;
-            if (Math.abs(diff) > 1) return false;
+            if (diff == 0) {
+                continue;
+            }
+            if (Math.abs(diff) > 1) {
+                return false;
+            }
             for (int j = 0; j < len; j++) {
                 int idx = diff == 1 ? i - j : i + 1 + j, height = diff == 1 ? a[i] : a[i + 1];
-                if (idx < 0 || idx >= a.length || used[idx] || a[idx] != height) return false;
+                if (idx < 0 || idx >= a.length || used[idx] || a[idx] != height) {
+                    return false;
+                }
                 used[idx] = true;
             }
         }

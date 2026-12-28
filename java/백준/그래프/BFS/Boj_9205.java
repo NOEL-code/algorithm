@@ -2,8 +2,13 @@
 
 package 백준.그래프.BFS;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.ArrayDeque;
+import java.util.StringTokenizer;
 
 public class Boj_9205 {
     static final Input in = new Input();
@@ -22,13 +27,17 @@ public class Boj_9205 {
 
     static int[] ints(int n) throws IOException {
         int[] a = new int[n];
-        for (int i = 0; i < n; i++) a[i] = in.nextInt();
+        for (int i = 0; i < n; i++) {
+            a[i] = in.nextInt();
+        }
         return a;
     }
 
     static int[][] matrix(int n, int m) throws IOException {
         int[][] a = new int[n][];
-        for (int i = 0; i < n; i++) a[i] = ints(m);
+        for (int i = 0; i < n; i++) {
+            a[i] = ints(m);
+        }
         return a;
     }
 
@@ -39,7 +48,9 @@ public class Boj_9205 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -47,15 +58,6 @@ public class Boj_9205 {
 
         int nextInt() throws IOException {
             return Integer.parseInt(next());
-        }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
         }
     }
 
@@ -70,12 +72,13 @@ public class Boj_9205 {
             q.add(0);
             while (!q.isEmpty()) {
                 int u = q.remove();
-                for (int v = 0; v < n + 2; v++)
+                for (int v = 0; v < n + 2; v++) {
                     if (!seen[v]
-                            && Math.abs(p[u][0] - p[v][0]) + Math.abs(p[u][1] - p[v][1]) <= 1000) {
+                        && Math.abs(p[u][0] - p[v][0]) + Math.abs(p[u][1] - p[v][1]) <= 1000) {
                         seen[v] = true;
                         q.add(v);
                     }
+                }
             }
             println(seen[n + 1] ? "happy" : "sad");
         }

@@ -2,8 +2,12 @@
 
 package 백준.다이나믹_프로그래밍;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.StringTokenizer;
 
 public class Boj_9461 {
     static final Input in = new Input();
@@ -27,7 +31,9 @@ public class Boj_9461 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -36,22 +42,17 @@ public class Boj_9461 {
         int nextInt() throws IOException {
             return Integer.parseInt(next());
         }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
-        }
     }
 
     static void solve() throws Exception {
         long[] d = new long[101];
         d[1] = d[2] = d[3] = 1;
-        for (int i = 4; i <= 100; i++) d[i] = d[i - 2] + d[i - 3];
+        for (int i = 4; i <= 100; i++) {
+            d[i] = d[i - 2] + d[i - 3];
+        }
         int t = in.nextInt();
-        while (t-- > 0) println(d[in.nextInt()]);
+        while (t-- > 0) {
+            println(d[in.nextInt()]);
+        }
     }
 }

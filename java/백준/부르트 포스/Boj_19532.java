@@ -2,8 +2,12 @@
 
 package 백준.부르트_포스;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.StringTokenizer;
 
 public class Boj_19532 {
     static final Input in = new Input();
@@ -27,33 +31,22 @@ public class Boj_19532 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
         }
 
-        int nextInt() throws IOException {
-            return Integer.parseInt(next());
-        }
-
         long nextLong() throws IOException {
             return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
         }
     }
 
     static void solve() throws Exception {
-        long a = in.nextLong(),
-                b = in.nextLong(),
-                c = in.nextLong(),
-                d = in.nextLong(),
-                e = in.nextLong(),
-                f = in.nextLong();
+        long a = in.nextLong(), b = in.nextLong(), c = in.nextLong(), d = in.nextLong(),
+             e = in.nextLong(), f = in.nextLong();
         long det = a * e - b * d;
         println((c * e - b * f) / det + " " + (a * f - c * d) / det);
     }

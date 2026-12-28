@@ -2,8 +2,13 @@
 
 package 백준.그래프.BFS;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.ArrayDeque;
+import java.util.StringTokenizer;
 
 public class Boj_14940 {
     static final Input in = new Input();
@@ -17,19 +22,19 @@ public class Boj_14940 {
         writer.flush();
     }
 
-    static void println(Object value) {
-        out.append(value).append('\n');
-    }
-
     static int[] ints(int n) throws IOException {
         int[] a = new int[n];
-        for (int i = 0; i < n; i++) a[i] = in.nextInt();
+        for (int i = 0; i < n; i++) {
+            a[i] = in.nextInt();
+        }
         return a;
     }
 
     static int[][] matrix(int n, int m) throws IOException {
         int[][] a = new int[n][];
-        for (int i = 0; i < n; i++) a[i] = ints(m);
+        for (int i = 0; i < n; i++) {
+            a[i] = ints(m);
+        }
         return a;
     }
 
@@ -40,7 +45,9 @@ public class Boj_14940 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -49,25 +56,21 @@ public class Boj_14940 {
         int nextInt() throws IOException {
             return Integer.parseInt(next());
         }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
-        }
     }
 
     static void solve() throws Exception {
         int n = in.nextInt(), m = in.nextInt();
         int[][] a = matrix(n, m), d = new int[n][m];
         ArrayDeque<Integer> q = new ArrayDeque<>();
-        for (int r = 0; r < n; r++)
-            for (int c = 0; c < m; c++)
-                if (a[r][c] == 2) q.add(r * m + c);
-                else if (a[r][c] == 1) d[r][c] = -1;
+        for (int r = 0; r < n; r++) {
+            for (int c = 0; c < m; c++) {
+                if (a[r][c] == 2) {
+                    q.add(r * m + c);
+                } else if (a[r][c] == 1) {
+                    d[r][c] = -1;
+                }
+            }
+        }
         while (!q.isEmpty()) {
             int u = q.remove(), r = u / m, c = u % m;
             for (int k = 0; k < 4; k++) {
@@ -79,7 +82,9 @@ public class Boj_14940 {
             }
         }
         for (int[] row : d) {
-            for (int v : row) out.append(v).append(' ');
+            for (int v : row) {
+                out.append(v).append(' ');
+            }
             out.append('\n');
         }
     }

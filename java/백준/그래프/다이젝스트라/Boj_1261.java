@@ -2,8 +2,14 @@
 
 package 백준.그래프.다이젝스트라;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.ArrayDeque;
+import java.util.Arrays;
+import java.util.StringTokenizer;
 
 public class Boj_1261 {
     static final Input in = new Input();
@@ -28,7 +34,9 @@ public class Boj_1261 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -37,23 +45,18 @@ public class Boj_1261 {
         int nextInt() throws IOException {
             return Integer.parseInt(next());
         }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
-        }
     }
 
     static void solve() throws Exception {
         int m = in.nextInt(), n = in.nextInt();
         char[][] a = new char[n][];
-        for (int i = 0; i < n; i++) a[i] = in.next().toCharArray();
+        for (int i = 0; i < n; i++) {
+            a[i] = in.next().toCharArray();
+        }
         int[][] d = new int[n][m];
-        for (int[] row : d) Arrays.fill(row, Integer.MAX_VALUE);
+        for (int[] row : d) {
+            Arrays.fill(row, Integer.MAX_VALUE);
+        }
         ArrayDeque<Integer> q = new ArrayDeque<>();
         d[0][0] = 0;
         q.add(0);
@@ -61,12 +64,17 @@ public class Boj_1261 {
             int u = q.removeFirst(), r = u / m, c = u % m;
             for (int k = 0; k < 4; k++) {
                 int nr = r + DR[k], nc = c + DC[k];
-                if (nr < 0 || nr >= n || nc < 0 || nc >= m) continue;
+                if (nr < 0 || nr >= n || nc < 0 || nc >= m) {
+                    continue;
+                }
                 int w = a[nr][nc] - '0';
                 if (d[nr][nc] > d[r][c] + w) {
                     d[nr][nc] = d[r][c] + w;
-                    if (w == 0) q.addFirst(nr * m + nc);
-                    else q.addLast(nr * m + nc);
+                    if (w == 0) {
+                        q.addFirst(nr * m + nc);
+                    } else {
+                        q.addLast(nr * m + nc);
+                    }
                 }
             }
         }

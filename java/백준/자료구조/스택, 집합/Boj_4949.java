@@ -2,11 +2,14 @@
 
 package 백준.자료구조.스택_집합;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.ArrayDeque;
 
 public class Boj_4949 {
-    static final Input in = new Input();
+    static final BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
     static final StringBuilder out = new StringBuilder();
 
     public static void main(String[] args) throws Exception {
@@ -20,41 +23,15 @@ public class Boj_4949 {
         out.append(value).append('\n');
     }
 
-    static class Input {
-        final BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
-        StringTokenizer tokens;
-
-        String next() throws IOException {
-            while (tokens == null || !tokens.hasMoreTokens()) {
-                String line = reader.readLine();
-                if (line == null) return null;
-                tokens = new StringTokenizer(line);
-            }
-            return tokens.nextToken();
-        }
-
-        int nextInt() throws IOException {
-            return Integer.parseInt(next());
-        }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
-        }
-    }
-
     static void solve() throws Exception {
         String line;
-        while ((line = in.line()) != null && !line.equals(".")) {
+        while ((line = reader.readLine()) != null && !line.equals(".")) {
             ArrayDeque<Character> s = new ArrayDeque<>();
             boolean ok = true;
             for (char c : line.toCharArray()) {
-                if (c == '(' || c == '[') s.push(c);
-                else if (c == ')' || c == ']') {
+                if (c == '(' || c == '[') {
+                    s.push(c);
+                } else if (c == ')' || c == ']') {
                     if (s.isEmpty() || s.pop() != (c == ')' ? '(' : '[')) {
                         ok = false;
                         break;

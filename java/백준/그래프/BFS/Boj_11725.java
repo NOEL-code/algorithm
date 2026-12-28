@@ -2,8 +2,15 @@
 
 package 백준.그래프.BFS;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.StringTokenizer;
 
 public class Boj_11725 {
     static final Input in = new Input();
@@ -27,7 +34,9 @@ public class Boj_11725 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -36,20 +45,13 @@ public class Boj_11725 {
         int nextInt() throws IOException {
             return Integer.parseInt(next());
         }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
-        }
     }
 
     static List<List<int[]>> graph(int n) {
         List<List<int[]>> g = new ArrayList<>();
-        for (int i = 0; i < n; i++) g.add(new ArrayList<>());
+        for (int i = 0; i < n; i++) {
+            g.add(new ArrayList<>());
+        }
         return g;
     }
 
@@ -67,12 +69,15 @@ public class Boj_11725 {
         q.add(1);
         while (!q.isEmpty()) {
             int u = q.remove();
-            for (int[] e : g.get(u))
+            for (int[] e : g.get(u)) {
                 if (p[e[0]] == 0) {
                     p[e[0]] = u;
                     q.add(e[0]);
                 }
+            }
         }
-        for (int i = 2; i <= n; i++) println(p[i]);
+        for (int i = 2; i <= n; i++) {
+            println(p[i]);
+        }
     }
 }

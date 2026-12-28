@@ -2,8 +2,13 @@
 
 package 백준.그래프.프로이드_워셜;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.Arrays;
+import java.util.StringTokenizer;
 
 public class Boj_11404 {
     static final Input in = new Input();
@@ -17,10 +22,6 @@ public class Boj_11404 {
         writer.flush();
     }
 
-    static void println(Object value) {
-        out.append(value).append('\n');
-    }
-
     static class Input {
         final BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
         StringTokenizer tokens;
@@ -28,7 +29,9 @@ public class Boj_11404 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -36,15 +39,6 @@ public class Boj_11404 {
 
         int nextInt() throws IOException {
             return Integer.parseInt(next());
-        }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
         }
     }
 
@@ -61,13 +55,19 @@ public class Boj_11404 {
             long w = in.nextInt();
             d[a][b] = Math.min(d[a][b], w);
         }
-        for (int k = 0; k < n; k++)
-            for (int i = 0; i < n; i++)
-                for (int j = 0; j < n; j++)
-                    if (d[i][k] != INF && d[k][j] != INF)
+        for (int k = 0; k < n; k++) {
+            for (int i = 0; i < n; i++) {
+                for (int j = 0; j < n; j++) {
+                    if (d[i][k] != INF && d[k][j] != INF) {
                         d[i][j] = Math.min(d[i][j], d[i][k] + d[k][j]);
+                    }
+                }
+            }
+        }
         for (long[] row : d) {
-            for (long v : row) out.append(v == INF ? 0 : v).append(' ');
+            for (long v : row) {
+                out.append(v == INF ? 0 : v).append(' ');
+            }
             out.append('\n');
         }
     }

@@ -2,8 +2,13 @@
 
 package 백준.정렬;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.Arrays;
+import java.util.StringTokenizer;
 
 public class Boj_2309 {
     static final Input in = new Input();
@@ -22,7 +27,9 @@ public class Boj_2309 {
 
     static int[] ints(int n) throws IOException {
         int[] a = new int[n];
-        for (int i = 0; i < n; i++) a[i] = in.nextInt();
+        for (int i = 0; i < n; i++) {
+            a[i] = in.nextInt();
+        }
         return a;
     }
 
@@ -33,7 +40,9 @@ public class Boj_2309 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -42,26 +51,23 @@ public class Boj_2309 {
         int nextInt() throws IOException {
             return Integer.parseInt(next());
         }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
-        }
     }
 
     static void solve() throws Exception {
         int[] a = ints(9);
         Arrays.sort(a);
         int sum = Arrays.stream(a).sum();
-        for (int i = 0; i < 9; i++)
-            for (int j = i + 1; j < 9; j++)
+        for (int i = 0; i < 9; i++) {
+            for (int j = i + 1; j < 9; j++) {
                 if (sum - a[i] - a[j] == 100) {
-                    for (int k = 0; k < 9; k++) if (k != i && k != j) println(a[k]);
+                    for (int k = 0; k < 9; k++) {
+                        if (k != i && k != j) {
+                            println(a[k]);
+                        }
+                    }
                     return;
                 }
+            }
+        }
     }
 }

@@ -2,8 +2,12 @@
 
 package 백준.수학;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.StringTokenizer;
 
 public class Boj_1629 {
     static final Input in = new Input();
@@ -27,23 +31,16 @@ public class Boj_1629 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
         }
 
-        int nextInt() throws IOException {
-            return Integer.parseInt(next());
-        }
-
         long nextLong() throws IOException {
             return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
         }
     }
 
@@ -51,7 +48,9 @@ public class Boj_1629 {
         long a = in.nextLong(), b = in.nextLong(), c = in.nextLong(), ans = 1 % c;
         a %= c;
         while (b > 0) {
-            if ((b & 1) == 1) ans = ans * a % c;
+            if ((b & 1) == 1) {
+                ans = ans * a % c;
+            }
             a = a * a % c;
             b >>= 1;
         }

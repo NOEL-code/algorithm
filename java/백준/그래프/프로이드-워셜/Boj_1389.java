@@ -2,8 +2,13 @@
 
 package 백준.그래프.프로이드_워셜;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.Arrays;
+import java.util.StringTokenizer;
 
 public class Boj_1389 {
     static final Input in = new Input();
@@ -28,7 +33,9 @@ public class Boj_1389 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -36,15 +43,6 @@ public class Boj_1389 {
 
         int nextInt() throws IOException {
             return Integer.parseInt(next());
-        }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
         }
     }
 
@@ -62,16 +60,22 @@ public class Boj_1389 {
             d[a][b] = Math.min(d[a][b], w);
             d[b][a] = w;
         }
-        for (int k = 0; k < n; k++)
-            for (int i = 0; i < n; i++)
-                for (int j = 0; j < n; j++)
-                    if (d[i][k] != INF && d[k][j] != INF)
+        for (int k = 0; k < n; k++) {
+            for (int i = 0; i < n; i++) {
+                for (int j = 0; j < n; j++) {
+                    if (d[i][k] != INF && d[k][j] != INF) {
                         d[i][j] = Math.min(d[i][j], d[i][k] + d[k][j]);
+                    }
+                }
+            }
+        }
         int ans = 0;
         long best = Long.MAX_VALUE;
         for (int i = 0; i < n; i++) {
             long sum = 0;
-            for (long v : d[i]) sum += v;
+            for (long v : d[i]) {
+                sum += v;
+            }
             if (sum < best) {
                 best = sum;
                 ans = i + 1;

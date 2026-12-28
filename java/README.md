@@ -1,8 +1,8 @@
 # Java 알고리즘 풀이
 
-`python/` 아래의 Python 파일 272개를 같은 하위 디렉토리의 Java 파일로 옮겼습니다. 백준 문제는 `Boj_문제번호.java`와 `public class Boj_문제번호` 형식을 사용합니다. 각 파일 첫 줄에서 Python 원본 경로를 확인할 수 있습니다.
+`python/` 아래의 Python 파일 272개를 같은 하위 디렉토리의 Java 파일로 옮겼습니다. 백준 문제는 `Boj_문제번호.java`와 `public class Boj_문제번호` 형식을 사용합니다. 변환한 파일의 첫 줄에서 Python 원본 경로를 확인할 수 있습니다.
 
-모든 풀이에서 `BufferedReader`로 입력받고 `StringBuilder`에 결과를 모아 `BufferedWriter`로 출력합니다. 공백 구분 입력에는 `StringTokenizer`를 사용합니다. 필요한 도우미는 각 파일 안에 있으므로 별도 공통 라이브러리 없이 파일 하나만 제출할 수 있습니다. 큰 합·거리에는 `long`, 하노이·큰 피보나치 수에는 `BigInteger`를 사용합니다.
+표준 입력이 있는 풀이는 `BufferedReader`로 읽고, `StringBuilder`에 모은 결과를 `BufferedWriter`로 출력합니다. 공백 구분 입력에는 `StringTokenizer`를 사용합니다. 필요한 도우미는 각 파일 안에 있으므로 별도 공통 라이브러리 없이 파일 하나만 제출할 수 있습니다. 큰 합·거리에는 `long`, 하노이·큰 피보나치 수에는 `BigInteger`를 사용합니다.
 
 ## 실행
 

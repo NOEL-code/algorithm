@@ -2,8 +2,15 @@
 
 package 백준.그래프.밸만_포드;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.StringTokenizer;
 
 public class Boj_11657 {
     static final Input in = new Input();
@@ -28,7 +35,9 @@ public class Boj_11657 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -36,15 +45,6 @@ public class Boj_11657 {
 
         int nextInt() throws IOException {
             return Integer.parseInt(next());
-        }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
         }
     }
 
@@ -61,15 +61,25 @@ public class Boj_11657 {
         boolean cycle = false;
         for (int i = 1; i <= n; i++) {
             boolean changed = false;
-            for (int[] e : edges)
+            for (int[] e : edges) {
                 if (d[e[0]] != INF && d[e[1]] > d[e[0]] + e[2]) {
                     d[e[1]] = d[e[0]] + e[2];
                     changed = true;
-                    if (i == n) cycle = true;
+                    if (i == n) {
+                        cycle = true;
+                    }
                 }
-            if (!changed) break;
+            }
+            if (!changed) {
+                break;
+            }
         }
-        if (cycle) println(-1);
-        else for (int i = 2; i <= n; i++) println(d[i] == INF ? -1 : d[i]);
+        if (cycle) {
+            println(-1);
+        } else {
+            for (int i = 2; i <= n; i++) {
+                println(d[i] == INF ? -1 : d[i]);
+            }
+        }
     }
 }

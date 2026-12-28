@@ -2,8 +2,13 @@
 
 package 백준.자료구조.덱_큐;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.ArrayDeque;
+import java.util.StringTokenizer;
 
 public class Boj_1966 {
     static final Input in = new Input();
@@ -27,7 +32,9 @@ public class Boj_1966 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -35,15 +42,6 @@ public class Boj_1966 {
 
         int nextInt() throws IOException {
             return Integer.parseInt(next());
-        }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
         }
     }
 
@@ -61,9 +59,14 @@ public class Boj_1966 {
             while (!q.isEmpty()) {
                 int[] x = q.remove();
                 boolean higher = false;
-                for (int p = x[1] + 1; p <= 9; p++) if (freq[p] > 0) higher = true;
-                if (higher) q.add(x);
-                else {
+                for (int p = x[1] + 1; p <= 9; p++) {
+                    if (freq[p] > 0) {
+                        higher = true;
+                    }
+                }
+                if (higher) {
+                    q.add(x);
+                } else {
                     freq[x[1]]--;
                     count++;
                     if (x[0] == target) {

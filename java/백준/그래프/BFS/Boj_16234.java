@@ -2,8 +2,15 @@
 
 package 백준.그래프.BFS;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.StringTokenizer;
 
 public class Boj_16234 {
     static final Input in = new Input();
@@ -23,13 +30,17 @@ public class Boj_16234 {
 
     static int[] ints(int n) throws IOException {
         int[] a = new int[n];
-        for (int i = 0; i < n; i++) a[i] = in.nextInt();
+        for (int i = 0; i < n; i++) {
+            a[i] = in.nextInt();
+        }
         return a;
     }
 
     static int[][] matrix(int n, int m) throws IOException {
         int[][] a = new int[n][];
-        for (int i = 0; i < n; i++) a[i] = ints(m);
+        for (int i = 0; i < n; i++) {
+            a[i] = ints(m);
+        }
         return a;
     }
 
@@ -40,7 +51,9 @@ public class Boj_16234 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -48,15 +61,6 @@ public class Boj_16234 {
 
         int nextInt() throws IOException {
             return Integer.parseInt(next());
-        }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
         }
     }
 
@@ -66,10 +70,12 @@ public class Boj_16234 {
         while (true) {
             boolean[][] seen = new boolean[n][n];
             int[][] next = new int[n][];
-            for (int i = 0; i < n; i++) next[i] = a[i].clone();
+            for (int i = 0; i < n; i++) {
+                next[i] = a[i].clone();
+            }
             boolean changed = false;
-            for (int r = 0; r < n; r++)
-                for (int c = 0; c < n; c++)
+            for (int r = 0; r < n; r++) {
+                for (int c = 0; c < n; c++) {
                     if (!seen[r][c]) {
                         List<Integer> group = new ArrayList<>();
                         ArrayDeque<Integer> q = new ArrayDeque<>();
@@ -82,8 +88,9 @@ public class Boj_16234 {
                             sum += a[x][y];
                             for (int k = 0; k < 4; k++) {
                                 int nx = x + DR[k], ny = y + DC[k];
-                                if (nx < 0 || nx >= n || ny < 0 || ny >= n || seen[nx][ny])
+                                if (nx < 0 || nx >= n || ny < 0 || ny >= n || seen[nx][ny]) {
                                     continue;
+                                }
                                 int diff = Math.abs(a[x][y] - a[nx][ny]);
                                 if (diff >= low && diff <= high) {
                                     seen[nx][ny] = true;
@@ -93,11 +100,17 @@ public class Boj_16234 {
                         }
                         for (int p : group) {
                             int value = sum / group.size();
-                            if (a[p / n][p % n] != value) changed = true;
+                            if (a[p / n][p % n] != value) {
+                                changed = true;
+                            }
                             next[p / n][p % n] = value;
                         }
                     }
-            if (!changed) break;
+                }
+            }
+            if (!changed) {
+                break;
+            }
             a = next;
             days++;
         }

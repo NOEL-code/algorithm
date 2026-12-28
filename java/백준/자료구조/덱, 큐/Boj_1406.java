@@ -2,8 +2,12 @@
 
 package 백준.자료구조.덱_큐;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.StringTokenizer;
 
 public class Boj_1406 {
     static final Input in = new Input();
@@ -16,10 +20,6 @@ public class Boj_1406 {
         writer.flush();
     }
 
-    static void println(Object value) {
-        out.append(value).append('\n');
-    }
-
     static class Input {
         final BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
         StringTokenizer tokens;
@@ -27,7 +27,9 @@ public class Boj_1406 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -35,10 +37,6 @@ public class Boj_1406 {
 
         int nextInt() throws IOException {
             return Integer.parseInt(next());
-        }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
         }
 
         String line() throws IOException {
@@ -67,7 +65,9 @@ public class Boj_1406 {
                     }
                     break;
                 case "B":
-                    if (left.length() > 0) left.setLength(left.length() - 1);
+                    if (left.length() > 0) {
+                        left.setLength(left.length() - 1);
+                    }
                     break;
                 case "P":
                     left.append(in.next());

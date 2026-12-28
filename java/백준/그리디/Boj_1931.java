@@ -2,8 +2,14 @@
 
 package 백준.그리디;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.StringTokenizer;
 
 public class Boj_1931 {
     static final Input in = new Input();
@@ -22,13 +28,17 @@ public class Boj_1931 {
 
     static int[] ints(int n) throws IOException {
         int[] a = new int[n];
-        for (int i = 0; i < n; i++) a[i] = in.nextInt();
+        for (int i = 0; i < n; i++) {
+            a[i] = in.nextInt();
+        }
         return a;
     }
 
     static int[][] matrix(int n, int m) throws IOException {
         int[][] a = new int[n][];
-        for (int i = 0; i < n; i++) a[i] = ints(m);
+        for (int i = 0; i < n; i++) {
+            a[i] = ints(m);
+        }
         return a;
     }
 
@@ -39,7 +49,9 @@ public class Boj_1931 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -48,15 +60,6 @@ public class Boj_1931 {
         int nextInt() throws IOException {
             return Integer.parseInt(next());
         }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
-        }
     }
 
     static void solve() throws Exception {
@@ -64,11 +67,12 @@ public class Boj_1931 {
         int[][] a = matrix(n, 2);
         Arrays.sort(a, Comparator.<int[]>comparingInt(x -> x[1]).thenComparingInt(x -> x[0]));
         int ans = 0, end = 0;
-        for (int[] x : a)
+        for (int[] x : a) {
             if (x[0] >= end) {
                 ans++;
                 end = x[1];
             }
+        }
         println(ans);
     }
 }

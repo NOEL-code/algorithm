@@ -2,8 +2,13 @@
 
 package 백준.자료구조.덱_큐;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.ArrayDeque;
+import java.util.StringTokenizer;
 
 public class Boj_2346 {
     static final Input in = new Input();
@@ -16,13 +21,11 @@ public class Boj_2346 {
         writer.flush();
     }
 
-    static void println(Object value) {
-        out.append(value).append('\n');
-    }
-
     static int[] ints(int n) throws IOException {
         int[] a = new int[n];
-        for (int i = 0; i < n; i++) a[i] = in.nextInt();
+        for (int i = 0; i < n; i++) {
+            a[i] = in.nextInt();
+        }
         return a;
     }
 
@@ -33,7 +36,9 @@ public class Boj_2346 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -42,31 +47,30 @@ public class Boj_2346 {
         int nextInt() throws IOException {
             return Integer.parseInt(next());
         }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
-        }
     }
 
     static void solve() throws Exception {
         int n = in.nextInt();
         int[] a = ints(n);
         ArrayDeque<Integer> q = new ArrayDeque<>();
-        for (int i = 0; i < n; i++) q.add(i);
+        for (int i = 0; i < n; i++) {
+            q.add(i);
+        }
         while (!q.isEmpty()) {
             int idx = q.removeFirst();
             out.append(idx + 1).append(' ');
-            if (q.isEmpty()) break;
+            if (q.isEmpty()) {
+                break;
+            }
             int move = a[idx];
             if (move > 0) {
-                for (int j = 0; j < (move - 1) % q.size(); j++) q.addLast(q.removeFirst());
+                for (int j = 0; j < (move - 1) % q.size(); j++) {
+                    q.addLast(q.removeFirst());
+                }
             } else {
-                for (int j = 0; j < (-move) % q.size(); j++) q.addFirst(q.removeLast());
+                for (int j = 0; j < (-move) % q.size(); j++) {
+                    q.addFirst(q.removeLast());
+                }
             }
         }
     }

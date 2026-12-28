@@ -2,8 +2,12 @@
 
 package 백준.부르트_포스;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.StringTokenizer;
 
 public class Boj_1018 {
     static final Input in = new Input();
@@ -27,7 +31,9 @@ public class Boj_1018 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -36,29 +42,27 @@ public class Boj_1018 {
         int nextInt() throws IOException {
             return Integer.parseInt(next());
         }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
-        }
     }
 
     static void solve() throws Exception {
         int n = in.nextInt(), m = in.nextInt(), ans = 64;
         char[][] a = new char[n][];
-        for (int i = 0; i < n; i++) a[i] = in.next().toCharArray();
-        for (int r = 0; r + 8 <= n; r++)
+        for (int i = 0; i < n; i++) {
+            a[i] = in.next().toCharArray();
+        }
+        for (int r = 0; r + 8 <= n; r++) {
             for (int c = 0; c + 8 <= m; c++) {
                 int wrong = 0;
-                for (int i = 0; i < 8; i++)
-                    for (int j = 0; j < 8; j++)
-                        if (a[r + i][c + j] != ((i + j) % 2 == 0 ? 'W' : 'B')) wrong++;
+                for (int i = 0; i < 8; i++) {
+                    for (int j = 0; j < 8; j++) {
+                        if (a[r + i][c + j] != ((i + j) % 2 == 0 ? 'W' : 'B')) {
+                            wrong++;
+                        }
+                    }
+                }
                 ans = Math.min(ans, Math.min(wrong, 64 - wrong));
             }
+        }
         println(ans);
     }
 }

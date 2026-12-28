@@ -2,8 +2,14 @@
 
 package 백준.그래프.BFS;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.ArrayDeque;
+import java.util.Arrays;
+import java.util.StringTokenizer;
 
 public class Boj_5427 {
     static final Input in = new Input();
@@ -28,7 +34,9 @@ public class Boj_5427 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -36,15 +44,6 @@ public class Boj_5427 {
 
         int nextInt() throws IOException {
             return Integer.parseInt(next());
-        }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
         }
     }
 
@@ -64,19 +63,17 @@ public class Boj_5427 {
                         fire[r][c] = 0;
                         q.add(r * m + c);
                     }
-                    if (a[r][c] == '@') start = r * m + c;
+                    if (a[r][c] == '@') {
+                        start = r * m + c;
+                    }
                 }
             }
             while (!q.isEmpty()) {
                 int u = q.remove(), r = u / m, c = u % m;
                 for (int k = 0; k < 4; k++) {
                     int nr = r + DR[k], nc = c + DC[k];
-                    if (nr >= 0
-                            && nr < n
-                            && nc >= 0
-                            && nc < m
-                            && a[nr][nc] != '#'
-                            && fire[nr][nc] == Integer.MAX_VALUE) {
+                    if (nr >= 0 && nr < n && nc >= 0 && nc < m && a[nr][nc] != '#'
+                        && fire[nr][nc] == Integer.MAX_VALUE) {
                         fire[nr][nc] = fire[r][c] + 1;
                         q.add(nr * m + nc);
                     }

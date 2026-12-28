@@ -2,8 +2,16 @@
 
 package 백준.그래프.DFS;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.StringTokenizer;
 
 public class Boj_24479 {
     static final Input in = new Input();
@@ -27,7 +35,9 @@ public class Boj_24479 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -36,20 +46,13 @@ public class Boj_24479 {
         int nextInt() throws IOException {
             return Integer.parseInt(next());
         }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
-        }
     }
 
     static List<List<int[]>> graph(int n) {
         List<List<int[]>> g = new ArrayList<>();
-        for (int i = 0; i < n; i++) g.add(new ArrayList<>());
+        for (int i = 0; i < n; i++) {
+            g.add(new ArrayList<>());
+        }
         return g;
     }
 
@@ -61,19 +64,28 @@ public class Boj_24479 {
             g.get(a).add(new int[] {b});
             g.get(b).add(new int[] {a});
         }
-        for (List<int[]> edges : g) edges.sort(Comparator.comparingInt(e -> e[0]));
+        for (List<int[]> edges : g) {
+            edges.sort(Comparator.comparingInt(e -> e[0]));
+        }
         int[] order = new int[n + 1];
         int count = 0;
         ArrayDeque<Integer> s = new ArrayDeque<>();
         s.push(start);
         while (!s.isEmpty()) {
             int u = s.pop();
-            if (order[u] != 0) continue;
+            if (order[u] != 0) {
+                continue;
+            }
             order[u] = ++count;
             List<int[]> edges = g.get(u);
-            for (int i = edges.size() - 1; i >= 0; i--)
-                if (order[edges.get(i)[0]] == 0) s.push(edges.get(i)[0]);
+            for (int i = edges.size() - 1; i >= 0; i--) {
+                if (order[edges.get(i)[0]] == 0) {
+                    s.push(edges.get(i)[0]);
+                }
+            }
         }
-        for (int i = 1; i <= n; i++) println(order[i]);
+        for (int i = 1; i <= n; i++) {
+            println(order[i]);
+        }
     }
 }

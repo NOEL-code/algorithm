@@ -2,8 +2,13 @@
 
 package 백준.그리디;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.PriorityQueue;
+import java.util.StringTokenizer;
 
 public class Boj_1715 {
     static final Input in = new Input();
@@ -27,7 +32,9 @@ public class Boj_1715 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -40,17 +47,14 @@ public class Boj_1715 {
         long nextLong() throws IOException {
             return Long.parseLong(next());
         }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
-        }
     }
 
     static void solve() throws Exception {
         int n = in.nextInt();
         PriorityQueue<Long> q = new PriorityQueue<>();
-        while (n-- > 0) q.add(in.nextLong());
+        while (n-- > 0) {
+            q.add(in.nextLong());
+        }
         long ans = 0;
         while (q.size() > 1) {
             long s = q.poll() + q.poll();

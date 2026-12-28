@@ -2,8 +2,13 @@
 
 package 백준.백트래킹;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.Arrays;
+import java.util.StringTokenizer;
 
 public class Boj_15666 {
     static final Input in = new Input();
@@ -16,13 +21,11 @@ public class Boj_15666 {
         writer.flush();
     }
 
-    static void println(Object value) {
-        out.append(value).append('\n');
-    }
-
     static int[] ints(int n) throws IOException {
         int[] a = new int[n];
-        for (int i = 0; i < n; i++) a[i] = in.nextInt();
+        for (int i = 0; i < n; i++) {
+            a[i] = in.nextInt();
+        }
         return a;
     }
 
@@ -33,7 +36,9 @@ public class Boj_15666 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -41,15 +46,6 @@ public class Boj_15666 {
 
         int nextInt() throws IOException {
             return Integer.parseInt(next());
-        }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
         }
     }
 
@@ -69,13 +65,17 @@ public class Boj_15666 {
 
     static void enumerate(int depth, int start) {
         if (depth == m) {
-            for (int x : path) out.append(x).append(' ');
+            for (int x : path) {
+                out.append(x).append(' ');
+            }
             out.append('\n');
             return;
         }
         Integer last = null;
         for (int i = start; i < n; i++) {
-            if ((last != null && last == values[i])) continue;
+            if ((last != null && last == values[i])) {
+                continue;
+            }
             last = values[i];
             used[i] = true;
             path[depth] = values[i];

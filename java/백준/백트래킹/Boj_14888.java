@@ -2,8 +2,12 @@
 
 package 백준.백트래킹;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.StringTokenizer;
 
 public class Boj_14888 {
     static final Input in = new Input();
@@ -22,7 +26,9 @@ public class Boj_14888 {
 
     static int[] ints(int n) throws IOException {
         int[] a = new int[n];
-        for (int i = 0; i < n; i++) a[i] = in.nextInt();
+        for (int i = 0; i < n; i++) {
+            a[i] = in.nextInt();
+        }
         return a;
     }
 
@@ -33,7 +39,9 @@ public class Boj_14888 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -41,15 +49,6 @@ public class Boj_14888 {
 
         int nextInt() throws IOException {
             return Integer.parseInt(next());
-        }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
         }
     }
 
@@ -71,17 +70,16 @@ public class Boj_14888 {
             minimum = Math.min(minimum, value);
             return;
         }
-        for (int op = 0; op < 4; op++)
+        for (int op = 0; op < 4; op++) {
             if (operators[op] > 0) {
                 operators[op]--;
-                long next =
-                        op == 0
-                                ? value + numbers[i]
-                                : op == 1
-                                        ? value - numbers[i]
-                                        : op == 2 ? value * numbers[i] : value / numbers[i];
+                long next = op == 0 ? value + numbers[i]
+                    : op == 1       ? value - numbers[i]
+                    : op == 2       ? value * numbers[i]
+                                    : value / numbers[i];
                 calculate(i + 1, next);
                 operators[op]++;
             }
+        }
     }
 }

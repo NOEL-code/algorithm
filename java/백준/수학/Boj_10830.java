@@ -2,8 +2,12 @@
 
 package 백준.수학;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.StringTokenizer;
 
 public class Boj_10830 {
     static final Input in = new Input();
@@ -16,19 +20,19 @@ public class Boj_10830 {
         writer.flush();
     }
 
-    static void println(Object value) {
-        out.append(value).append('\n');
-    }
-
     static int[] ints(int n) throws IOException {
         int[] a = new int[n];
-        for (int i = 0; i < n; i++) a[i] = in.nextInt();
+        for (int i = 0; i < n; i++) {
+            a[i] = in.nextInt();
+        }
         return a;
     }
 
     static int[][] matrix(int n, int m) throws IOException {
         int[][] a = new int[n][];
-        for (int i = 0; i < n; i++) a[i] = ints(m);
+        for (int i = 0; i < n; i++) {
+            a[i] = ints(m);
+        }
         return a;
     }
 
@@ -39,7 +43,9 @@ public class Boj_10830 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -52,11 +58,6 @@ public class Boj_10830 {
         long nextLong() throws IOException {
             return Long.parseLong(next());
         }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
-        }
     }
 
     static void solve() throws Exception {
@@ -65,15 +66,21 @@ public class Boj_10830 {
         int[][] a = matrix(n, n), res = new int[n][n];
         for (int i = 0; i < n; i++) {
             res[i][i] = 1;
-            for (int j = 0; j < n; j++) a[i][j] %= 1000;
+            for (int j = 0; j < n; j++) {
+                a[i][j] %= 1000;
+            }
         }
         while (b > 0) {
-            if ((b & 1) == 1) res = multiply(res, a);
+            if ((b & 1) == 1) {
+                res = multiply(res, a);
+            }
             a = multiply(a, a);
             b >>= 1;
         }
         for (int[] row : res) {
-            for (int v : row) out.append(v).append(' ');
+            for (int v : row) {
+                out.append(v).append(' ');
+            }
             out.append('\n');
         }
     }
@@ -81,9 +88,13 @@ public class Boj_10830 {
     static int[][] multiply(int[][] a, int[][] b) {
         int n = a.length;
         int[][] c = new int[n][n];
-        for (int i = 0; i < n; i++)
-            for (int k = 0; k < n; k++)
-                for (int j = 0; j < n; j++) c[i][j] = (c[i][j] + a[i][k] * b[k][j]) % 1000;
+        for (int i = 0; i < n; i++) {
+            for (int k = 0; k < n; k++) {
+                for (int j = 0; j < n; j++) {
+                    c[i][j] = (c[i][j] + a[i][k] * b[k][j]) % 1000;
+                }
+            }
+        }
         return c;
     }
 }

@@ -2,8 +2,14 @@
 
 package 백준.그래프.BFS;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.ArrayDeque;
+import java.util.Arrays;
+import java.util.StringTokenizer;
 
 public class Boj_17836 {
     static final Input in = new Input();
@@ -23,13 +29,17 @@ public class Boj_17836 {
 
     static int[] ints(int n) throws IOException {
         int[] a = new int[n];
-        for (int i = 0; i < n; i++) a[i] = in.nextInt();
+        for (int i = 0; i < n; i++) {
+            a[i] = in.nextInt();
+        }
         return a;
     }
 
     static int[][] matrix(int n, int m) throws IOException {
         int[][] a = new int[n][];
-        for (int i = 0; i < n; i++) a[i] = ints(m);
+        for (int i = 0; i < n; i++) {
+            a[i] = ints(m);
+        }
         return a;
     }
 
@@ -40,7 +50,9 @@ public class Boj_17836 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -49,22 +61,17 @@ public class Boj_17836 {
         int nextInt() throws IOException {
             return Integer.parseInt(next());
         }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
-        }
     }
 
     static void solve() throws Exception {
         int n = in.nextInt(), m = in.nextInt(), limit = in.nextInt();
         int[][] a = matrix(n, m);
         int[][][] d = new int[n][m][2];
-        for (int[][] row : d) for (int[] cell : row) Arrays.fill(cell, -1);
+        for (int[][] row : d) {
+            for (int[] cell : row) {
+                Arrays.fill(cell, -1);
+            }
+        }
         ArrayDeque<int[]> q = new ArrayDeque<>();
         int sword = a[0][0] == 2 ? 1 : 0;
         q.add(new int[] {0, 0, sword});
@@ -78,7 +85,9 @@ public class Boj_17836 {
             }
             for (int k = 0; k < 4; k++) {
                 int nr = r + DR[k], nc = c + DC[k];
-                if (nr < 0 || nr >= n || nc < 0 || nc >= m || s == 0 && a[nr][nc] == 1) continue;
+                if (nr < 0 || nr >= n || nc < 0 || nc >= m || s == 0 && a[nr][nc] == 1) {
+                    continue;
+                }
                 int ns = s == 1 || a[nr][nc] == 2 ? 1 : 0;
                 if (d[nr][nc][ns] < 0) {
                     d[nr][nc][ns] = d[r][c][s] + 1;

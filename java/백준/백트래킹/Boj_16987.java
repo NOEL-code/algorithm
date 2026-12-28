@@ -2,8 +2,12 @@
 
 package 백준.백트래킹;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.StringTokenizer;
 
 public class Boj_16987 {
     static final Input in = new Input();
@@ -22,13 +26,17 @@ public class Boj_16987 {
 
     static int[] ints(int n) throws IOException {
         int[] a = new int[n];
-        for (int i = 0; i < n; i++) a[i] = in.nextInt();
+        for (int i = 0; i < n; i++) {
+            a[i] = in.nextInt();
+        }
         return a;
     }
 
     static int[][] matrix(int n, int m) throws IOException {
         int[][] a = new int[n][];
-        for (int i = 0; i < n; i++) a[i] = ints(m);
+        for (int i = 0; i < n; i++) {
+            a[i] = ints(m);
+        }
         return a;
     }
 
@@ -39,7 +47,9 @@ public class Boj_16987 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -47,15 +57,6 @@ public class Boj_16987 {
 
         int nextInt() throws IOException {
             return Integer.parseInt(next());
-        }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
         }
     }
 
@@ -72,7 +73,11 @@ public class Boj_16987 {
     static void hit(int i) {
         if (i == eggs.length) {
             int count = 0;
-            for (int[] egg : eggs) if (egg[0] <= 0) count++;
+            for (int[] egg : eggs) {
+                if (egg[0] <= 0) {
+                    count++;
+                }
+            }
             best = Math.max(best, count);
             return;
         }
@@ -81,7 +86,7 @@ public class Boj_16987 {
             return;
         }
         boolean any = false;
-        for (int j = 0; j < eggs.length; j++)
+        for (int j = 0; j < eggs.length; j++) {
             if (j != i && eggs[j][0] > 0) {
                 any = true;
                 eggs[i][0] -= eggs[j][1];
@@ -90,6 +95,9 @@ public class Boj_16987 {
                 eggs[i][0] += eggs[j][1];
                 eggs[j][0] += eggs[i][1];
             }
-        if (!any) hit(i + 1);
+        }
+        if (!any) {
+            hit(i + 1);
+        }
     }
 }

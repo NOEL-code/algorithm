@@ -2,8 +2,15 @@
 
 package 백준.정렬;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.StringTokenizer;
 
 public class Boj_17140 {
     static final Input in = new Input();
@@ -27,7 +34,9 @@ public class Boj_17140 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -36,27 +45,24 @@ public class Boj_17140 {
         int nextInt() throws IOException {
             return Integer.parseInt(next());
         }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
-        }
     }
 
     static void solve() throws Exception {
         int r = in.nextInt() - 1, c = in.nextInt() - 1, k = in.nextInt(), rows = 3, cols = 3;
         int[][] a = new int[100][100];
-        for (int i = 0; i < 3; i++) for (int j = 0; j < 3; j++) a[i][j] = in.nextInt();
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                a[i][j] = in.nextInt();
+            }
+        }
         for (int t = 0; t <= 100; t++) {
             if (a[r][c] == k) {
                 println(t);
                 return;
             }
-            if (t == 100) break;
+            if (t == 100) {
+                break;
+            }
             boolean byRow = rows >= cols;
             int count = byRow ? rows : cols, len = byRow ? cols : rows, next = 0;
             int[][] b = new int[100][100];
@@ -64,14 +70,22 @@ public class Boj_17140 {
                 int[] f = new int[101];
                 for (int j = 0; j < len; j++) {
                     int v = byRow ? a[i][j] : a[j][i];
-                    if (v != 0) f[v]++;
+                    if (v != 0) {
+                        f[v]++;
+                    }
                 }
                 List<int[]> pairs = new ArrayList<>();
-                for (int v = 1; v <= 100; v++) if (f[v] > 0) pairs.add(new int[] {v, f[v]});
+                for (int v = 1; v <= 100; v++) {
+                    if (f[v] > 0) {
+                        pairs.add(new int[] {v, f[v]});
+                    }
+                }
                 pairs.sort(Comparator.<int[]>comparingInt(x -> x[1]).thenComparingInt(x -> x[0]));
                 int pos = 0;
                 for (int[] p : pairs) {
-                    if (pos == 100) break;
+                    if (pos == 100) {
+                        break;
+                    }
                     if (byRow) {
                         b[i][pos++] = p[0];
                         b[i][pos++] = p[1];
@@ -83,8 +97,11 @@ public class Boj_17140 {
                 next = Math.max(next, pos);
             }
             a = b;
-            if (byRow) cols = next;
-            else rows = next;
+            if (byRow) {
+                cols = next;
+            } else {
+                rows = next;
+            }
         }
         println(-1);
     }

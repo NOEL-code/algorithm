@@ -2,8 +2,13 @@
 
 package 백준.자료구조.힙;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.StringTokenizer;
+import java.util.TreeMap;
 
 public class Boj_7662 {
     static final Input in = new Input();
@@ -27,7 +32,9 @@ public class Boj_7662 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -35,15 +42,6 @@ public class Boj_7662 {
 
         int nextInt() throws IOException {
             return Integer.parseInt(next());
-        }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
         }
     }
 
@@ -55,11 +53,15 @@ public class Boj_7662 {
             while (n-- > 0) {
                 String cmd = in.next();
                 int x = in.nextInt();
-                if (cmd.equals("I")) m.merge(x, 1, Integer::sum);
-                else if (!m.isEmpty()) {
+                if (cmd.equals("I")) {
+                    m.merge(x, 1, Integer::sum);
+                } else if (!m.isEmpty()) {
                     int key = x == 1 ? m.lastKey() : m.firstKey();
-                    if (m.get(key) == 1) m.remove(key);
-                    else m.put(key, m.get(key) - 1);
+                    if (m.get(key) == 1) {
+                        m.remove(key);
+                    } else {
+                        m.put(key, m.get(key) - 1);
+                    }
                 }
             }
             println(m.isEmpty() ? "EMPTY" : m.lastKey() + " " + m.firstKey());

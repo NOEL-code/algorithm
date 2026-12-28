@@ -2,8 +2,14 @@
 
 package 백준.백트래킹;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.StringTokenizer;
 
 public class Boj_15686 {
     static final Input in = new Input();
@@ -27,7 +33,9 @@ public class Boj_15686 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -36,26 +44,22 @@ public class Boj_15686 {
         int nextInt() throws IOException {
             return Integer.parseInt(next());
         }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
-        }
     }
 
     static void solve() throws Exception {
         int n = in.nextInt();
         choose = in.nextInt();
-        for (int r = 0; r < n; r++)
+        for (int r = 0; r < n; r++) {
             for (int c = 0; c < n; c++) {
                 int v = in.nextInt();
-                if (v == 1) houses.add(new int[] {r, c});
-                if (v == 2) stores.add(new int[] {r, c});
+                if (v == 1) {
+                    houses.add(new int[] {r, c});
+                }
+                if (v == 2) {
+                    stores.add(new int[] {r, c});
+                }
             }
+        }
         selected = new int[choose];
         select(0, 0);
         println(best);

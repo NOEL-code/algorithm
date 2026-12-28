@@ -2,8 +2,12 @@
 
 package 백준.다이나믹_프로그래밍;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.StringTokenizer;
 
 public class Boj_2156 {
     static final Input in = new Input();
@@ -27,7 +31,9 @@ public class Boj_2156 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -36,24 +42,19 @@ public class Boj_2156 {
         int nextInt() throws IOException {
             return Integer.parseInt(next());
         }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
-        }
     }
 
     static void solve() throws Exception {
         int n = in.nextInt();
         long[] a = new long[n + 1], d = new long[n + 1];
-        for (int i = 1; i <= n; i++) a[i] = in.nextInt();
+        for (int i = 1; i <= n; i++) {
+            a[i] = in.nextInt();
+        }
         for (int i = 1; i <= n; i++) {
             d[i] = Math.max(d[i - 1], a[i] + (i >= 2 ? d[i - 2] : 0));
-            if (i >= 2) d[i] = Math.max(d[i], a[i] + a[i - 1] + (i >= 3 ? d[i - 3] : 0));
+            if (i >= 2) {
+                d[i] = Math.max(d[i], a[i] + a[i - 1] + (i >= 3 ? d[i - 3] : 0));
+            }
         }
         println(d[n]);
     }

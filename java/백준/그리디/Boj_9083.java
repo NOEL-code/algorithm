@@ -2,8 +2,17 @@
 
 package 백준.그리디;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.List;
+import java.util.StringTokenizer;
+import java.util.TreeMap;
 
 public class Boj_9083 {
     static final Input in = new Input();
@@ -27,7 +36,9 @@ public class Boj_9083 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -36,15 +47,6 @@ public class Boj_9083 {
         int nextInt() throws IOException {
             return Integer.parseInt(next());
         }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
-        }
     }
 
     static void solve() throws Exception {
@@ -52,9 +54,13 @@ public class Boj_9083 {
         while (t-- > 0) {
             int d = in.nextInt(), a = in.nextInt();
             List<int[]> bus = new ArrayList<>();
-            for (int i = 0; i < a; i++) bus.add(new int[] {minutes(in.next()), 0});
+            for (int i = 0; i < a; i++) {
+                bus.add(new int[] {minutes(in.next()), 0});
+            }
             int b = in.nextInt();
-            for (int i = 0; i < b; i++) bus.add(new int[] {minutes(in.next()), 1});
+            for (int i = 0; i < b; i++) {
+                bus.add(new int[] {minutes(in.next()), 1});
+            }
             bus.sort(Comparator.comparingInt(x -> x[0]));
             List<TreeMap<Integer, Integer>> ready = Arrays.asList(new TreeMap<>(), new TreeMap<>());
             int count = 0;
@@ -62,11 +68,15 @@ public class Boj_9083 {
                 int time = event[0], side = event[1];
                 TreeMap<Integer, Integer> here = ready.get(side), there = ready.get(1 - side);
                 Integer available = here.floorKey(time);
-                if (available != null) removeTime(here, available);
-                else {
+                if (available != null) {
+                    removeTime(here, available);
+                } else {
                     available = there.isEmpty() ? null : there.firstKey();
-                    if (available != null && available + d <= time) removeTime(there, available);
-                    else count++;
+                    if (available != null && available + d <= time) {
+                        removeTime(there, available);
+                    } else {
+                        count++;
+                    }
                 }
                 there.merge(time + d, 1, Integer::sum);
             }
@@ -80,7 +90,10 @@ public class Boj_9083 {
     }
 
     static void removeTime(TreeMap<Integer, Integer> m, int k) {
-        if (m.get(k) == 1) m.remove(k);
-        else m.put(k, m.get(k) - 1);
+        if (m.get(k) == 1) {
+            m.remove(k);
+        } else {
+            m.put(k, m.get(k) - 1);
+        }
     }
 }

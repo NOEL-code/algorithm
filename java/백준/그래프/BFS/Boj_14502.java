@@ -2,8 +2,15 @@
 
 package 백준.그래프.BFS;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.StringTokenizer;
 
 public class Boj_14502 {
     static final Input in = new Input();
@@ -23,13 +30,17 @@ public class Boj_14502 {
 
     static int[] ints(int n) throws IOException {
         int[] a = new int[n];
-        for (int i = 0; i < n; i++) a[i] = in.nextInt();
+        for (int i = 0; i < n; i++) {
+            a[i] = in.nextInt();
+        }
         return a;
     }
 
     static int[][] matrix(int n, int m) throws IOException {
         int[][] a = new int[n][];
-        for (int i = 0; i < n; i++) a[i] = ints(m);
+        for (int i = 0; i < n; i++) {
+            a[i] = ints(m);
+        }
         return a;
     }
 
@@ -40,7 +51,9 @@ public class Boj_14502 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -49,31 +62,31 @@ public class Boj_14502 {
         int nextInt() throws IOException {
             return Integer.parseInt(next());
         }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
-        }
     }
 
     static void solve() throws Exception {
         int n = in.nextInt(), m = in.nextInt(), ans = 0;
         int[][] a = matrix(n, m);
         List<Integer> empty = new ArrayList<>();
-        for (int r = 0; r < n; r++)
-            for (int c = 0; c < m; c++) if (a[r][c] == 0) empty.add(r * m + c);
-        for (int i = 0; i < empty.size(); i++)
-            for (int j = i + 1; j < empty.size(); j++)
+        for (int r = 0; r < n; r++) {
+            for (int c = 0; c < m; c++) {
+                if (a[r][c] == 0) {
+                    empty.add(r * m + c);
+                }
+            }
+        }
+        for (int i = 0; i < empty.size(); i++) {
+            for (int j = i + 1; j < empty.size(); j++) {
                 for (int k = j + 1; k < empty.size(); k++) {
                     int[][] b = new int[n][];
                     ArrayDeque<Integer> q = new ArrayDeque<>();
                     for (int r = 0; r < n; r++) {
                         b[r] = a[r].clone();
-                        for (int c = 0; c < m; c++) if (b[r][c] == 2) q.add(r * m + c);
+                        for (int c = 0; c < m; c++) {
+                            if (b[r][c] == 2) {
+                                q.add(r * m + c);
+                            }
+                        }
                     }
                     for (int idx : new int[] {i, j, k}) {
                         int p = empty.get(idx);
@@ -93,6 +106,8 @@ public class Boj_14502 {
                     }
                     ans = Math.max(ans, safe);
                 }
+            }
+        }
         println(ans);
     }
 }

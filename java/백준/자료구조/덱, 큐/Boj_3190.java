@@ -2,8 +2,15 @@
 
 package 백준.자료구조.덱_큐;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.ArrayDeque;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.StringTokenizer;
 
 public class Boj_3190 {
     static final Input in = new Input();
@@ -28,7 +35,9 @@ public class Boj_3190 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -37,24 +46,19 @@ public class Boj_3190 {
         int nextInt() throws IOException {
             return Integer.parseInt(next());
         }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
-        }
     }
 
     static void solve() throws Exception {
         int n = in.nextInt(), k = in.nextInt();
         int[][] board = new int[n][n];
-        while (k-- > 0) board[in.nextInt() - 1][in.nextInt() - 1] = 1;
+        while (k-- > 0) {
+            board[in.nextInt() - 1][in.nextInt() - 1] = 1;
+        }
         int l = in.nextInt();
         Map<Integer, String> turns = new HashMap<>();
-        while (l-- > 0) turns.put(in.nextInt(), in.next());
+        while (l-- > 0) {
+            turns.put(in.nextInt(), in.next());
+        }
         ArrayDeque<Integer> snake = new ArrayDeque<>();
         snake.add(0);
         board[0][0] = 2;
@@ -63,14 +67,18 @@ public class Boj_3190 {
             time++;
             r += DR[d];
             c += DC[d];
-            if (r < 0 || r >= n || c < 0 || c >= n || board[r][c] == 2) break;
+            if (r < 0 || r >= n || c < 0 || c >= n || board[r][c] == 2) {
+                break;
+            }
             if (board[r][c] != 1) {
                 int tail = snake.removeFirst();
                 board[tail / n][tail % n] = 0;
             }
             board[r][c] = 2;
             snake.addLast(r * n + c);
-            if (turns.containsKey(time)) d = (d + (turns.get(time).equals("D") ? 1 : 3)) % 4;
+            if (turns.containsKey(time)) {
+                d = (d + (turns.get(time).equals("D") ? 1 : 3)) % 4;
+            }
         }
         println(time);
     }

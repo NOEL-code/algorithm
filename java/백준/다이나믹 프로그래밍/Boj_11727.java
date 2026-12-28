@@ -2,8 +2,12 @@
 
 package 백준.다이나믹_프로그래밍;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.StringTokenizer;
 
 public class Boj_11727 {
     static final Input in = new Input();
@@ -27,7 +31,9 @@ public class Boj_11727 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -36,15 +42,6 @@ public class Boj_11727 {
         int nextInt() throws IOException {
             return Integer.parseInt(next());
         }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
-        }
     }
 
     static void solve() throws Exception {
@@ -52,7 +49,9 @@ public class Boj_11727 {
         int[] d = new int[Math.max(3, n + 1)];
         d[0] = 1;
         d[1] = 1;
-        for (int i = 2; i <= n; i++) d[i] = (d[i - 1] + 2 * d[i - 2]) % 10007;
+        for (int i = 2; i <= n; i++) {
+            d[i] = (d[i - 1] + 2 * d[i - 2]) % 10007;
+        }
         println(d[n]);
     }
 }

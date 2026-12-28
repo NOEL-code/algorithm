@@ -2,8 +2,13 @@
 
 package 백준.그리디;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.Arrays;
+import java.util.StringTokenizer;
 
 public class Boj_1448 {
     static final Input in = new Input();
@@ -22,7 +27,9 @@ public class Boj_1448 {
 
     static int[] ints(int n) throws IOException {
         int[] a = new int[n];
-        for (int i = 0; i < n; i++) a[i] = in.nextInt();
+        for (int i = 0; i < n; i++) {
+            a[i] = in.nextInt();
+        }
         return a;
     }
 
@@ -33,7 +40,9 @@ public class Boj_1448 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -42,26 +51,18 @@ public class Boj_1448 {
         int nextInt() throws IOException {
             return Integer.parseInt(next());
         }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
-        }
     }
 
     static void solve() throws Exception {
         int n = in.nextInt();
         int[] a = ints(n);
         Arrays.sort(a);
-        for (int i = n - 1; i >= 2; i--)
+        for (int i = n - 1; i >= 2; i--) {
             if ((long) a[i] < a[i - 1] + (long) a[i - 2]) {
                 println((long) a[i] + a[i - 1] + a[i - 2]);
                 return;
             }
+        }
         println(-1);
     }
 }

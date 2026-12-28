@@ -2,8 +2,13 @@
 
 package 백준.이분탐색;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.Arrays;
+import java.util.StringTokenizer;
 
 public class Boj_2805 {
     static final Input in = new Input();
@@ -22,7 +27,9 @@ public class Boj_2805 {
 
     static int[] ints(int n) throws IOException {
         int[] a = new int[n];
-        for (int i = 0; i < n; i++) a[i] = in.nextInt();
+        for (int i = 0; i < n; i++) {
+            a[i] = in.nextInt();
+        }
         return a;
     }
 
@@ -33,7 +40,9 @@ public class Boj_2805 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -46,11 +55,6 @@ public class Boj_2805 {
         long nextLong() throws IOException {
             return Long.parseLong(next());
         }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
-        }
     }
 
     static void solve() throws Exception {
@@ -60,11 +64,15 @@ public class Boj_2805 {
         long l = 0, r = Arrays.stream(a).max().getAsInt(), ans = 0;
         while (l <= r) {
             long mid = (l + r) / 2, sum = 0;
-            for (int x : a) sum += Math.max(0, x - mid);
+            for (int x : a) {
+                sum += Math.max(0, x - mid);
+            }
             if (sum >= need) {
                 ans = mid;
                 l = mid + 1;
-            } else r = mid - 1;
+            } else {
+                r = mid - 1;
+            }
         }
         println(ans);
     }

@@ -2,8 +2,16 @@
 
 package 백준.자료구조.힙;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.StringTokenizer;
+import java.util.TreeSet;
 
 public class Boj_21939 {
     static final Input in = new Input();
@@ -22,7 +30,9 @@ public class Boj_21939 {
 
     static int[] ints(int n) throws IOException {
         int[] a = new int[n];
-        for (int i = 0; i < n; i++) a[i] = in.nextInt();
+        for (int i = 0; i < n; i++) {
+            a[i] = in.nextInt();
+        }
         return a;
     }
 
@@ -33,7 +43,9 @@ public class Boj_21939 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -42,22 +54,12 @@ public class Boj_21939 {
         int nextInt() throws IOException {
             return Integer.parseInt(next());
         }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
-        }
     }
 
     static void solve() throws Exception {
         int n = in.nextInt();
         TreeSet<int[]> set =
-                new TreeSet<>(
-                        Comparator.<int[]>comparingInt(x -> x[1]).thenComparingInt(x -> x[0]));
+            new TreeSet<>(Comparator.<int[]>comparingInt(x -> x[1]).thenComparingInt(x -> x[0]));
         Map<Integer, int[]> map = new HashMap<>();
         while (n-- > 0) {
             int[] p = ints(2);
@@ -68,14 +70,19 @@ public class Boj_21939 {
         while (m-- > 0) {
             String cmd = in.next();
             int p = in.nextInt();
-            if (cmd.equals("recommend")) println((p == 1 ? set.last() : set.first())[0]);
-            else if (cmd.equals("solved")) {
+            if (cmd.equals("recommend")) {
+                println((p == 1 ? set.last() : set.first())[0]);
+            } else if (cmd.equals("solved")) {
                 int[] old = map.remove(p);
-                if (old != null) set.remove(old);
+                if (old != null) {
+                    set.remove(old);
+                }
             } else {
                 int level = in.nextInt();
                 int[] old = map.remove(p);
-                if (old != null) set.remove(old);
+                if (old != null) {
+                    set.remove(old);
+                }
                 int[] value = {p, level};
                 map.put(p, value);
                 set.add(value);

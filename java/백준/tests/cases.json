@@ -1,762 +1,762 @@
 [
   {
-    "file": "구현/1032 명령 프롬프트.java",
+    "file": "구현/Boj_1032.java",
     "input": "3\nconfig.sys\nconfig.inf\nconfigures\n",
     "expected": "config????\n",
     "comparison": "tokens"
   },
   {
-    "file": "구현/14499 주사위 굴리기.java",
+    "file": "구현/Boj_14499.java",
     "input": "4 2 0 0 8\n0 2\n3 4\n5 6\n7 8\n4 4 4 1 3 3 3 2\n",
     "expected": "0\n0\n3\n0\n0\n8\n6\n3\n",
     "comparison": "tokens"
   },
   {
-    "file": "구현/14503 로봇 청소기.java",
+    "file": "구현/Boj_14503.java",
     "input": "3 3\n1 1 0\n1 1 1\n1 0 1\n1 1 1\n",
     "expected": "1\n",
     "comparison": "tokens"
   },
   {
-    "file": "구현/14719 빗물.java",
+    "file": "구현/Boj_14719.java",
     "input": "4 4\n3 0 1 4\n",
     "expected": "5\n",
     "comparison": "tokens"
   },
   {
-    "file": "구현/1475 방 번호.java",
+    "file": "구현/Boj_1475.java",
     "input": "9999\n",
     "expected": "2\n",
     "comparison": "tokens"
   },
   {
-    "file": "구현/14890 경사로.java",
+    "file": "구현/Boj_14890.java",
     "input": "3 2\n1 1 2\n1 1 2\n1 1 2\n",
     "expected": "6\n",
     "comparison": "tokens"
   },
   {
-    "file": "구현/14891 톱니바퀴.java",
+    "file": "구현/Boj_14891.java",
     "input": "10101111\n01111101\n11001110\n00000010\n2\n3 -1\n1 1\n",
     "expected": "7\n",
     "comparison": "tokens"
   },
   {
-    "file": "구현/17144 미세먼지 안녕.java",
+    "file": "구현/Boj_17144.java",
     "input": "7 8 1\n0 0 0 0 0 0 0 9\n0 0 0 0 3 0 0 8\n-1 0 5 0 0 0 22 0\n-1 8 0 0 0 0 0 0\n0 0 0 0 0 10 43 0\n0 0 5 0 15 0 0 0\n0 0 40 0 0 0 20 0\n",
     "expected": "188\n",
     "comparison": "tokens"
   },
   {
-    "file": "구현/20055 컨베이어 벨트 위의 로봇.java",
+    "file": "구현/Boj_20055.java",
     "input": "3 2\n1 2 1 2 1 2\n",
     "expected": "2\n",
     "comparison": "tokens"
   },
   {
-    "file": "구현/20056 마법사 상어와 파이어볼.java",
+    "file": "구현/Boj_20056.java",
     "input": "4 2 1\n1 1 5 2 2\n1 4 7 1 6\n",
     "expected": "8\n",
     "comparison": "tokens"
   },
   {
-    "file": "구현/21608 상어 초등학교.java",
+    "file": "구현/Boj_21608.java",
     "input": "2\n1 2 3 4 5\n2 1 3 4 5\n3 1 2 4 5\n4 1 2 3 5\n",
     "expected": "40\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/1043 거짓말.java",
+    "file": "그래프/Boj_1043.java",
     "input": "4 3\n1 1\n2 1 2\n2 2 3\n1 4\n",
     "expected": "1",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/1260 DFS와 BFS.java",
+    "file": "그래프/Boj_1260.java",
     "input": "4 5 1\n1 2\n1 3\n1 4\n2 4\n3 4\n",
     "expected": "1 2 4 3 \n1 2 3 4 ",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/5639 이진 검색 트리.java",
+    "file": "그래프/Boj_5639.java",
     "input": "50\n30\n24\n5\n28\n45\n98\n52\n60\n",
     "expected": "5\n28\n24\n45\n30\n60\n52\n98\n50\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/BFS/10026 적록색약.java",
+    "file": "그래프/BFS/Boj_10026.java",
     "input": "3\nRRB\nGGB\nBBB\n",
     "expected": "3 2\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/BFS/1012 유기농 배추.java",
+    "file": "그래프/BFS/Boj_1012.java",
     "input": "1\n3 3 4\n0 0\n1 0\n2 2\n2 1\n",
     "expected": "2\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/BFS/11724 연결 요소의 개수.java",
+    "file": "그래프/BFS/Boj_11724.java",
     "input": "6 5\n1 2\n2 5\n5 1\n3 4\n4 6\n",
     "expected": "2",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/BFS/11725 트리의 부모 찾기.java",
+    "file": "그래프/BFS/Boj_11725.java",
     "input": "5\n1 2\n1 3\n2 4\n3 5\n",
     "expected": "1\n1\n2\n3\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/BFS/12851 숨바꼭질 2.java",
+    "file": "그래프/BFS/Boj_12851.java",
     "input": "5 17\n",
     "expected": "4\n2",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/BFS/13549 숨바꼭질 3.java",
+    "file": "그래프/BFS/Boj_13549.java",
     "input": "5 17\n",
     "expected": "2\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/BFS/14502 연구소.java",
+    "file": "그래프/BFS/Boj_14502.java",
     "input": "3 3\n2 0 0\n0 0 0\n0 0 0\n",
     "expected": "5\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/BFS/14940 쉬운 최단거리.java",
+    "file": "그래프/BFS/Boj_14940.java",
     "input": "3 3\n1 0 1\n2 0 1\n1 0 1\n",
     "expected": "1 0 -1\n0 0 -1\n1 0 -1\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/BFS/16234 인구 이동.java",
+    "file": "그래프/BFS/Boj_16234.java",
     "input": "2 20 50\n50 30\n20 40\n",
     "expected": "1\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/BFS/16236 아기 상어.java",
+    "file": "그래프/BFS/Boj_16236.java",
     "input": "3\n0 0 1\n0 0 0\n0 9 0\n",
     "expected": "3\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/BFS/16928 뱀과 사다리 게임.java",
+    "file": "그래프/BFS/Boj_16928.java",
     "input": "1 0\n2 100\n",
     "expected": "1\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/BFS/16953 A -> B.java",
+    "file": "그래프/BFS/Boj_16953.java",
     "input": "2 162\n",
     "expected": "5\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/BFS/1697 숨바꼭질.java",
+    "file": "그래프/BFS/Boj_1697.java",
     "input": "5 17\n",
     "expected": "4\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/BFS/17836 공주님을 구해라.java",
+    "file": "그래프/BFS/Boj_17836.java",
     "input": "3 3 5\n0 0 0\n1 1 1\n0 2 0\n",
     "expected": "Fail\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/BFS/21736 헌내기는 친구가 필요해.java",
+    "file": "그래프/BFS/Boj_21736.java",
     "input": "3 3\nIOP\nXXX\nPOP\n",
     "expected": "1\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/BFS/2178 미로 탐색.java",
+    "file": "그래프/BFS/Boj_2178.java",
     "input": "2 2\n11\n01\n",
     "expected": "3\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/BFS/2206 벽 부수고 이동하기.java",
+    "file": "그래프/BFS/Boj_2206.java",
     "input": "6 4\n0100\n1110\n1000\n0000\n0111\n0000\n",
     "expected": "15",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/BFS/2573 빙산.java",
+    "file": "그래프/BFS/Boj_2573.java",
     "input": "5 7\n0 0 0 0 0 0 0\n0 2 4 5 3 0 0\n0 3 0 2 5 2 0\n0 7 6 2 4 0 0\n0 0 0 0 0 0 0\n",
     "expected": "2\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/BFS/2589 보물섬.java",
+    "file": "그래프/BFS/Boj_2589.java",
     "input": "3 3\nLLW\nLLW\nWLL\n",
     "expected": "4\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/BFS/2606 바이러스.java",
+    "file": "그래프/BFS/Boj_2606.java",
     "input": "4\n2\n1 2\n2 3\n",
     "expected": "2\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/BFS/2933 미네랄.java",
+    "file": "그래프/BFS/Boj_2933.java",
     "input": "5 4\n....\n.xx.\n.x..\n.x..\n.x..\n1\n3\n",
     "expected": "....\n....\n.xx.\n.x..\n.x..\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/BFS/5014 스타트링크.java",
+    "file": "그래프/BFS/Boj_5014.java",
     "input": "10 1 10 2 1\n",
     "expected": "6\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/BFS/5427 불.java",
+    "file": "그래프/BFS/Boj_5427.java",
     "input": "2\n3 3\n...\n.@.\n.*.\n3 3\n###\n#@#\n###\n",
     "expected": "2\nIMPOSSIBLE\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/BFS/6593 상범 빌딩.java",
+    "file": "그래프/BFS/Boj_6593.java",
     "input": "1 2 3\nS..\n##E\n\n0 0 0\n",
     "expected": "Escaped in 3 minute(s).\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/BFS/7569 토마토.java",
+    "file": "그래프/BFS/Boj_7569.java",
     "input": "2 2 2\n1 0\n0 0\n0 0\n0 0\n",
     "expected": "3\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/BFS/7576 토마토.java",
+    "file": "그래프/BFS/Boj_7576.java",
     "input": "3 2\n1 0 0\n0 -1 0\n",
     "expected": "3\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/BFS/9019 DSLR.java",
+    "file": "그래프/BFS/Boj_9019.java",
     "input": "3\n1234 3412\n1000 1\n1 16\n",
     "expected": "LL\nL\nDDDD\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/BFS/9205 맥주 마시면서 걸어가기.java",
+    "file": "그래프/BFS/Boj_9205.java",
     "input": "2\n0\n0 0\n1000 0\n0\n0 0\n1001 0\n",
     "expected": "happy\nsad\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/DFS/1167 트리의 지름.java",
+    "file": "그래프/DFS/Boj_1167.java",
     "input": "3\n1 2 3 -1\n2 1 3 3 4 -1\n3 2 4 -1\n",
     "expected": "7\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/DFS/14500 테트로미노.java",
+    "file": "그래프/DFS/Boj_14500.java",
     "input": "2 4\n1 2 3 4\n4 3 2 1\n",
     "expected": "12\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/DFS/1967 트리의 지름.java",
+    "file": "그래프/DFS/Boj_1967.java",
     "input": "3\n1 2 3\n2 3 4\n",
     "expected": "7",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/DFS/1987 알파벳.java",
+    "file": "그래프/DFS/Boj_1987.java",
     "input": "2 4\nCAAB\nADCB\n",
     "expected": "3\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/DFS/24479 알고리즘 수업 - 깊이 우선 탐식 1.java",
+    "file": "그래프/DFS/Boj_24479.java",
     "input": "5 5 1\n1 4\n1 2\n2 3\n2 4\n3 4\n",
     "expected": "1\n2\n3\n4\n0\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/DFS/2644 촌수계산.java",
+    "file": "그래프/DFS/Boj_2644.java",
     "input": "5\n3 5\n4\n1 2\n1 3\n2 4\n2 5\n",
     "expected": "3\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/DFS/3182 한동이는 공부가 하기 싫어.java",
+    "file": "그래프/DFS/Boj_3182.java",
     "input": "4\n2\n3\n2\n1\n",
     "expected": "4\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/DFS/4803 트리.java",
+    "file": "그래프/DFS/Boj_4803.java",
     "input": "3 3\n1 2\n2 3\n3 1\n3 1\n1 2\n0 0\n",
     "expected": "Case 1: No trees.\nCase 2: A forest of 2 trees.",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/DFS/상근이의 여행.java",
+    "file": "그래프/DFS/Boj_9372.java",
     "input": "1\n3 3\n1 2\n2 3\n1 3\n",
     "expected": "2\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/다이젝스트라/10282 해킹.java",
+    "file": "그래프/다이젝스트라/Boj_10282.java",
     "input": "1\n3 2 2\n2 1 5\n3 2 5\n",
     "expected": "2 5\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/다이젝스트라/11779 최소비용 구하기 2.java",
+    "file": "그래프/다이젝스트라/Boj_11779.java",
     "input": "4\n5\n1 2 2\n1 3 5\n2 3 1\n2 4 10\n3 4 2\n1 4\n",
     "expected": "5\n4\n1 2 3 4\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/다이젝스트라/1238 파티.java",
+    "file": "그래프/다이젝스트라/Boj_1238.java",
     "input": "3 6 2\n1 2 2\n2 1 3\n1 3 5\n3 1 6\n2 3 4\n3 2 1\n",
     "expected": "5\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/다이젝스트라/1261 알고스팟.java",
+    "file": "그래프/다이젝스트라/Boj_1261.java",
     "input": "3 3\n011\n111\n110\n",
     "expected": "3\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/다이젝스트라/14938 서강그라운드.java",
+    "file": "그래프/다이젝스트라/Boj_14938.java",
     "input": "3 3 2\n5 10 20\n1 2 2\n2 3 3\n",
     "expected": "35\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/다이젝스트라/1504 특정한 최단 경로.java",
+    "file": "그래프/다이젝스트라/Boj_1504.java",
     "input": "4 6\n1 2 3\n2 3 3\n3 4 1\n1 3 5\n2 4 5\n1 4 4\n2 3\n",
     "expected": "7\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/다이젝스트라/1753 최단경로.java",
+    "file": "그래프/다이젝스트라/Boj_1753.java",
     "input": "5 6\n1\n5 1 1\n1 2 2\n1 3 3\n2 3 4\n2 4 5\n3 4 6\n",
     "expected": "0\n2\n3\n7\nINF\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/다이젝스트라/1916 최소비용 구하기.java",
+    "file": "그래프/다이젝스트라/Boj_1916.java",
     "input": "4\n5\n1 2 2\n1 3 5\n2 3 1\n2 4 10\n3 4 2\n1 4\n",
     "expected": "5\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/밸만-포드/11657 타임머신.java",
+    "file": "그래프/밸만-포드/Boj_11657.java",
     "input": "3 3\n1 2 4\n1 3 3\n2 3 -1\n",
     "expected": "4\n3\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/밸만-포드/1865 웜홀.java",
+    "file": "그래프/밸만-포드/Boj_1865.java",
     "input": "1\n3 0 2\n2 3 1\n3 2 1\n",
     "expected": "YES\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/최소신장트리/1197 최소 스패닝 트리.java",
+    "file": "그래프/최소신장트리/Boj_1197.java",
     "input": "3 3\n1 2 1\n2 3 2\n1 3 3\n",
     "expected": "3\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/프로이드-워셜/11403 경로 찾기.java",
+    "file": "그래프/프로이드-워셜/Boj_11403.java",
     "input": "3\n0 1 0\n0 0 1\n1 0 0\n",
     "expected": "1 1 1\n1 1 1\n1 1 1\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/프로이드-워셜/11404 플로이드.java",
+    "file": "그래프/프로이드-워셜/Boj_11404.java",
     "input": "3\n4\n1 2 2\n2 3 3\n1 3 8\n1 2 4\n",
     "expected": "0 2 5 \n0 0 3 \n0 0 0 \n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/프로이드-워셜/1389 케빈 베이컨의 6단계 법칙.java",
+    "file": "그래프/프로이드-워셜/Boj_1389.java",
     "input": "5 5\n1 3\n1 4\n4 5\n4 3\n3 2\n",
     "expected": "3\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/프로이드-워셜/1956 운동.java",
+    "file": "그래프/프로이드-워셜/Boj_1956.java",
     "input": "3 4\n1 2 1\n2 3 1\n3 1 1\n1 3 5\n",
     "expected": "3\n",
     "comparison": "tokens"
   },
   {
-    "file": "그리디/11000 강의실 배정.java",
+    "file": "그리디/Boj_11000.java",
     "input": "3\n1 3\n2 4\n3 5\n",
     "expected": "2\n",
     "comparison": "tokens"
   },
   {
-    "file": "그리디/11047 동전.java",
+    "file": "그리디/Boj_11047.java",
     "input": "3 14\n1\n5\n10\n",
     "expected": "5\n",
     "comparison": "tokens"
   },
   {
-    "file": "그리디/11399 ATM.java",
+    "file": "그리디/Boj_11399.java",
     "input": "5\n3 1 4 3 2\n",
     "expected": "32\n",
     "comparison": "tokens"
   },
   {
-    "file": "그리디/13305 주유소.java",
+    "file": "그리디/Boj_13305.java",
     "input": "4\n2 3 1\n5 2 4 1\n",
     "expected": "18\n",
     "comparison": "tokens"
   },
   {
-    "file": "그리디/1448 삼각형 만들기.java",
+    "file": "그리디/Boj_1448.java",
     "input": "5\n1\n2\n3\n4\n5\n",
     "expected": "12\n",
     "comparison": "tokens"
   },
   {
-    "file": "그리디/1541 잃어버린 괄호.java",
+    "file": "그리디/Boj_1541.java",
     "input": "55-50+40\n",
     "expected": "-35",
     "comparison": "tokens"
   },
   {
-    "file": "그리디/1715 카드 정렬하기.java",
+    "file": "그리디/Boj_1715.java",
     "input": "3\n10\n20\n40\n",
     "expected": "100\n",
     "comparison": "tokens"
   },
   {
-    "file": "그리디/1744 수 묶기.java",
+    "file": "그리디/Boj_1744.java",
     "input": "6\n-2\n-1\n0\n1\n2\n3\n",
     "expected": "9\n",
     "comparison": "tokens"
   },
   {
-    "file": "그리디/1931 회의실 배정.java",
+    "file": "그리디/Boj_1931.java",
     "input": "5\n1 4\n3 5\n0 6\n5 7\n8 9\n",
     "expected": "3\n",
     "comparison": "tokens"
   },
   {
-    "file": "그리디/2812 크게 만들기.java",
+    "file": "그리디/Boj_2812.java",
     "input": "10 4\n4177252841\n",
     "expected": "775841",
     "comparison": "tokens"
   },
   {
-    "file": "그리디/9083 셔틀버스.java",
+    "file": "그리디/Boj_9083.java",
     "input": "2\n10\n2\n09:00\n09:30\n2\n09:10\n09:40\n30\n1\n09:00\n1\n09:00\n",
     "expected": "1\n2\n",
     "comparison": "tokens"
   },
   {
-    "file": "다이나믹 프로그래밍/11052 카드 구매하기.java",
+    "file": "다이나믹 프로그래밍/Boj_11052.java",
     "input": "4\n1 5 6 7\n",
     "expected": "10\n",
     "comparison": "tokens"
   },
   {
-    "file": "다이나믹 프로그래밍/11053 가장 긴 증가하는 부분 수열.java",
+    "file": "다이나믹 프로그래밍/Boj_11053.java",
     "input": "6\n10 20 10 30 20 50\n",
     "expected": "4\n",
     "comparison": "tokens"
   },
   {
-    "file": "다이나믹 프로그래밍/11055 가장 큰 증가하는 부분 수열.java",
+    "file": "다이나믹 프로그래밍/Boj_11055.java",
     "input": "6\n10 20 10 30 20 50\n",
     "expected": "110\n",
     "comparison": "tokens"
   },
   {
-    "file": "다이나믹 프로그래밍/1149 RGB거리.java",
+    "file": "다이나믹 프로그래밍/Boj_1149.java",
     "input": "3\n26 40 83\n49 60 57\n13 89 99\n",
     "expected": "96\n",
     "comparison": "tokens"
   },
   {
-    "file": "다이나믹 프로그래밍/11659 구간 합 구하기 4.java",
+    "file": "다이나믹 프로그래밍/Boj_11659.java",
     "input": "5 3\n5 4 3 2 1\n1 3\n2 4\n5 5\n",
     "expected": "12\n9\n1\n",
     "comparison": "tokens"
   },
   {
-    "file": "다이나믹 프로그래밍/11660 구간 합 구하기 5.java",
+    "file": "다이나믹 프로그래밍/Boj_11660.java",
     "input": "2 2\n1 2\n3 4\n1 1 2 2\n2 2 2 2\n",
     "expected": "10\n4\n",
     "comparison": "tokens"
   },
   {
-    "file": "다이나믹 프로그래밍/11726 2xn 타일링.java",
+    "file": "다이나믹 프로그래밍/Boj_11726.java",
     "input": "1\n",
     "expected": "1",
     "comparison": "tokens"
   },
   {
-    "file": "다이나믹 프로그래밍/11727 2xn 타일링2.java",
+    "file": "다이나믹 프로그래밍/Boj_11727.java",
     "input": "1\n",
     "expected": "1",
     "comparison": "tokens"
   },
   {
-    "file": "다이나믹 프로그래밍/12865 평범한 베낭.java",
+    "file": "다이나믹 프로그래밍/Boj_12865.java",
     "input": "4 7\n6 13\n4 8\n3 6\n5 12\n",
     "expected": "14\n",
     "comparison": "tokens"
   },
   {
-    "file": "다이나믹 프로그래밍/1463 1로 만들기.java",
+    "file": "다이나믹 프로그래밍/Boj_1463.java",
     "input": "10\n",
     "expected": "3\n",
     "comparison": "tokens"
   },
   {
-    "file": "다이나믹 프로그래밍/1535 안녕.java",
+    "file": "다이나믹 프로그래밍/Boj_1535.java",
     "input": "3\n1 21 79\n20 30 25\n",
     "expected": "50\n",
     "comparison": "tokens"
   },
   {
-    "file": "다이나믹 프로그래밍/15681 트리와 쿼리.java",
+    "file": "다이나믹 프로그래밍/Boj_15681.java",
     "input": "5 1 3\n1 2\n1 3\n2 4\n2 5\n1\n2\n3\n",
     "expected": "5\n3\n1\n\n",
     "comparison": "tokens"
   },
   {
-    "file": "다이나믹 프로그래밍/15989 1, 2, 3 더하기 4.java",
+    "file": "다이나믹 프로그래밍/Boj_15989.java",
     "input": "3\n4\n7\n10\n",
     "expected": "4\n8\n14\n",
     "comparison": "tokens"
   },
   {
-    "file": "다이나믹 프로그래밍/17070 파이프 옮기기 1.java",
+    "file": "다이나믹 프로그래밍/Boj_17070.java",
     "input": "3\n0 0 0\n0 0 0\n0 0 0\n",
     "expected": "1\n",
     "comparison": "tokens"
   },
   {
-    "file": "다이나믹 프로그래밍/1932 정수 삼각형.java",
+    "file": "다이나믹 프로그래밍/Boj_1932.java",
     "input": "3\n7\n3 8\n8 1 0\n",
     "expected": "18\n",
     "comparison": "tokens"
   },
   {
-    "file": "다이나믹 프로그래밍/2096 내려가기.java",
+    "file": "다이나믹 프로그래밍/Boj_2096.java",
     "input": "3\n1 2 3\n4 5 6\n4 9 0\n",
     "expected": "18 6\n",
     "comparison": "tokens"
   },
   {
-    "file": "다이나믹 프로그래밍/2156 포도주 시식.java",
+    "file": "다이나믹 프로그래밍/Boj_2156.java",
     "input": "6\n6\n10\n13\n9\n8\n1\n",
     "expected": "33\n",
     "comparison": "tokens"
   },
   {
-    "file": "다이나믹 프로그래밍/2193 이친수.java",
+    "file": "다이나믹 프로그래밍/Boj_2193.java",
     "input": "90\n",
     "expected": "2880067194370816120\n",
     "comparison": "tokens"
   },
   {
-    "file": "다이나믹 프로그래밍/2579 계단 오르기.java",
+    "file": "다이나믹 프로그래밍/Boj_2579.java",
     "input": "6\n10\n20\n15\n25\n10\n20\n",
     "expected": "75\n",
     "comparison": "tokens"
   },
   {
-    "file": "다이나믹 프로그래밍/30805 사전 순 최대 공통 부분 수열.java",
+    "file": "다이나믹 프로그래밍/Boj_30805.java",
     "input": "4\n1 9 7 3\n5\n1 8 7 5 3\n",
     "expected": "2\n7 3\n",
     "comparison": "tokens"
   },
   {
-    "file": "다이나믹 프로그래밍/9084 동전.java",
+    "file": "다이나믹 프로그래밍/Boj_9084.java",
     "input": "1\n2\n1 2\n100\n",
     "expected": "51\n",
     "comparison": "tokens"
   },
   {
-    "file": "다이나믹 프로그래밍/9184 신나는 함수 실행.java",
+    "file": "다이나믹 프로그래밍/Boj_9184.java",
     "input": "1 1 1\n2 2 2\n10 4 6\n-1 -1 -1\n",
     "expected": "w(1, 1, 1) = 2\nw(2, 2, 2) = 4\nw(10, 4, 6) = 523\n",
     "comparison": "tokens"
   },
   {
-    "file": "다이나믹 프로그래밍/9251 LCS.java",
+    "file": "다이나믹 프로그래밍/Boj_9251.java",
     "input": "ACAYKP\nCAPCAK\n",
     "expected": "4",
     "comparison": "tokens"
   },
   {
-    "file": "다이나믹 프로그래밍/9461 파도반 수열.java",
+    "file": "다이나믹 프로그래밍/Boj_9461.java",
     "input": "3\n1\n6\n100\n",
     "expected": "1\n3\n888855064897\n",
     "comparison": "tokens"
   },
   {
-    "file": "다이나믹 프로그래밍/9465 스티커.java",
+    "file": "다이나믹 프로그래밍/Boj_9465.java",
     "input": "2\n1\n50\n100\n3\n50 10 100\n20 40 30\n",
     "expected": "100\n190",
     "comparison": "tokens"
   },
   {
-    "file": "문자열/5525 IOIOI.java",
+    "file": "문자열/Boj_5525.java",
     "input": "1\n13\nOOIOIOIOIIOII\n",
     "expected": "4\n",
     "comparison": "tokens"
   },
   {
-    "file": "백트래킹/1182 부분수열의 합.java",
+    "file": "백트래킹/Boj_1182.java",
     "input": "5 0\n-7 -3 -2 5 8\n",
     "expected": "1\n",
     "comparison": "tokens"
   },
   {
-    "file": "백트래킹/14888 연산자 끼워넣기.java",
+    "file": "백트래킹/Boj_14888.java",
     "input": "3\n3 4 5\n1 0 1 0\n",
     "expected": "35\n17",
     "comparison": "tokens"
   },
   {
-    "file": "백트래킹/15649 N과 M (1).java",
+    "file": "백트래킹/Boj_15649.java",
     "input": "3 2\n",
     "expected": "1 2\n1 3\n2 1\n2 3\n3 1\n3 2\n",
     "comparison": "tokens"
   },
   {
-    "file": "백트래킹/15650 N과 M (2).java",
+    "file": "백트래킹/Boj_15650.java",
     "input": "3 2\n",
     "expected": "1 2\n1 3\n2 3\n",
     "comparison": "tokens"
   },
   {
-    "file": "백트래킹/15651 N과 M (3).java",
+    "file": "백트래킹/Boj_15651.java",
     "input": "3 2\n",
     "expected": "1 1\n1 2\n1 3\n2 1\n2 2\n2 3\n3 1\n3 2\n3 3\n",
     "comparison": "tokens"
   },
   {
-    "file": "백트래킹/15652 N과 M (4).java",
+    "file": "백트래킹/Boj_15652.java",
     "input": "3 2\n",
     "expected": "1 1\n1 2\n1 3\n2 2\n2 3\n3 3\n",
     "comparison": "tokens"
   },
   {
-    "file": "백트래킹/15654 N과 M (5).java",
+    "file": "백트래킹/Boj_15654.java",
     "input": "3 2\n9 8 7\n",
     "expected": "7 8\n7 9\n8 7\n8 9\n9 7\n9 8\n",
     "comparison": "tokens"
   },
   {
-    "file": "백트래킹/15663 N과 M (9).java",
+    "file": "백트래킹/Boj_15663.java",
     "input": "4 2\n9 7 9 1\n",
     "expected": "1 7\n1 9\n7 1\n7 9\n9 1\n9 7\n9 9\n",
     "comparison": "tokens"
   },
   {
-    "file": "백트래킹/15666 N과 M (12).java",
+    "file": "백트래킹/Boj_15666.java",
     "input": "4 2\n9 7 9 1\n",
     "expected": "1 1\n1 7\n1 9\n7 7\n7 9\n9 9\n",
     "comparison": "tokens"
   },
   {
-    "file": "백트래킹/15683 감시.java",
+    "file": "백트래킹/Boj_15683.java",
     "input": "4 6\n0 0 0 0 0 0\n0 0 0 0 0 0\n0 0 1 0 6 0\n0 0 0 0 0 0\n",
     "expected": "20\n",
     "comparison": "tokens"
   },
   {
-    "file": "백트래킹/15686 치킨 배달.java",
+    "file": "백트래킹/Boj_15686.java",
     "input": "3 1\n1 0 2\n0 0 0\n2 0 1\n",
     "expected": "4\n",
     "comparison": "tokens"
   },
   {
-    "file": "백트래킹/16987 계란으로 계란치기.java",
+    "file": "백트래킹/Boj_16987.java",
     "input": "3\n8 5\n1 100\n3 5\n",
     "expected": "3",
     "comparison": "tokens"
   },
   {
-    "file": "백트래킹/1759 암호 만들기.java",
+    "file": "백트래킹/Boj_1759.java",
     "input": "4 6\na t c i s w\n",
     "expected": "acis\nacit\naciw\nacst\nacsw\nactw\naist\naisw\naitw\nastw\ncist\ncisw\ncitw\nistw\n",
     "comparison": "tokens"
   },
   {
-    "file": "백트래킹/2239 스도쿠.java",
+    "file": "백트래킹/Boj_2239.java",
     "input": "103000509\n002109400\n000704000\n300502006\n060000050\n700803004\n000401000\n009205800\n804000107\n",
     "expected": "143628579\n572139468\n986754231\n391542786\n468917352\n725863914\n237481695\n619275843\n854396127\n",
     "comparison": "tokens"
   },
   {
-    "file": "백트래킹/9663 N-Queen.java",
+    "file": "백트래킹/Boj_9663.java",
     "input": "8\n",
     "expected": "92",
     "comparison": "tokens"
   },
   {
-    "file": "부르트 포스/1018 체스판 다시 칠하기.java",
+    "file": "부르트 포스/Boj_1018.java",
     "input": "8 8\nWBWBWBWB\nBWBWBWBW\nWBWBWBWB\nBWBWBWBW\nWBWBWBWB\nBWBWBWBW\nWBWBWBWB\nBWBWBWBW\n",
     "expected": "0\n",
     "comparison": "tokens"
   },
   {
-    "file": "부르트 포스/1065 한수.java",
+    "file": "부르트 포스/Boj_1065.java",
     "input": "110\n",
     "expected": "99\n",
     "comparison": "tokens"
   },
   {
-    "file": "부르트 포스/12904 A와 B.java",
+    "file": "부르트 포스/Boj_12904.java",
     "input": "B\nABBA\n",
     "expected": "1\n",
     "comparison": "tokens"
   },
   {
-    "file": "부르트 포스/12919 A와 B2.java",
+    "file": "부르트 포스/Boj_12919.java",
     "input": "A\nBABA\n",
     "expected": "1\n",
     "comparison": "tokens"
   },
   {
-    "file": "부르트 포스/14888 연산자 끼워넣기.java",
+    "file": "부르트 포스/Boj_14888.java",
     "input": "3\n3 4 5\n1 0 1 0\n",
     "expected": "35\n17",
     "comparison": "tokens"
   },
   {
-    "file": "부르트 포스/17626 Four Squares.java",
+    "file": "부르트 포스/Boj_17626.java",
     "input": "23\n",
     "expected": "4\n",
     "comparison": "tokens"
   },
   {
-    "file": "부르트 포스/18111 마인크래프트.java",
+    "file": "부르트 포스/Boj_18111.java",
     "input": "3 4 99\n0 0 0 0\n0 0 0 0\n0 0 0 1\n",
     "expected": "2 0\n",
     "comparison": "tokens"
   },
   {
-    "file": "부르트 포스/19532 수학은 비대면강의입니다.java",
+    "file": "부르트 포스/Boj_19532.java",
     "input": "1 3 -1 4 1 7\n",
     "expected": "2 -1",
     "comparison": "tokens"
   },
   {
-    "file": "부르트 포스/2839 설탕배달.java",
+    "file": "부르트 포스/Boj_2839.java",
     "input": "18\n",
     "expected": "4\n",
     "comparison": "tokens"
@@ -774,169 +774,169 @@
     "comparison": "tokens"
   },
   {
-    "file": "수학/10830 행렬 제곱.java",
+    "file": "수학/Boj_10830.java",
     "input": "2 5\n1 2\n3 4\n",
     "expected": "69 558\n337 406",
     "comparison": "tokens"
   },
   {
-    "file": "수학/11005 진법 변환 2.java",
+    "file": "수학/Boj_11005.java",
     "input": "60466175 36\n",
     "expected": "ZZZZZ\n",
     "comparison": "tokens"
   },
   {
-    "file": "수학/1193 분수찾기.java",
+    "file": "수학/Boj_1193.java",
     "input": "14\n",
     "expected": "2/4\n",
     "comparison": "tokens"
   },
   {
-    "file": "수학/1629 곱셈.java",
+    "file": "수학/Boj_1629.java",
     "input": "10 11 12\n",
     "expected": "4\n",
     "comparison": "tokens"
   },
   {
-    "file": "수학/1789 수들의 합.java",
+    "file": "수학/Boj_1789.java",
     "input": "200\n",
     "expected": "19\n",
     "comparison": "tokens"
   },
   {
-    "file": "수학/2745 진법 변환.java",
+    "file": "수학/Boj_2745.java",
     "input": "ZZZZZ 36\n",
     "expected": "60466175\n",
     "comparison": "tokens"
   },
   {
-    "file": "수학/2869 달팽이는 올라가고 싶다.java",
+    "file": "수학/Boj_2869.java",
     "input": "2 1 5\n",
     "expected": "4\n",
     "comparison": "tokens"
   },
   {
-    "file": "이분탐색/1072 게임.java",
+    "file": "이분탐색/Boj_1072.java",
     "input": "100 80\n",
     "expected": "6",
     "comparison": "tokens"
   },
   {
-    "file": "이분탐색/1253 좋다.java",
+    "file": "이분탐색/Boj_1253.java",
     "input": "5\n-2 -1 0 1 2\n",
     "expected": "3",
     "comparison": "tokens"
   },
   {
-    "file": "이분탐색/2110 공유기 설치.java",
+    "file": "이분탐색/Boj_2110.java",
     "input": "5 3\n1\n2\n8\n4\n9\n",
     "expected": "3",
     "comparison": "tokens"
   },
   {
-    "file": "이분탐색/2467 용액.java",
+    "file": "이분탐색/Boj_2467.java",
     "input": "2\n1000000000 1000000000\n",
     "expected": "1000000000 1000000000",
     "comparison": "tokens"
   },
   {
-    "file": "이분탐색/2473 세 용액.java",
+    "file": "이분탐색/Boj_2473.java",
     "input": "5\n-2 6 -97 -6 98\n",
     "expected": "-97 -2 98\n",
     "comparison": "tokens"
   },
   {
-    "file": "이분탐색/2512 예산.java",
+    "file": "이분탐색/Boj_2512.java",
     "input": "4\n120 110 140 150\n485\n",
     "expected": "127\n",
     "comparison": "tokens"
   },
   {
-    "file": "이분탐색/2805 나무 자르기.java",
+    "file": "이분탐색/Boj_2805.java",
     "input": "4 7\n20 15 10 17\n",
     "expected": "15\n",
     "comparison": "tokens"
   },
   {
-    "file": "자료구조/덱, 큐/1021 회전하는 큐.java",
+    "file": "자료구조/덱, 큐/Boj_1021.java",
     "input": "10 3\n2 9 5\n",
     "expected": "8\n",
     "comparison": "tokens"
   },
   {
-    "file": "자료구조/덱, 큐/1158 요세푸스 문제.java",
+    "file": "자료구조/덱, 큐/Boj_1158.java",
     "input": "7 3\n",
     "expected": "<3, 6, 2, 7, 5, 1, 4>\n",
     "comparison": "tokens"
   },
   {
-    "file": "자료구조/덱, 큐/11866 요세푸스 문제.java",
+    "file": "자료구조/덱, 큐/Boj_11866.java",
     "input": "7 3\n",
     "expected": "<3, 6, 2, 7, 5, 1, 4>\n",
     "comparison": "tokens"
   },
   {
-    "file": "자료구조/덱, 큐/13335 트럭.java",
+    "file": "자료구조/덱, 큐/Boj_13335.java",
     "input": "4 2 10\n7 4 5 6\n",
     "expected": "8\n",
     "comparison": "tokens"
   },
   {
-    "file": "자료구조/덱, 큐/1406 에디터.java",
+    "file": "자료구조/덱, 큐/Boj_1406.java",
     "input": "abcd\n3\nP x\nL\nP y\n",
     "expected": "abcdyx\n",
     "comparison": "tokens"
   },
   {
-    "file": "자료구조/덱, 큐/18258 큐 2.java",
+    "file": "자료구조/덱, 큐/Boj_18258.java",
     "input": "9\npop\npush 1\npush 2\nfront\nback\nsize\nempty\npop\npop\n",
     "expected": "-1\n1\n2\n2\n0\n1\n2\n",
     "comparison": "tokens"
   },
   {
-    "file": "자료구조/덱, 큐/1966 프린터 큐.java",
+    "file": "자료구조/덱, 큐/Boj_1966.java",
     "input": "2\n1 0\n5\n6 0\n1 1 9 1 1 1\n",
     "expected": "1\n5\n",
     "comparison": "tokens"
   },
   {
-    "file": "자료구조/덱, 큐/2161 카드1.java",
+    "file": "자료구조/덱, 큐/Boj_2161.java",
     "input": "7\n",
     "expected": "1 3 5 7 4 2 6 ",
     "comparison": "tokens"
   },
   {
-    "file": "자료구조/덱, 큐/2164 카드2.java",
+    "file": "자료구조/덱, 큐/Boj_2164.java",
     "input": "6\n",
     "expected": "4\n",
     "comparison": "tokens"
   },
   {
-    "file": "자료구조/덱, 큐/2346 풍선 터뜨리기.java",
+    "file": "자료구조/덱, 큐/Boj_2346.java",
     "input": "5\n3 2 1 -3 -1\n",
     "expected": "1 4 5 3 2\n",
     "comparison": "tokens"
   },
   {
-    "file": "자료구조/덱, 큐/24511 queuestack.java",
+    "file": "자료구조/덱, 큐/Boj_24511.java",
     "input": "4\n0 1 1 0\n1 2 3 4\n3\n2 4 7\n",
     "expected": "4 1 2 ",
     "comparison": "tokens"
   },
   {
-    "file": "자료구조/덱, 큐/28279 덱 2.java",
+    "file": "자료구조/덱, 큐/Boj_28279.java",
     "input": "10\n3\n1 2\n2 3\n7\n8\n5\n6\n4\n3\n6\n",
     "expected": "-1\n2\n3\n2\n0\n3\n2\n1\n",
     "comparison": "tokens"
   },
   {
-    "file": "자료구조/덱, 큐/3190 뱀.java",
+    "file": "자료구조/덱, 큐/Boj_3190.java",
     "input": "6\n3\n3 4\n2 5\n5 3\n3\n3 D\n15 L\n17 D\n",
     "expected": "9\n",
     "comparison": "tokens"
   },
   {
-    "file": "자료구조/덱, 큐/5430 AC.java",
+    "file": "자료구조/덱, 큐/Boj_5430.java",
     "input": "4\nRDD\n4\n[1,2,3,4]\nDD\n1\n[42]\nRRD\n6\n[1,1,2,3,5,8]\nD\n0\n[]\n",
     "expected": "[2,1]\nerror\n[1,2,3,5,8]\nerror\n",
     "comparison": "tokens"
@@ -948,319 +948,319 @@
     "comparison": "tokens"
   },
   {
-    "file": "자료구조/스택, 집합/10773 제로.java",
+    "file": "자료구조/스택, 집합/Boj_10773.java",
     "input": "4\n3\n0\n4\n0\n",
     "expected": "0\n",
     "comparison": "tokens"
   },
   {
-    "file": "자료구조/스택, 집합/12789 도키도키 간식드리미.java",
+    "file": "자료구조/스택, 집합/Boj_12789.java",
     "input": "5\n5 4 1 3 2\n",
     "expected": "Nice\n",
     "comparison": "tokens"
   },
   {
-    "file": "자료구조/스택, 집합/17298 오큰수.java",
+    "file": "자료구조/스택, 집합/Boj_17298.java",
     "input": "4\n3 5 2 7\n",
     "expected": "5 7 7 -1\n",
     "comparison": "tokens"
   },
   {
-    "file": "자료구조/스택, 집합/17608 막대기.java",
+    "file": "자료구조/스택, 집합/Boj_17608.java",
     "input": "5\n6\n9\n7\n6\n4\n",
     "expected": "4\n",
     "comparison": "tokens"
   },
   {
-    "file": "자료구조/스택, 집합/1918 후위 표기식.java",
+    "file": "자료구조/스택, 집합/Boj_1918.java",
     "input": "A*(B+C)\n",
     "expected": "ABC+*\n",
     "comparison": "tokens"
   },
   {
-    "file": "자료구조/스택, 집합/2493 탑.java",
+    "file": "자료구조/스택, 집합/Boj_2493.java",
     "input": "5\n6 9 5 7 4\n",
     "expected": "0 0 2 2 4 ",
     "comparison": "tokens"
   },
   {
-    "file": "자료구조/스택, 집합/28276 스택2.java",
+    "file": "자료구조/스택, 집합/Boj_28278.java",
     "input": "7\n1 3\n1 5\n5\n2\n3\n4\n2\n",
     "expected": "5\n5\n1\n0\n3\n",
     "comparison": "tokens"
   },
   {
-    "file": "자료구조/스택, 집합/4949 균형잡힌 세상.java",
+    "file": "자료구조/스택, 집합/Boj_4949.java",
     "input": "So when I die (the [first] I will see in (heaven) is a score list).\n([)]\n.\n",
     "expected": "yes\nno\n",
     "comparison": "tokens"
   },
   {
-    "file": "자료구조/스택, 집합/9012 괄호.java",
+    "file": "자료구조/스택, 집합/Boj_9012.java",
     "input": "3\n(())()\n(((()())()\n(()())((()))\n",
     "expected": "YES\nNO\nYES\n",
     "comparison": "tokens"
   },
   {
-    "file": "자료구조/스택, 집합/9935 문자열 폭발.java",
+    "file": "자료구조/스택, 집합/Boj_9935.java",
     "input": "mirkovC4nizCC44\nC4\n",
     "expected": "mirkovniz\n",
     "comparison": "tokens"
   },
   {
-    "file": "자료구조/트리/1991 트리 순회.java",
+    "file": "자료구조/트리/Boj_1991.java",
     "input": "3\nA B C\nB . .\nC . .\n",
     "expected": "ABC\nBAC\nBCA",
     "comparison": "tokens"
   },
   {
-    "file": "자료구조/힙/11279 최대 힙.java",
+    "file": "자료구조/힙/Boj_11279.java",
     "input": "7\n1\n-1\n2\n0\n0\n0\n0\n",
     "expected": "2\n1\n-1\n0\n",
     "comparison": "tokens"
   },
   {
-    "file": "자료구조/힙/11286 절댓값 힙.java",
+    "file": "자료구조/힙/Boj_11286.java",
     "input": "7\n1\n-1\n2\n0\n0\n0\n0\n",
     "expected": "-1\n1\n2\n0\n",
     "comparison": "tokens"
   },
   {
-    "file": "자료구조/힙/1927 최소 힙.java",
+    "file": "자료구조/힙/Boj_1927.java",
     "input": "7\n1\n-1\n2\n0\n0\n0\n0\n",
     "expected": "-1\n1\n2\n0\n",
     "comparison": "tokens"
   },
   {
-    "file": "자료구조/힙/21939 문제 추천 시스템.java",
+    "file": "자료구조/힙/Boj_21939.java",
     "input": "3\n1 10\n2 20\n3 20\n6\nrecommend 1\nrecommend -1\nsolved 3\nrecommend 1\nadd 1 30\nrecommend 1\n",
     "expected": "3\n1\n2\n1\n",
     "comparison": "tokens"
   },
   {
-    "file": "자료구조/힙/7662 이중 우선순위 큐.java",
+    "file": "자료구조/힙/Boj_7662.java",
     "input": "2\n5\nI 16\nI -5\nD -1\nD 1\nD 1\n4\nI 5\nI 5\nD -1\nI -1\n",
     "expected": "EMPTY\n5 -1\n",
     "comparison": "tokens"
   },
   {
-    "file": "재귀/1074 Z.java",
+    "file": "재귀/Boj_1074.java",
     "input": "2 3 1\n",
     "expected": "11\n",
     "comparison": "tokens"
   },
   {
-    "file": "재귀/1914 하노이 탑.java",
+    "file": "재귀/Boj_1914.java",
     "input": "3\n",
     "expected": "7\n1 3\n1 2\n3 2\n1 3\n2 1\n2 3\n1 3\n",
     "comparison": "tokens"
   },
   {
-    "file": "재귀/24416 알고리즘 수업 - 피보나치 수 1.java",
+    "file": "재귀/Boj_24416.java",
     "input": "5\n",
     "expected": "5 3\n",
     "comparison": "tokens"
   },
   {
-    "file": "재귀/2448 별 찍기 - 11.java",
+    "file": "재귀/Boj_2448.java",
     "input": "3\n",
     "expected": "  *  \n * * \n*****\n",
     "comparison": "lines"
   },
   {
-    "file": "재귀/25501 재귀의 귀재.java",
+    "file": "재귀/Boj_25501.java",
     "input": "3\nAAA\nABBA\nABCA\n",
     "expected": "1 2\n1 3\n0 2\n",
     "comparison": "tokens"
   },
   {
-    "file": "재귀/2630 색종이 만들기.java",
+    "file": "재귀/Boj_2630.java",
     "input": "2\n1 0\n0 1\n",
     "expected": "2\n2\n",
     "comparison": "tokens"
   },
   {
-    "file": "재귀/4779 칸토어 집합.java",
+    "file": "재귀/Boj_4779.java",
     "input": "0\n1\n2\n",
     "expected": "-\n- -\n- -   - -\n",
     "comparison": "lines"
   },
   {
-    "file": "정렬/1026 보물.java",
+    "file": "정렬/Boj_1026.java",
     "input": "5\n1 1 1 6 0\n2 7 8 3 1\n",
     "expected": "18\n",
     "comparison": "tokens"
   },
   {
-    "file": "정렬/10814 나이순 정렬.java",
+    "file": "정렬/Boj_10814.java",
     "input": "3\n21 Junkyu\n21 Dohyun\n20 Sunyoung\n",
     "expected": "20 Sunyoung\n21 Junkyu\n21 Dohyun\n",
     "comparison": "tokens"
   },
   {
-    "file": "정렬/11651 좌표 정렬하기 2.java",
+    "file": "정렬/Boj_11651.java",
     "input": "5\n0 4\n1 2\n1 -1\n2 2\n3 3\n",
     "expected": "1 -1\n1 2\n2 2\n3 3\n0 4\n",
     "comparison": "tokens"
   },
   {
-    "file": "정렬/1181 단어 정렬.java",
+    "file": "정렬/Boj_1181.java",
     "input": "6\nbut\ni\nwont\nhesitate\ni\nbut\n",
     "expected": "i\nbut\nwont\nhesitate\n",
     "comparison": "tokens"
   },
   {
-    "file": "정렬/1461 도서관.java",
+    "file": "정렬/Boj_1461.java",
     "input": "7 2\n-37 2 -6 -39 -29 11 -28\n",
     "expected": "131\n",
     "comparison": "tokens"
   },
   {
-    "file": "정렬/17140 이차원 배열과 연산.java",
+    "file": "정렬/Boj_17140.java",
     "input": "1 2 2\n1 2 1\n2 1 3\n3 3 3\n",
     "expected": "0\n",
     "comparison": "tokens"
   },
   {
-    "file": "정렬/18870 좌표 압축.java",
+    "file": "정렬/Boj_18870.java",
     "input": "5\n2 4 -10 4 -9\n",
     "expected": "2 3 0 3 1 ",
     "comparison": "tokens"
   },
   {
-    "file": "정렬/20920 영단어 암기는 괴로워.java",
+    "file": "정렬/Boj_20920.java",
     "input": "7 4\napple\nant\nsand\napple\nappend\nsand\nsand\n",
     "expected": "sand\napple\nappend\n",
     "comparison": "tokens"
   },
   {
-    "file": "정렬/2217 로프.java",
+    "file": "정렬/Boj_2217.java",
     "input": "3\n10\n15\n20\n",
     "expected": "30\n",
     "comparison": "tokens"
   },
   {
-    "file": "정렬/2309 일곱 난쟁이.java",
+    "file": "정렬/Boj_2309.java",
     "input": "20\n7\n23\n19\n10\n15\n25\n8\n13\n",
     "expected": "7\n8\n10\n13\n19\n20\n23\n",
     "comparison": "tokens"
   },
   {
-    "file": "정렬/24060 알고리즘 수업 - 병합 정렬1.java",
+    "file": "정렬/Boj_24060.java",
     "input": "5 7\n4 5 1 3 2\n",
     "expected": "3\n",
     "comparison": "tokens"
   },
   {
-    "file": "집합과 맵/10815 숫자카드.java",
+    "file": "집합과 맵/Boj_10815.java",
     "input": "5\n6 3 2 10 -10\n8\n10 9 -5 2 3 4 5 -10\n",
     "expected": "1 0 0 1 1 0 0 1 ",
     "comparison": "tokens"
   },
   {
-    "file": "집합과 맵/11478 서로 다른 부분 문자열의 개수.java",
+    "file": "집합과 맵/Boj_11478.java",
     "input": "ababc\n",
     "expected": "12\n",
     "comparison": "tokens"
   },
   {
-    "file": "집합과 맵/11723 집합.java",
+    "file": "집합과 맵/Boj_11723.java",
     "input": "10\nadd 1\ncheck 1\ncheck 2\ntoggle 1\ncheck 1\nall\ncheck 20\nremove 20\nempty\ncheck 1\n",
     "expected": "1\n0\n0\n1\n0\n",
     "comparison": "tokens"
   },
   {
-    "file": "집합과 맵/1269 대칭 차집합.java",
+    "file": "집합과 맵/Boj_1269.java",
     "input": "3 5\n1 2 4\n2 3 4 5 6\n",
     "expected": "4\n",
     "comparison": "tokens"
   },
   {
-    "file": "집합과 맵/14425 문자열 집합.java",
+    "file": "집합과 맵/Boj_14425.java",
     "input": "3 3\na\nab\nabc\nab\nb\nabc\n",
     "expected": "2\n",
     "comparison": "tokens"
   },
   {
-    "file": "집합과 맵/1620 나는야 포켓몬 마스터 이다솜.java",
+    "file": "집합과 맵/Boj_1620.java",
     "input": "3 3\nA\nB\nC\n1\nC\n2\n",
     "expected": "A\n3\nB\n",
     "comparison": "tokens"
   },
   {
-    "file": "집합과 맵/17219 비밀번호 찾기.java",
+    "file": "집합과 맵/Boj_17219.java",
     "input": "2 2\na.com foo\nb.com bar\nb.com\na.com\n",
     "expected": "bar\nfoo\n",
     "comparison": "tokens"
   },
   {
-    "file": "집합과 맵/1794 듣보잡.java",
+    "file": "집합과 맵/Boj_1764.java",
     "input": "3 4\noh\nkim\nlee\npark\nlee\nkim\njung\n",
     "expected": "2\nkim\nlee\n",
     "comparison": "tokens"
   },
   {
-    "file": "집합과 맵/25192 인사성 밝은 곰곰이.java",
+    "file": "집합과 맵/Boj_25192.java",
     "input": "6\nENTER\na\na\nb\nENTER\na\n",
     "expected": "3\n",
     "comparison": "tokens"
   },
   {
-    "file": "집합과 맵/26069 붙임성 좋은 총총이.java",
+    "file": "집합과 맵/Boj_26069.java",
     "input": "4\na b\na ChongChong\nb c\na b\n",
     "expected": "3\n",
     "comparison": "tokens"
   },
   {
-    "file": "집합과 맵/7785 회사에 있는 사람.java",
+    "file": "집합과 맵/Boj_7785.java",
     "input": "4\nB enter\nA enter\nB leave\nC enter\n",
     "expected": "C\nA\n",
     "comparison": "tokens"
   },
   {
-    "file": "집합과 맵/9375 패션왕 신해빈.java",
+    "file": "집합과 맵/Boj_9375.java",
     "input": "1\n3\nhat head\nshirt body\ncap head\n",
     "expected": "5\n",
     "comparison": "tokens"
   },
   {
-    "file": "집합과 맵/Union_find/1717 집합의 표현.java",
+    "file": "집합과 맵/Union_find/Boj_1717.java",
     "input": "7 6\n0 1 3\n1 1 7\n0 7 6\n0 3 7\n1 1 6\n1 2 2\n",
     "expected": "NO\nYES\nYES\n",
     "comparison": "tokens"
   },
   {
-    "file": "집합과 맵/Union_find/1976 여행 가자.java",
+    "file": "집합과 맵/Union_find/Boj_1976.java",
     "input": "3\n3\n0 1 0\n1 0 1\n0 1 0\n1 2 3\n",
     "expected": "YES",
     "comparison": "tokens"
   },
   {
-    "file": "집합과 맵/Union_find/20040 사이클 게임.java",
+    "file": "집합과 맵/Union_find/Boj_20040.java",
     "input": "6 5\n0 1\n1 2\n1 3\n0 3\n4 5\n",
     "expected": "4\n",
     "comparison": "tokens"
   },
   {
-    "file": "투포인터/1027 고층 건물.java",
+    "file": "투포인터/Boj_1027.java",
     "input": "5\n1 2 3 4 5\n",
     "expected": "2",
     "comparison": "tokens"
   },
   {
-    "file": "투포인터/20922 겹치는 건 싫어.java",
+    "file": "투포인터/Boj_20922.java",
     "input": "9 2\n3 2 5 5 6 4 4 5 7\n",
     "expected": "7\n",
     "comparison": "tokens"
   },
   {
-    "file": "투포인터/21921 블로그.java",
+    "file": "투포인터/Boj_21921.java",
     "input": "5 2\n1 4 2 5 1\n",
     "expected": "7\n1\n",
     "comparison": "tokens"
   },
   {
-    "file": "투포인터/30804 과일 탕후루.java",
+    "file": "투포인터/Boj_30804.java",
     "input": "5\n5 1 1 2 1\n",
     "expected": "4\n",
     "comparison": "tokens"
@@ -1268,425 +1268,425 @@
   {
     "file": "투포인터/trie.java",
     "input": "",
-    "expected": "",
+    "expected": "true\nfalse\ntrue\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/BFS/2667 단지번호붙이기.java",
+    "file": "그래프/BFS/Boj_2667.java",
     "input": "3\n110\n010\n001\n",
     "expected": "2\n1\n3",
     "comparison": "tokens"
   },
   {
-    "file": "이분탐색/1253 좋다.java",
+    "file": "이분탐색/Boj_1253.java",
     "input": "7\n-1 2 5 -7 8 0 0\n",
     "expected": "0",
     "comparison": "tokens"
   },
   {
-    "file": "이분탐색/2110 공유기 설치.java",
+    "file": "이분탐색/Boj_2110.java",
     "input": "7 2\n3\n4\n5\n9\n10\n13\n20\n",
     "expected": "17",
     "comparison": "tokens"
   },
   {
-    "file": "투포인터/1027 고층 건물.java",
+    "file": "투포인터/Boj_1027.java",
     "input": "7\n26886584 305143422 151619736 722976355 376209756 989024762 796246375\n",
     "expected": "4",
     "comparison": "tokens"
   },
   {
-    "file": "이분탐색/1253 좋다.java",
+    "file": "이분탐색/Boj_1253.java",
     "input": "6\n5 2 -6 -7 7 2\n",
     "expected": "1",
     "comparison": "tokens"
   },
   {
-    "file": "이분탐색/2110 공유기 설치.java",
+    "file": "이분탐색/Boj_2110.java",
     "input": "6 5\n5\n7\n9\n12\n15\n19\n",
     "expected": "3",
     "comparison": "tokens"
   },
   {
-    "file": "투포인터/1027 고층 건물.java",
+    "file": "투포인터/Boj_1027.java",
     "input": "6\n596351350 651602059 699074815 951998581 165540612 681389435\n",
     "expected": "5",
     "comparison": "tokens"
   },
   {
-    "file": "이분탐색/1253 좋다.java",
+    "file": "이분탐색/Boj_1253.java",
     "input": "4\n-8 6 -6 -3\n",
     "expected": "0",
     "comparison": "tokens"
   },
   {
-    "file": "이분탐색/2110 공유기 설치.java",
+    "file": "이분탐색/Boj_2110.java",
     "input": "4 2\n8\n15\n18\n23\n",
     "expected": "15",
     "comparison": "tokens"
   },
   {
-    "file": "투포인터/1027 고층 건물.java",
+    "file": "투포인터/Boj_1027.java",
     "input": "4\n778836694 138980598 612884208 755345718\n",
     "expected": "3",
     "comparison": "tokens"
   },
   {
-    "file": "이분탐색/1253 좋다.java",
+    "file": "이분탐색/Boj_1253.java",
     "input": "3\n-5 7 -1\n",
     "expected": "0",
     "comparison": "tokens"
   },
   {
-    "file": "이분탐색/2110 공유기 설치.java",
+    "file": "이분탐색/Boj_2110.java",
     "input": "3 3\n2\n12\n15\n",
     "expected": "3",
     "comparison": "tokens"
   },
   {
-    "file": "투포인터/1027 고층 건물.java",
+    "file": "투포인터/Boj_1027.java",
     "input": "3\n632339977 51038967 970540048\n",
     "expected": "2",
     "comparison": "tokens"
   },
   {
-    "file": "이분탐색/1253 좋다.java",
+    "file": "이분탐색/Boj_1253.java",
     "input": "4\n-1 -6 -6 5\n",
     "expected": "1",
     "comparison": "tokens"
   },
   {
-    "file": "이분탐색/2110 공유기 설치.java",
+    "file": "이분탐색/Boj_2110.java",
     "input": "4 4\n2\n11\n21\n23\n",
     "expected": "2",
     "comparison": "tokens"
   },
   {
-    "file": "투포인터/1027 고층 건물.java",
+    "file": "투포인터/Boj_1027.java",
     "input": "4\n698538923 111755323 224405254 466012509\n",
     "expected": "3",
     "comparison": "tokens"
   },
   {
-    "file": "이분탐색/1253 좋다.java",
+    "file": "이분탐색/Boj_1253.java",
     "input": "7\n0 -1 2 -5 0 0 8\n",
     "expected": "3",
     "comparison": "tokens"
   },
   {
-    "file": "이분탐색/2110 공유기 설치.java",
+    "file": "이분탐색/Boj_2110.java",
     "input": "7 7\n1\n6\n8\n11\n16\n17\n24\n",
     "expected": "1",
     "comparison": "tokens"
   },
   {
-    "file": "투포인터/1027 고층 건물.java",
+    "file": "투포인터/Boj_1027.java",
     "input": "7\n888447167 153970141 693493903 674893782 87558854 42609586 782304165\n",
     "expected": "5",
     "comparison": "tokens"
   },
   {
-    "file": "이분탐색/1253 좋다.java",
+    "file": "이분탐색/Boj_1253.java",
     "input": "8\n3 7 6 -4 2 -8 -7 4\n",
     "expected": "5",
     "comparison": "tokens"
   },
   {
-    "file": "이분탐색/2110 공유기 설치.java",
+    "file": "이분탐색/Boj_2110.java",
     "input": "8 7\n2\n4\n9\n10\n11\n13\n22\n23\n",
     "expected": "1",
     "comparison": "tokens"
   },
   {
-    "file": "투포인터/1027 고층 건물.java",
+    "file": "투포인터/Boj_1027.java",
     "input": "8\n206715827 406475761 663787344 201133802 696373529 72048681 212794510 89860858\n",
     "expected": "5",
     "comparison": "tokens"
   },
   {
-    "file": "이분탐색/1253 좋다.java",
+    "file": "이분탐색/Boj_1253.java",
     "input": "5\n1 5 -3 1 3\n",
     "expected": "0",
     "comparison": "tokens"
   },
   {
-    "file": "이분탐색/2110 공유기 설치.java",
+    "file": "이분탐색/Boj_2110.java",
     "input": "5 4\n7\n9\n15\n20\n23\n",
     "expected": "3",
     "comparison": "tokens"
   },
   {
-    "file": "투포인터/1027 고층 건물.java",
+    "file": "투포인터/Boj_1027.java",
     "input": "5\n934574506 285162768 126207684 196962581 264970221\n",
     "expected": "4",
     "comparison": "tokens"
   },
   {
-    "file": "이분탐색/1253 좋다.java",
+    "file": "이분탐색/Boj_1253.java",
     "input": "5\n-7 8 2 1 -4\n",
     "expected": "1",
     "comparison": "tokens"
   },
   {
-    "file": "이분탐색/2110 공유기 설치.java",
+    "file": "이분탐색/Boj_2110.java",
     "input": "5 2\n4\n5\n8\n10\n14\n",
     "expected": "10",
     "comparison": "tokens"
   },
   {
-    "file": "투포인터/1027 고층 건물.java",
+    "file": "투포인터/Boj_1027.java",
     "input": "5\n51723731 425302522 38390572 49836497 581905366\n",
     "expected": "4",
     "comparison": "tokens"
   },
   {
-    "file": "이분탐색/1253 좋다.java",
+    "file": "이분탐색/Boj_1253.java",
     "input": "5\n1 -1 -5 -1 -4\n",
     "expected": "2",
     "comparison": "tokens"
   },
   {
-    "file": "이분탐색/2110 공유기 설치.java",
+    "file": "이분탐색/Boj_2110.java",
     "input": "5 5\n2\n3\n4\n5\n20\n",
     "expected": "1",
     "comparison": "tokens"
   },
   {
-    "file": "투포인터/1027 고층 건물.java",
+    "file": "투포인터/Boj_1027.java",
     "input": "5\n588209688 238859403 908535008 427462613 501404141\n",
     "expected": "4",
     "comparison": "tokens"
   },
   {
-    "file": "이분탐색/1253 좋다.java",
+    "file": "이분탐색/Boj_1253.java",
     "input": "8\n1 -2 -2 8 0 -7 -8 -7\n",
     "expected": "6",
     "comparison": "tokens"
   },
   {
-    "file": "이분탐색/2110 공유기 설치.java",
+    "file": "이분탐색/Boj_2110.java",
     "input": "8 4\n2\n4\n5\n7\n8\n18\n20\n23\n",
     "expected": "5",
     "comparison": "tokens"
   },
   {
-    "file": "투포인터/1027 고층 건물.java",
+    "file": "투포인터/Boj_1027.java",
     "input": "8\n563334349 881028429 257873498 312852786 248630358 48195432 518067812 662243903\n",
     "expected": "7",
     "comparison": "tokens"
   },
   {
-    "file": "이분탐색/1253 좋다.java",
+    "file": "이분탐색/Boj_1253.java",
     "input": "6\n6 3 3 -1 -3 5\n",
     "expected": "4",
     "comparison": "tokens"
   },
   {
-    "file": "이분탐색/2110 공유기 설치.java",
+    "file": "이분탐색/Boj_2110.java",
     "input": "6 5\n5\n10\n13\n18\n19\n21\n",
     "expected": "3",
     "comparison": "tokens"
   },
   {
-    "file": "투포인터/1027 고층 건물.java",
+    "file": "투포인터/Boj_1027.java",
     "input": "6\n902159478 375813854 13550684 75119144 144527672 9941932\n",
     "expected": "5",
     "comparison": "tokens"
   },
   {
-    "file": "이분탐색/1253 좋다.java",
+    "file": "이분탐색/Boj_1253.java",
     "input": "9\n-2 -7 0 -7 -8 -7 1 -6 8\n",
     "expected": "7",
     "comparison": "tokens"
   },
   {
-    "file": "이분탐색/2110 공유기 설치.java",
+    "file": "이분탐색/Boj_2110.java",
     "input": "9 9\n1\n4\n8\n9\n11\n12\n15\n21\n24\n",
     "expected": "1",
     "comparison": "tokens"
   },
   {
-    "file": "투포인터/1027 고층 건물.java",
+    "file": "투포인터/Boj_1027.java",
     "input": "9\n922580086 171681416 419814687 515687402 694658235 308728785 114074725 714834678 311831462\n",
     "expected": "6",
     "comparison": "tokens"
   },
   {
-    "file": "이분탐색/1253 좋다.java",
+    "file": "이분탐색/Boj_1253.java",
     "input": "7\n-5 -1 -5 -2 -7 -3 1\n",
     "expected": "6",
     "comparison": "tokens"
   },
   {
-    "file": "이분탐색/2110 공유기 설치.java",
+    "file": "이분탐색/Boj_2110.java",
     "input": "7 6\n0\n1\n5\n14\n16\n18\n20\n",
     "expected": "2",
     "comparison": "tokens"
   },
   {
-    "file": "투포인터/1027 고층 건물.java",
+    "file": "투포인터/Boj_1027.java",
     "input": "7\n481971893 456774345 746873150 473675147 402113563 860294519 667756040\n",
     "expected": "5",
     "comparison": "tokens"
   },
   {
-    "file": "이분탐색/1253 좋다.java",
+    "file": "이분탐색/Boj_1253.java",
     "input": "8\n-6 -6 5 -1 -3 -8 0 3\n",
     "expected": "5",
     "comparison": "tokens"
   },
   {
-    "file": "이분탐색/2110 공유기 설치.java",
+    "file": "이분탐색/Boj_2110.java",
     "input": "8 5\n0\n1\n3\n13\n20\n21\n22\n24\n",
     "expected": "3",
     "comparison": "tokens"
   },
   {
-    "file": "투포인터/1027 고층 건물.java",
+    "file": "투포인터/Boj_1027.java",
     "input": "8\n104182336 830488209 309000119 730564392 427784137 210096660 21104049 237733981\n",
     "expected": "6",
     "comparison": "tokens"
   },
   {
-    "file": "수학/10830 행렬 제곱.java",
+    "file": "수학/Boj_10830.java",
     "input": "2 2\n559 829\n383 312\n",
     "expected": "988 59\n593 851\n",
     "comparison": "tokens"
   },
   {
-    "file": "다이나믹 프로그래밍/9251 LCS.java",
+    "file": "다이나믹 프로그래밍/Boj_9251.java",
     "input": "DCDDAABA\nDBBBAAAA\n",
     "expected": "4",
     "comparison": "tokens"
   },
   {
-    "file": "수학/10830 행렬 제곱.java",
+    "file": "수학/Boj_10830.java",
     "input": "1 2\n870\n",
     "expected": "900\n",
     "comparison": "tokens"
   },
   {
-    "file": "다이나믹 프로그래밍/9251 LCS.java",
+    "file": "다이나믹 프로그래밍/Boj_9251.java",
     "input": "BABBADBA\nCDCCBACD\n",
     "expected": "3",
     "comparison": "tokens"
   },
   {
-    "file": "수학/10830 행렬 제곱.java",
+    "file": "수학/Boj_10830.java",
     "input": "2 7\n72 927\n904 110\n",
     "expected": "280 744\n88 16\n",
     "comparison": "tokens"
   },
   {
-    "file": "다이나믹 프로그래밍/9251 LCS.java",
+    "file": "다이나믹 프로그래밍/Boj_9251.java",
     "input": "DBBACBBC\nDAABCAAA\n",
     "expected": "4",
     "comparison": "tokens"
   },
   {
-    "file": "수학/10830 행렬 제곱.java",
+    "file": "수학/Boj_10830.java",
     "input": "2 4\n739 732\n164 561\n",
     "expected": "561 800\n600 361\n",
     "comparison": "tokens"
   },
   {
-    "file": "다이나믹 프로그래밍/9251 LCS.java",
+    "file": "다이나믹 프로그래밍/Boj_9251.java",
     "input": "CDAADCDD\nBCACDDBA\n",
     "expected": "5",
     "comparison": "tokens"
   },
   {
-    "file": "수학/10830 행렬 제곱.java",
+    "file": "수학/Boj_10830.java",
     "input": "2 4\n156 648\n361 138\n",
     "expected": "304 832\n624 392\n",
     "comparison": "tokens"
   },
   {
-    "file": "다이나믹 프로그래밍/9251 LCS.java",
+    "file": "다이나믹 프로그래밍/Boj_9251.java",
     "input": "CBBCABAC\nACBDDCCD\n",
     "expected": "4",
     "comparison": "tokens"
   },
   {
-    "file": "수학/10830 행렬 제곱.java",
+    "file": "수학/Boj_10830.java",
     "input": "2 3\n190 436\n556 735\n",
     "expected": "840 476\n396 935\n",
     "comparison": "tokens"
   },
   {
-    "file": "다이나믹 프로그래밍/9251 LCS.java",
+    "file": "다이나믹 프로그래밍/Boj_9251.java",
     "input": "DACBBBAB\nDDAABCBC\n",
     "expected": "4",
     "comparison": "tokens"
   },
   {
-    "file": "수학/10830 행렬 제곱.java",
+    "file": "수학/Boj_10830.java",
     "input": "1 1\n143\n",
     "expected": "143\n",
     "comparison": "tokens"
   },
   {
-    "file": "다이나믹 프로그래밍/9251 LCS.java",
+    "file": "다이나믹 프로그래밍/Boj_9251.java",
     "input": "DDCADBCD\nCBACADAC\n",
     "expected": "4",
     "comparison": "tokens"
   },
   {
-    "file": "수학/10830 행렬 제곱.java",
+    "file": "수학/Boj_10830.java",
     "input": "2 7\n292 459\n345 169\n",
     "expected": "148 267\n985 449\n",
     "comparison": "tokens"
   },
   {
-    "file": "다이나믹 프로그래밍/9251 LCS.java",
+    "file": "다이나믹 프로그래밍/Boj_9251.java",
     "input": "ABBABABB\nAACABDCC\n",
     "expected": "4",
     "comparison": "tokens"
   },
   {
-    "file": "구현/14890 경사로.java",
+    "file": "구현/Boj_14890.java",
     "input": "5 5\n4 4 3 3 1\n2 3 1 3 2\n3 4 2 2 3\n2 2 1 3 1\n3 3 1 1 2\n",
     "expected": "0\n",
     "comparison": "tokens"
   },
   {
-    "file": "구현/20055 컨베이어 벨트 위의 로봇.java",
+    "file": "구현/Boj_20055.java",
     "input": "5 7\n7 3 3 4 3 10 7 1 1 2\n",
     "expected": "17\n",
     "comparison": "tokens"
   },
   {
-    "file": "구현/20056 마법사 상어와 파이어볼.java",
+    "file": "구현/Boj_20056.java",
     "input": "5 1 4\n4 3 2 4 6\n",
     "expected": "2\n",
     "comparison": "tokens"
   },
   {
-    "file": "구현/14891 톱니바퀴.java",
+    "file": "구현/Boj_14891.java",
     "input": "01111100\n01001011\n00100101\n11100100\n10\n3 -1\n3 1\n2 1\n1 1\n4 -1\n3 -1\n2 1\n2 -1\n4 1\n1 -1\n",
     "expected": "3\n",
     "comparison": "tokens"
   },
   {
-    "file": "정렬/17140 이차원 배열과 연산.java",
+    "file": "정렬/Boj_17140.java",
     "input": "2 3 2\n5 5 1\n2 4 3\n4 2 2\n",
     "expected": "-1\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/BFS/16234 인구 이동.java",
+    "file": "그래프/BFS/Boj_16234.java",
     "input": "5 10 30\n20 36 83 7 29\n4 28 10 51 56\n93 4 76 70 77\n82 49 74 47 32\n49 67 42 26 76\n",
     "expected": "4\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/BFS/16236 아기 상어.java",
+    "file": "그래프/BFS/Boj_16236.java",
     "input": "5\n3 1 9 2 2\n3 1 2 2 0\n3 1 1 0 3\n2 3 3 2 3\n2 3 1 3 1\n",
     "expected": "26\n",
     "comparison": "tokens"
   },
   {
-    "file": "구현/17144 미세먼지 안녕.java",
+    "file": "구현/Boj_17144.java",
     "input": "6 5 3\n34 98 2 38 20\n71 58 28 31 0\n-1 93 70 88 71\n-1 57 2 49 78\n80 78 84 89 22\n45 71 65 14 92\n",
     "expected": "1166\n",
     "comparison": "tokens"
@@ -1704,61 +1704,61 @@
     "comparison": "tokens"
   },
   {
-    "file": "구현/21608 상어 초등학교.java",
+    "file": "구현/Boj_21608.java",
     "input": "3\n8 3 6 5 4\n7 2 1 4 5\n5 9 4 8 2\n1 2 8 5 4\n3 6 4 9 1\n2 9 5 3 7\n6 8 2 7 5\n4 9 8 1 3\n9 5 2 3 1\n",
     "expected": "144\n",
     "comparison": "tokens"
   },
   {
-    "file": "구현/14499 주사위 굴리기.java",
+    "file": "구현/Boj_14499.java",
     "input": "4 5 1 2 20\n2 1 4 2 1\n3 2 4 3 4\n2 5 1 1 1\n3 1 1 1 1\n4 1 4 2 2 2 4 4 3 2 4 3 3 1 1 3 1 2 1 2\n",
     "expected": "0\n0\n0\n0\n1\n1\n0\n1\n0\n3\n1\n3\n2\n2\n2\n2\n2\n",
     "comparison": "tokens"
   },
   {
-    "file": "구현/14890 경사로.java",
+    "file": "구현/Boj_14890.java",
     "input": "4 3\n1 1 2 4\n2 2 3 3\n2 3 2 2\n1 1 4 2\n",
     "expected": "0\n",
     "comparison": "tokens"
   },
   {
-    "file": "구현/20055 컨베이어 벨트 위의 로봇.java",
+    "file": "구현/Boj_20055.java",
     "input": "4 2\n4 9 3 3 2 5 8 10\n",
     "expected": "13\n",
     "comparison": "tokens"
   },
   {
-    "file": "구현/20056 마법사 상어와 파이어볼.java",
+    "file": "구현/Boj_20056.java",
     "input": "4 14 1\n3 1 3 1 2\n2 2 1 4 2\n2 4 3 6 4\n1 1 1 3 1\n3 3 9 3 5\n1 2 5 2 2\n3 2 8 7 2\n3 4 6 6 1\n4 1 10 6 0\n2 1 8 5 5\n2 3 10 4 5\n4 3 6 3 0\n4 2 6 2 6\n1 4 9 3 7\n",
     "expected": "71\n",
     "comparison": "tokens"
   },
   {
-    "file": "구현/14891 톱니바퀴.java",
+    "file": "구현/Boj_14891.java",
     "input": "11011101\n10101100\n01100100\n10101111\n10\n3 -1\n1 -1\n2 1\n1 1\n1 -1\n4 1\n1 1\n4 1\n1 -1\n3 1\n",
     "expected": "10\n",
     "comparison": "tokens"
   },
   {
-    "file": "정렬/17140 이차원 배열과 연산.java",
+    "file": "정렬/Boj_17140.java",
     "input": "2 4 3\n1 5 4\n2 2 2\n4 5 2\n",
     "expected": "52\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/BFS/16234 인구 이동.java",
+    "file": "그래프/BFS/Boj_16234.java",
     "input": "4 10 30\n48 93 66 91\n41 9 3 37\n58 2 51 29\n85 99 81 27\n",
     "expected": "5\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/BFS/16236 아기 상어.java",
+    "file": "그래프/BFS/Boj_16236.java",
     "input": "4\n1 1 1 2\n0 1 3 0\n1 3 2 3\n0 0 2 9\n",
     "expected": "17\n",
     "comparison": "tokens"
   },
   {
-    "file": "구현/17144 미세먼지 안녕.java",
+    "file": "구현/Boj_17144.java",
     "input": "6 5 2\n30 80 44 36 18\n38 95 22 55 7\n-1 96 25 66 98\n-1 49 63 62 12\n77 13 31 88 4\n17 31 63 51 82\n",
     "expected": "1167\n",
     "comparison": "tokens"
@@ -1776,61 +1776,61 @@
     "comparison": "tokens"
   },
   {
-    "file": "구현/21608 상어 초등학교.java",
+    "file": "구현/Boj_21608.java",
     "input": "3\n7 5 4 1 8\n6 5 4 9 1\n4 2 5 1 7\n5 2 9 3 7\n9 8 7 1 6\n3 1 5 4 9\n1 6 4 2 8\n2 6 1 7 9\n8 6 2 5 9\n",
     "expected": "153\n",
     "comparison": "tokens"
   },
   {
-    "file": "구현/14499 주사위 굴리기.java",
+    "file": "구현/Boj_14499.java",
     "input": "4 5 1 2 20\n2 0 2 1 4\n3 4 5 1 4\n4 2 5 2 5\n5 1 1 1 3\n4 4 3 3 3 2 1 3 4 1 1 4 2 2 3 4 2 4 2 2\n",
     "expected": "0\n0\n0\n1\n5\n0\n5\n1\n0\n5\n2\n0\n5\n5\n5\n2\n5\n5\n",
     "comparison": "tokens"
   },
   {
-    "file": "구현/14890 경사로.java",
+    "file": "구현/Boj_14890.java",
     "input": "5 3\n1 2 1 2 3\n2 4 1 2 4\n4 3 1 2 1\n2 2 3 1 1\n1 2 4 2 2\n",
     "expected": "0\n",
     "comparison": "tokens"
   },
   {
-    "file": "구현/20055 컨베이어 벨트 위의 로봇.java",
+    "file": "구현/Boj_20055.java",
     "input": "5 1\n3 5 4 2 10 8 2 4 7 10\n",
     "expected": "6\n",
     "comparison": "tokens"
   },
   {
-    "file": "구현/20056 마법사 상어와 파이어볼.java",
+    "file": "구현/Boj_20056.java",
     "input": "5 8 4\n5 1 2 9 4\n3 4 6 7 6\n1 2 5 9 4\n4 5 2 6 4\n3 3 9 10 0\n1 1 2 7 6\n4 2 6 4 7\n2 2 8 9 3\n",
     "expected": "28\n",
     "comparison": "tokens"
   },
   {
-    "file": "구현/14891 톱니바퀴.java",
+    "file": "구현/Boj_14891.java",
     "input": "10111001\n11011000\n11101101\n00000110\n10\n1 -1\n4 1\n1 -1\n1 -1\n2 -1\n4 -1\n3 -1\n3 -1\n3 1\n1 -1\n",
     "expected": "5\n",
     "comparison": "tokens"
   },
   {
-    "file": "정렬/17140 이차원 배열과 연산.java",
+    "file": "정렬/Boj_17140.java",
     "input": "2 4 1\n1 4 1\n3 5 3\n5 2 3\n",
     "expected": "2\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/BFS/16234 인구 이동.java",
+    "file": "그래프/BFS/Boj_16234.java",
     "input": "5 10 30\n69 44 66 48 67\n94 44 96 3 16\n68 21 40 4 36\n65 47 80 90 46\n30 81 10 32 34\n",
     "expected": "6\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/BFS/16236 아기 상어.java",
+    "file": "그래프/BFS/Boj_16236.java",
     "input": "5\n1 1 2 1 2\n3 0 0 1 0\n1 9 0 2 0\n3 2 2 2 3\n1 2 2 2 3\n",
     "expected": "28\n",
     "comparison": "tokens"
   },
   {
-    "file": "구현/17144 미세먼지 안녕.java",
+    "file": "구현/Boj_17144.java",
     "input": "6 5 1\n90 45 74 73 25\n73 100 5 86 97\n-1 7 14 92 73\n-1 66 17 53 98\n84 64 6 29 48\n56 82 39 99 25\n",
     "expected": "1462\n",
     "comparison": "tokens"
@@ -1848,61 +1848,61 @@
     "comparison": "tokens"
   },
   {
-    "file": "구현/21608 상어 초등학교.java",
+    "file": "구현/Boj_21608.java",
     "input": "3\n7 5 6 9 1\n1 6 3 4 8\n6 1 7 9 2\n9 2 4 5 8\n5 6 3 1 8\n2 6 3 8 1\n4 1 9 2 8\n8 4 9 7 6\n3 5 6 4 2\n",
     "expected": "243\n",
     "comparison": "tokens"
   },
   {
-    "file": "구현/14499 주사위 굴리기.java",
+    "file": "구현/Boj_14499.java",
     "input": "4 5 1 2 20\n3 0 5 3 1\n5 3 1 1 0\n3 3 4 1 1\n5 2 1 2 4\n3 4 1 1 1 4 2 3 1 4 2 1 2 3 3 3 1 4 3 1\n",
     "expected": "0\n0\n0\n1\n5\n0\n1\n5\n0\n1\n0\n1\n5\n0\n0\n5\n0\n",
     "comparison": "tokens"
   },
   {
-    "file": "구현/14890 경사로.java",
+    "file": "구현/Boj_14890.java",
     "input": "5 2\n1 4 1 2 2\n2 4 2 1 4\n4 1 4 2 4\n3 3 3 1 4\n4 1 3 1 3\n",
     "expected": "0\n",
     "comparison": "tokens"
   },
   {
-    "file": "구현/20055 컨베이어 벨트 위의 로봇.java",
+    "file": "구현/Boj_20055.java",
     "input": "5 1\n3 2 6 3 2 7 6 10 8 6\n",
     "expected": "8\n",
     "comparison": "tokens"
   },
   {
-    "file": "구현/20056 마법사 상어와 파이어볼.java",
+    "file": "구현/Boj_20056.java",
     "input": "5 11 5\n3 5 3 2 5\n2 5 8 1 3\n1 5 2 5 4\n5 1 9 4 2\n1 1 4 3 6\n5 4 2 2 3\n4 5 5 9 6\n2 4 7 7 4\n5 2 4 6 2\n3 1 6 3 4\n3 2 5 8 2\n",
     "expected": "10\n",
     "comparison": "tokens"
   },
   {
-    "file": "구현/14891 톱니바퀴.java",
+    "file": "구현/Boj_14891.java",
     "input": "01011110\n00100111\n00000111\n11011011\n10\n2 -1\n3 -1\n1 1\n1 -1\n4 -1\n2 1\n2 1\n2 -1\n4 1\n1 1\n",
     "expected": "10\n",
     "comparison": "tokens"
   },
   {
-    "file": "정렬/17140 이차원 배열과 연산.java",
+    "file": "정렬/Boj_17140.java",
     "input": "2 2 2\n2 2 1\n1 3 4\n4 1 4\n",
     "expected": "3\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/BFS/16234 인구 이동.java",
+    "file": "그래프/BFS/Boj_16234.java",
     "input": "5 10 30\n84 47 31 77 5\n73 61 22 38 14\n27 43 78 16 49\n72 33 74 42 43\n85 83 7 61 49\n",
     "expected": "7\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/BFS/16236 아기 상어.java",
+    "file": "그래프/BFS/Boj_16236.java",
     "input": "5\n1 9 1 3 0\n2 3 3 0 2\n2 1 3 3 0\n0 1 3 3 3\n0 1 2 0 3\n",
     "expected": "24\n",
     "comparison": "tokens"
   },
   {
-    "file": "구현/17144 미세먼지 안녕.java",
+    "file": "구현/Boj_17144.java",
     "input": "6 5 2\n100 9 93 67 93\n74 38 7 84 67\n-1 17 47 34 36\n-1 6 89 27 14\n86 65 24 65 6\n64 0 14 57 18\n",
     "expected": "1044\n",
     "comparison": "tokens"
@@ -1920,61 +1920,61 @@
     "comparison": "tokens"
   },
   {
-    "file": "구현/21608 상어 초등학교.java",
+    "file": "구현/Boj_21608.java",
     "input": "3\n6 1 2 5 3\n7 6 2 5 3\n8 5 7 2 6\n9 7 5 2 6\n3 8 6 7 2\n4 7 8 3 9\n5 2 9 6 3\n2 7 6 5 9\n1 8 2 4 6\n",
     "expected": "63\n",
     "comparison": "tokens"
   },
   {
-    "file": "구현/14499 주사위 굴리기.java",
+    "file": "구현/Boj_14499.java",
     "input": "4 5 1 2 20\n5 1 3 5 3\n4 5 2 4 1\n5 1 1 1 3\n3 1 4 4 5\n1 2 3 1 2 3 2 2 3 1 4 3 4 1 3 4 2 3 3 1\n",
     "expected": "0\n0\n0\n0\n0\n5\n3\n5\n0\n5\n0\n5\n5\n5\n0\n5\n5\n",
     "comparison": "tokens"
   },
   {
-    "file": "구현/14890 경사로.java",
+    "file": "구현/Boj_14890.java",
     "input": "3 1\n3 3 4\n2 3 3\n3 4 1\n",
     "expected": "3\n",
     "comparison": "tokens"
   },
   {
-    "file": "구현/20055 컨베이어 벨트 위의 로봇.java",
+    "file": "구현/Boj_20055.java",
     "input": "3 5\n2 6 6 5 4 10\n",
     "expected": "29\n",
     "comparison": "tokens"
   },
   {
-    "file": "구현/20056 마법사 상어와 파이어볼.java",
+    "file": "구현/Boj_20056.java",
     "input": "3 7 4\n3 1 1 1 3\n2 1 7 9 3\n3 2 9 1 6\n1 2 4 4 7\n1 1 7 6 5\n1 3 3 1 6\n3 3 8 6 7\n",
     "expected": "26\n",
     "comparison": "tokens"
   },
   {
-    "file": "구현/14891 톱니바퀴.java",
+    "file": "구현/Boj_14891.java",
     "input": "00110101\n01011111\n10010110\n11011111\n10\n1 1\n3 1\n2 1\n3 1\n2 -1\n4 1\n4 1\n4 -1\n1 1\n2 1\n",
     "expected": "13\n",
     "comparison": "tokens"
   },
   {
-    "file": "정렬/17140 이차원 배열과 연산.java",
+    "file": "정렬/Boj_17140.java",
     "input": "3 4 5\n2 5 3\n3 5 4\n1 3 3\n",
     "expected": "58\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/BFS/16234 인구 이동.java",
+    "file": "그래프/BFS/Boj_16234.java",
     "input": "3 10 30\n54 8 12\n28 43 93\n55 59 97\n",
     "expected": "1\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/BFS/16236 아기 상어.java",
+    "file": "그래프/BFS/Boj_16236.java",
     "input": "3\n2 2 9\n1 2 0\n2 2 1\n",
     "expected": "10\n",
     "comparison": "tokens"
   },
   {
-    "file": "구현/17144 미세먼지 안녕.java",
+    "file": "구현/Boj_17144.java",
     "input": "6 5 4\n74 10 18 52 12\n65 71 78 82 49\n-1 7 13 24 59\n-1 95 56 40 61\n37 10 57 87 51\n37 81 36 39 61\n",
     "expected": "988\n",
     "comparison": "tokens"
@@ -1992,61 +1992,61 @@
     "comparison": "tokens"
   },
   {
-    "file": "구현/21608 상어 초등학교.java",
+    "file": "구현/Boj_21608.java",
     "input": "3\n4 1 6 9 3\n1 2 9 3 6\n5 1 6 9 2\n8 3 1 7 2\n3 6 8 4 5\n9 2 5 1 7\n6 9 2 1 8\n7 2 6 1 5\n2 9 1 5 7\n",
     "expected": "26\n",
     "comparison": "tokens"
   },
   {
-    "file": "구현/14499 주사위 굴리기.java",
+    "file": "구현/Boj_14499.java",
     "input": "4 5 1 2 20\n2 2 0 4 3\n5 4 5 5 5\n0 5 5 5 0\n4 1 1 4 0\n1 2 4 3 3 1 1 2 2 1 4 3 2 3 4 3 4 3 3 3\n",
     "expected": "0\n0\n0\n0\n5\n0\n0\n0\n3\n0\n0\n0\n3\n0\n3\n0\n3\n",
     "comparison": "tokens"
   },
   {
-    "file": "구현/14890 경사로.java",
+    "file": "구현/Boj_14890.java",
     "input": "3 3\n2 4 3\n2 1 3\n1 3 3\n",
     "expected": "1\n",
     "comparison": "tokens"
   },
   {
-    "file": "구현/20055 컨베이어 벨트 위의 로봇.java",
+    "file": "구현/Boj_20055.java",
     "input": "3 5\n3 9 2 10 4 7\n",
     "expected": "47\n",
     "comparison": "tokens"
   },
   {
-    "file": "구현/20056 마법사 상어와 파이어볼.java",
+    "file": "구현/Boj_20056.java",
     "input": "3 6 2\n2 1 8 4 0\n3 2 2 2 2\n1 2 10 10 3\n3 3 5 9 4\n2 2 10 9 7\n1 1 3 6 5\n",
     "expected": "26\n",
     "comparison": "tokens"
   },
   {
-    "file": "구현/14891 톱니바퀴.java",
+    "file": "구현/Boj_14891.java",
     "input": "01100010\n00000010\n01000100\n01010110\n10\n2 -1\n3 -1\n4 1\n3 1\n2 -1\n4 1\n4 1\n4 1\n3 1\n4 1\n",
     "expected": "12\n",
     "comparison": "tokens"
   },
   {
-    "file": "정렬/17140 이차원 배열과 연산.java",
+    "file": "정렬/Boj_17140.java",
     "input": "1 2 5\n2 1 5\n3 1 3\n5 1 2\n",
     "expected": "-1\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/BFS/16234 인구 이동.java",
+    "file": "그래프/BFS/Boj_16234.java",
     "input": "3 10 30\n64 69 28\n5 55 8\n32 17 93\n",
     "expected": "1\n",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/BFS/16236 아기 상어.java",
+    "file": "그래프/BFS/Boj_16236.java",
     "input": "3\n3 9 0\n0 3 2\n3 2 0\n",
     "expected": "0\n",
     "comparison": "tokens"
   },
   {
-    "file": "구현/17144 미세먼지 안녕.java",
+    "file": "구현/Boj_17144.java",
     "input": "6 5 1\n90 78 79 64 59\n19 92 59 79 59\n-1 46 75 99 12\n-1 5 77 94 40\n85 47 58 5 51\n6 7 62 88 23\n",
     "expected": "1448\n",
     "comparison": "tokens"
@@ -2064,273 +2064,279 @@
     "comparison": "tokens"
   },
   {
-    "file": "구현/21608 상어 초등학교.java",
+    "file": "구현/Boj_21608.java",
     "input": "3\n6 7 3 2 1\n8 3 5 2 6\n5 3 8 6 2\n4 9 1 7 2\n1 2 6 9 4\n7 2 4 5 6\n3 5 8 9 2\n9 3 7 2 5\n2 5 1 7 6\n",
     "expected": "117\n",
     "comparison": "tokens"
   },
   {
-    "file": "구현/14499 주사위 굴리기.java",
+    "file": "구현/Boj_14499.java",
     "input": "4 5 1 2 20\n4 2 2 0 5\n1 5 1 5 1\n2 3 3 2 5\n0 1 2 1 1\n2 1 3 1 2 4 4 2 4 2 1 4 1 1 1 3 4 3 3 1\n",
     "expected": "0\n0\n0\n5\n0\n0\n2\n0\n1\n3\n1\n2\n1\n2\n0\n2\n0\n1\n",
     "comparison": "tokens"
   },
   {
-    "file": "수학/11005 진법 변환 2.java",
+    "file": "수학/Boj_11005.java",
     "input": "0 2\n",
     "expected": "0",
     "comparison": "tokens"
   },
   {
-    "file": "이분탐색/1072 게임.java",
+    "file": "이분탐색/Boj_1072.java",
     "input": "100 99\n",
     "expected": "-1",
     "comparison": "tokens"
   },
   {
-    "file": "이분탐색/1072 게임.java",
+    "file": "이분탐색/Boj_1072.java",
     "input": "1000000000 0\n",
     "expected": "10101011",
     "comparison": "tokens"
   },
   {
-    "file": "이분탐색/1253 좋다.java",
+    "file": "이분탐색/Boj_1253.java",
     "input": "3\n0 0 0\n",
     "expected": "3",
     "comparison": "tokens"
   },
   {
-    "file": "이분탐색/2467 용액.java",
+    "file": "이분탐색/Boj_2467.java",
     "input": "2\n-1000000000 -999999999\n",
     "expected": "-1000000000 -999999999",
     "comparison": "tokens"
   },
   {
-    "file": "수학/10830 행렬 제곱.java",
+    "file": "수학/Boj_10830.java",
     "input": "1 1\n1000\n",
     "expected": "0",
     "comparison": "tokens"
   },
   {
-    "file": "집합과 맵/Union_find/1976 여행 가자.java",
+    "file": "집합과 맵/Union_find/Boj_1976.java",
     "input": "3\n2\n0 1 0\n1 0 0\n0 0 0\n1 3\n",
     "expected": "NO",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/1043 거짓말.java",
+    "file": "그래프/Boj_1043.java",
     "input": "4 2\n0\n2 1 2\n2 3 4\n",
     "expected": "2",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/1043 거짓말.java",
+    "file": "그래프/Boj_1043.java",
     "input": "4 2\n1 1\n2 3 4\n2 1 3\n",
     "expected": "0",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/BFS/12851 숨바꼭질 2.java",
+    "file": "그래프/BFS/Boj_12851.java",
     "input": "1 2\n",
     "expected": "1\n2",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/BFS/12851 숨바꼭질 2.java",
+    "file": "그래프/BFS/Boj_12851.java",
     "input": "0 0\n",
     "expected": "0\n1",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/BFS/12851 숨바꼭질 2.java",
+    "file": "그래프/BFS/Boj_12851.java",
     "input": "10 0\n",
     "expected": "10\n1",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/BFS/2206 벽 부수고 이동하기.java",
+    "file": "그래프/BFS/Boj_2206.java",
     "input": "1 1\n0\n",
     "expected": "1",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/BFS/2206 벽 부수고 이동하기.java",
+    "file": "그래프/BFS/Boj_2206.java",
     "input": "2 2\n01\n10\n",
     "expected": "3",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/BFS/2206 벽 부수고 이동하기.java",
+    "file": "그래프/BFS/Boj_2206.java",
     "input": "3 3\n011\n111\n110\n",
     "expected": "-1",
     "comparison": "tokens"
   },
   {
-    "file": "다이나믹 프로그래밍/11727 2xn 타일링2.java",
+    "file": "다이나믹 프로그래밍/Boj_11727.java",
     "input": "2\n",
     "expected": "3",
     "comparison": "tokens"
   },
   {
-    "file": "다이나믹 프로그래밍/9465 스티커.java",
+    "file": "다이나믹 프로그래밍/Boj_9465.java",
     "input": "1\n1\n0\n0\n",
     "expected": "0",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/DFS/1967 트리의 지름.java",
+    "file": "그래프/DFS/Boj_1967.java",
     "input": "1\n",
     "expected": "0",
     "comparison": "tokens"
   },
   {
-    "file": "백트래킹/16987 계란으로 계란치기.java",
+    "file": "백트래킹/Boj_16987.java",
     "input": "1\n1 1\n",
     "expected": "0",
     "comparison": "tokens"
   },
   {
-    "file": "백트래킹/16987 계란으로 계란치기.java",
+    "file": "백트래킹/Boj_16987.java",
     "input": "2\n1 1\n1 1\n",
     "expected": "2",
     "comparison": "tokens"
   },
   {
-    "file": "백트래킹/9663 N-Queen.java",
+    "file": "백트래킹/Boj_9663.java",
     "input": "1\n",
     "expected": "1",
     "comparison": "tokens"
   },
   {
-    "file": "백트래킹/9663 N-Queen.java",
+    "file": "백트래킹/Boj_9663.java",
     "input": "2\n",
     "expected": "0",
     "comparison": "tokens"
   },
   {
-    "file": "백트래킹/9663 N-Queen.java",
+    "file": "백트래킹/Boj_9663.java",
     "input": "3\n",
     "expected": "0",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/프로이드-워셜/1956 운동.java",
+    "file": "그래프/프로이드-워셜/Boj_1956.java",
     "input": "1 1\n1 1 7\n",
     "expected": "7",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/프로이드-워셜/1956 운동.java",
+    "file": "그래프/프로이드-워셜/Boj_1956.java",
     "input": "2 1\n1 2 5\n",
     "expected": "-1",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/DFS/4803 트리.java",
+    "file": "그래프/DFS/Boj_4803.java",
     "input": "2 2\n1 2\n1 2\n0 0\n",
     "expected": "Case 1: No trees.",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/밸만-포드/11657 타임머신.java",
+    "file": "그래프/밸만-포드/Boj_11657.java",
     "input": "3 3\n1 2 1\n2 3 -2\n3 2 1\n",
     "expected": "-1",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/다이젝스트라/1504 특정한 최단 경로.java",
+    "file": "그래프/다이젝스트라/Boj_1504.java",
     "input": "4 1\n1 2 1\n2 3\n",
     "expected": "-1",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/BFS/7576 토마토.java",
+    "file": "그래프/BFS/Boj_7576.java",
     "input": "2 1\n-1 -1\n",
     "expected": "0",
     "comparison": "tokens"
   },
   {
-    "file": "부르트 포스/17626 Four Squares.java",
+    "file": "부르트 포스/Boj_17626.java",
     "input": "1\n",
     "expected": "1",
     "comparison": "tokens"
   },
   {
-    "file": "부르트 포스/17626 Four Squares.java",
+    "file": "부르트 포스/Boj_17626.java",
     "input": "7\n",
     "expected": "4",
     "comparison": "tokens"
   },
   {
-    "file": "부르트 포스/17626 Four Squares.java",
+    "file": "부르트 포스/Boj_17626.java",
     "input": "12\n",
     "expected": "3",
     "comparison": "tokens"
   },
   {
-    "file": "부르트 포스/17626 Four Squares.java",
+    "file": "부르트 포스/Boj_17626.java",
     "input": "13\n",
     "expected": "2",
     "comparison": "tokens"
   },
   {
-    "file": "다이나믹 프로그래밍/2156 포도주 시식.java",
+    "file": "다이나믹 프로그래밍/Boj_2156.java",
     "input": "1\n7\n",
     "expected": "7",
     "comparison": "tokens"
   },
   {
-    "file": "다이나믹 프로그래밍/2579 계단 오르기.java",
+    "file": "다이나믹 프로그래밍/Boj_2579.java",
     "input": "1\n10\n",
     "expected": "10",
     "comparison": "tokens"
   },
   {
-    "file": "투포인터/21921 블로그.java",
+    "file": "투포인터/Boj_21921.java",
     "input": "3 2\n0 0 0\n",
     "expected": "SAD",
     "comparison": "tokens"
   },
   {
-    "file": "다이나믹 프로그래밍/30805 사전 순 최대 공통 부분 수열.java",
+    "file": "다이나믹 프로그래밍/Boj_30805.java",
     "input": "2\n1 2\n2\n3 4\n",
     "expected": "0",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/BFS/5427 불.java",
+    "file": "그래프/BFS/Boj_5427.java",
     "input": "1\n1 1\n@\n",
     "expected": "1",
     "comparison": "tokens"
   },
   {
-    "file": "그래프/BFS/17836 공주님을 구해라.java",
+    "file": "그래프/BFS/Boj_17836.java",
     "input": "2 2 2\n0 2\n1 1\n",
     "expected": "2",
     "comparison": "tokens"
   },
   {
-    "file": "자료구조/덱, 큐/5430 AC.java",
+    "file": "자료구조/덱, 큐/Boj_5430.java",
     "input": "1\nRR\n0\n[]\n",
     "expected": "[]",
     "comparison": "tokens"
   },
   {
-    "file": "구현/20056 마법사 상어와 파이어볼.java",
+    "file": "구현/Boj_20056.java",
     "input": "3 2 1\n1 1 1 1 2\n1 3 1 1 6\n",
     "expected": "0",
     "comparison": "tokens"
   },
   {
-    "file": "투포인터/1027 고층 건물.java",
+    "file": "투포인터/Boj_1027.java",
     "input": "1\n1000000000\n",
     "expected": "0",
     "comparison": "tokens"
   },
   {
-    "file": "수학/1629 곱셈.java",
+    "file": "수학/Boj_1629.java",
     "input": "2147483647 2147483647 2147483647\n",
     "expected": "0",
     "comparison": "tokens"
+  },
+  {
+    "file": "구현/Boj_4673.java",
+    "input": "",
+    "expected": "1\n3\n5\n7\n9\n20\n31\n42\n53\n64\n75\n86\n97\n108\n110\n121\n132\n143\n154\n165\n176\n187\n198\n209\n211\n222\n233\n244\n255\n266\n277\n288\n299\n310\n312\n323\n334\n345\n356\n367\n378\n389\n400\n411\n413\n424\n435\n446\n457\n468\n479\n490\n501\n512\n514\n525\n536\n547\n558\n569\n580\n591\n602\n613\n615\n626\n637\n648\n659\n670\n681\n692\n703\n714\n716\n727\n738\n749\n760\n771\n782\n793\n804\n815\n817\n828\n839\n850\n861\n872\n883\n894\n905\n916\n918\n929\n940\n951\n962\n973\n984\n995\n1006\n1021\n1032\n1043\n1054\n1065\n1076\n1087\n1098\n1109\n1111\n1122\n1133\n1144\n1155\n1166\n1177\n1188\n1199\n1210\n1212\n1223\n1234\n1245\n1256\n1267\n1278\n1289\n1300\n1311\n1313\n1324\n1335\n1346\n1357\n1368\n1379\n1390\n1401\n1412\n1414\n1425\n1436\n1447\n1458\n1469\n1480\n1491\n1502\n1513\n1515\n1526\n1537\n1548\n1559\n1570\n1581\n1592\n1603\n1614\n1616\n1627\n1638\n1649\n1660\n1671\n1682\n1693\n1704\n1715\n1717\n1728\n1739\n1750\n1761\n1772\n1783\n1794\n1805\n1816\n1818\n1829\n1840\n1851\n1862\n1873\n1884\n1895\n1906\n1917\n1919\n1930\n1941\n1952\n1963\n1974\n1985\n1996\n2007\n2022\n2033\n2044\n2055\n2066\n2077\n2088\n2099\n2110\n2112\n2123\n2134\n2145\n2156\n2167\n2178\n2189\n2200\n2211\n2213\n2224\n2235\n2246\n2257\n2268\n2279\n2290\n2301\n2312\n2314\n2325\n2336\n2347\n2358\n2369\n2380\n2391\n2402\n2413\n2415\n2426\n2437\n2448\n2459\n2470\n2481\n2492\n2503\n2514\n2516\n2527\n2538\n2549\n2560\n2571\n2582\n2593\n2604\n2615\n2617\n2628\n2639\n2650\n2661\n2672\n2683\n2694\n2705\n2716\n2718\n2729\n2740\n2751\n2762\n2773\n2784\n2795\n2806\n2817\n2819\n2830\n2841\n2852\n2863\n2874\n2885\n2896\n2907\n2918\n2920\n2931\n2942\n2953\n2964\n2975\n2986\n2997\n3008\n3023\n3034\n3045\n3056\n3067\n3078\n3089\n3100\n3111\n3113\n3124\n3135\n3146\n3157\n3168\n3179\n3190\n3201\n3212\n3214\n3225\n3236\n3247\n3258\n3269\n3280\n3291\n3302\n3313\n3315\n3326\n3337\n3348\n3359\n3370\n3381\n3392\n3403\n3414\n3416\n3427\n3438\n3449\n3460\n3471\n3482\n3493\n3504\n3515\n3517\n3528\n3539\n3550\n3561\n3572\n3583\n3594\n3605\n3616\n3618\n3629\n3640\n3651\n3662\n3673\n3684\n3695\n3706\n3717\n3719\n3730\n3741\n3752\n3763\n3774\n3785\n3796\n3807\n3818\n3820\n3831\n3842\n3853\n3864\n3875\n3886\n3897\n3908\n3919\n3921\n3932\n3943\n3954\n3965\n3976\n3987\n3998\n4009\n4024\n4035\n4046\n4057\n4068\n4079\n4090\n4101\n4112\n4114\n4125\n4136\n4147\n4158\n4169\n4180\n4191\n4202\n4213\n4215\n4226\n4237\n4248\n4259\n4270\n4281\n4292\n4303\n4314\n4316\n4327\n4338\n4349\n4360\n4371\n4382\n4393\n4404\n4415\n4417\n4428\n4439\n4450\n4461\n4472\n4483\n4494\n4505\n4516\n4518\n4529\n4540\n4551\n4562\n4573\n4584\n4595\n4606\n4617\n4619\n4630\n4641\n4652\n4663\n4674\n4685\n4696\n4707\n4718\n4720\n4731\n4742\n4753\n4764\n4775\n4786\n4797\n4808\n4819\n4821\n4832\n4843\n4854\n4865\n4876\n4887\n4898\n4909\n4920\n4922\n4933\n4944\n4955\n4966\n4977\n4988\n4999\n5010\n5025\n5036\n5047\n5058\n5069\n5080\n5091\n5102\n5113\n5115\n5126\n5137\n5148\n5159\n5170\n5181\n5192\n5203\n5214\n5216\n5227\n5238\n5249\n5260\n5271\n5282\n5293\n5304\n5315\n5317\n5328\n5339\n5350\n5361\n5372\n5383\n5394\n5405\n5416\n5418\n5429\n5440\n5451\n5462\n5473\n5484\n5495\n5506\n5517\n5519\n5530\n5541\n5552\n5563\n5574\n5585\n5596\n5607\n5618\n5620\n5631\n5642\n5653\n5664\n5675\n5686\n5697\n5708\n5719\n5721\n5732\n5743\n5754\n5765\n5776\n5787\n5798\n5809\n5820\n5822\n5833\n5844\n5855\n5866\n5877\n5888\n5899\n5910\n5921\n5923\n5934\n5945\n5956\n5967\n5978\n5989\n6000\n6011\n6026\n6037\n6048\n6059\n6070\n6081\n6092\n6103\n6114\n6116\n6127\n6138\n6149\n6160\n6171\n6182\n6193\n6204\n6215\n6217\n6228\n6239\n6250\n6261\n6272\n6283\n6294\n6305\n6316\n6318\n6329\n6340\n6351\n6362\n6373\n6384\n6395\n6406\n6417\n6419\n6430\n6441\n6452\n6463\n6474\n6485\n6496\n6507\n6518\n6520\n6531\n6542\n6553\n6564\n6575\n6586\n6597\n6608\n6619\n6621\n6632\n6643\n6654\n6665\n6676\n6687\n6698\n6709\n6720\n6722\n6733\n6744\n6755\n6766\n6777\n6788\n6799\n6810\n6821\n6823\n6834\n6845\n6856\n6867\n6878\n6889\n6900\n6911\n6922\n6924\n6935\n6946\n6957\n6968\n6979\n6990\n7001\n7012\n7027\n7038\n7049\n7060\n7071\n7082\n7093\n7104\n7115\n7117\n7128\n7139\n7150\n7161\n7172\n7183\n7194\n7205\n7216\n7218\n7229\n7240\n7251\n7262\n7273\n7284\n7295\n7306\n7317\n7319\n7330\n7341\n7352\n7363\n7374\n7385\n7396\n7407\n7418\n7420\n7431\n7442\n7453\n7464\n7475\n7486\n7497\n7508\n7519\n7521\n7532\n7543\n7554\n7565\n7576\n7587\n7598\n7609\n7620\n7622\n7633\n7644\n7655\n7666\n7677\n7688\n7699\n7710\n7721\n7723\n7734\n7745\n7756\n7767\n7778\n7789\n7800\n7811\n7822\n7824\n7835\n7846\n7857\n7868\n7879\n7890\n7901\n7912\n7923\n7925\n7936\n7947\n7958\n7969\n7980\n7991\n8002\n8013\n8028\n8039\n8050\n8061\n8072\n8083\n8094\n8105\n8116\n8118\n8129\n8140\n8151\n8162\n8173\n8184\n8195\n8206\n8217\n8219\n8230\n8241\n8252\n8263\n8274\n8285\n8296\n8307\n8318\n8320\n8331\n8342\n8353\n8364\n8375\n8386\n8397\n8408\n8419\n8421\n8432\n8443\n8454\n8465\n8476\n8487\n8498\n8509\n8520\n8522\n8533\n8544\n8555\n8566\n8577\n8588\n8599\n8610\n8621\n8623\n8634\n8645\n8656\n8667\n8678\n8689\n8700\n8711\n8722\n8724\n8735\n8746\n8757\n8768\n8779\n8790\n8801\n8812\n8823\n8825\n8836\n8847\n8858\n8869\n8880\n8891\n8902\n8913\n8924\n8926\n8937\n8948\n8959\n8970\n8981\n8992\n9003\n9014\n9029\n9040\n9051\n9062\n9073\n9084\n9095\n9106\n9117\n9119\n9130\n9141\n9152\n9163\n9174\n9185\n9196\n9207\n9218\n9220\n9231\n9242\n9253\n9264\n9275\n9286\n9297\n9308\n9319\n9321\n9332\n9343\n9354\n9365\n9376\n9387\n9398\n9409\n9420\n9422\n9433\n9444\n9455\n9466\n9477\n9488\n9499\n9510\n9521\n9523\n9534\n9545\n9556\n9567\n9578\n9589\n9600\n9611\n9622\n9624\n9635\n9646\n9657\n9668\n9679\n9690\n9701\n9712\n9723\n9725\n9736\n9747\n9758\n9769\n9780\n9791\n9802\n9813\n9824\n9826\n9837\n9848\n9859\n9870\n9881\n9892\n9903\n9914\n9925\n9927\n9938\n9949\n9960\n9971\n9982\n9993\n",
+    "comparison": "lines"
   }
 ]

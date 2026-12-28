@@ -2,8 +2,16 @@
 
 package 백준.구현;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.StringTokenizer;
 
 public class Boj_20056 {
     static final Input in = new Input();
@@ -22,7 +30,9 @@ public class Boj_20056 {
 
     static int[] ints(int n) throws IOException {
         int[] a = new int[n];
-        for (int i = 0; i < n; i++) a[i] = in.nextInt();
+        for (int i = 0; i < n; i++) {
+            a[i] = in.nextInt();
+        }
         return a;
     }
 
@@ -33,7 +43,9 @@ public class Boj_20056 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -41,15 +53,6 @@ public class Boj_20056 {
 
         int nextInt() throws IOException {
             return Integer.parseInt(next());
-        }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
         }
     }
 
@@ -81,18 +84,25 @@ public class Boj_20056 {
                 for (int[] b : group) {
                     mass += b[2];
                     speed += b[3];
-                    if (b[4] % 2 != parity) same = false;
+                    if (b[4] % 2 != parity) {
+                        same = false;
+                    }
                 }
                 mass /= 5;
                 speed /= group.size();
-                if (mass == 0) continue;
+                if (mass == 0) {
+                    continue;
+                }
                 int[] first = group.get(0);
-                for (int dir = same ? 0 : 1; dir < 8; dir += 2)
+                for (int dir = same ? 0 : 1; dir < 8; dir += 2) {
                     balls.add(new int[] {first[0], first[1], mass, speed, dir});
+                }
             }
         }
         long ans = 0;
-        for (int[] b : balls) ans += b[2];
+        for (int[] b : balls) {
+            ans += b[2];
+        }
         println(ans);
     }
 }

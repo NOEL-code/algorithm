@@ -2,8 +2,14 @@
 
 package 백준.다이나믹_프로그래밍;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.StringTokenizer;
 
 public class Boj_30805 {
     static final Input in = new Input();
@@ -22,7 +28,9 @@ public class Boj_30805 {
 
     static int[] ints(int n) throws IOException {
         int[] a = new int[n];
-        for (int i = 0; i < n; i++) a[i] = in.nextInt();
+        for (int i = 0; i < n; i++) {
+            a[i] = in.nextInt();
+        }
         return a;
     }
 
@@ -33,7 +41,9 @@ public class Boj_30805 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -41,15 +51,6 @@ public class Boj_30805 {
 
         int nextInt() throws IOException {
             return Integer.parseInt(next());
-        }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
         }
     }
 
@@ -62,21 +63,28 @@ public class Boj_30805 {
         int l = 0, r = 0;
         while (l < n && r < m) {
             int best = -1, ai = -1, bi = -1;
-            for (int i = l; i < n; i++)
-                if (a[i] > best)
-                    for (int j = r; j < m; j++)
+            for (int i = l; i < n; i++) {
+                if (a[i] > best) {
+                    for (int j = r; j < m; j++) {
                         if (a[i] == b[j]) {
                             best = a[i];
                             ai = i;
                             bi = j;
                             break;
                         }
-            if (ai < 0) break;
+                    }
+                }
+            }
+            if (ai < 0) {
+                break;
+            }
             ans.add(best);
             l = ai + 1;
             r = bi + 1;
         }
         println(ans.size());
-        for (int v : ans) out.append(v).append(' ');
+        for (int v : ans) {
+            out.append(v).append(' ');
+        }
     }
 }

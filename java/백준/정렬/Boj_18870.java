@@ -2,8 +2,15 @@
 
 package 백준.정렬;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.StringTokenizer;
 
 public class Boj_18870 {
     static final Input in = new Input();
@@ -16,13 +23,11 @@ public class Boj_18870 {
         writer.flush();
     }
 
-    static void println(Object value) {
-        out.append(value).append('\n');
-    }
-
     static int[] ints(int n) throws IOException {
         int[] a = new int[n];
-        for (int i = 0; i < n; i++) a[i] = in.nextInt();
+        for (int i = 0; i < n; i++) {
+            a[i] = in.nextInt();
+        }
         return a;
     }
 
@@ -33,7 +38,9 @@ public class Boj_18870 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -42,15 +49,6 @@ public class Boj_18870 {
         int nextInt() throws IOException {
             return Integer.parseInt(next());
         }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
-        }
     }
 
     static void solve() throws Exception {
@@ -58,7 +56,13 @@ public class Boj_18870 {
         int[] a = ints(n), b = a.clone();
         Arrays.sort(b);
         Map<Integer, Integer> rank = new HashMap<>();
-        for (int x : b) if (!rank.containsKey(x)) rank.put(x, rank.size());
-        for (int x : a) out.append(rank.get(x)).append(' ');
+        for (int x : b) {
+            if (!rank.containsKey(x)) {
+                rank.put(x, rank.size());
+            }
+        }
+        for (int x : a) {
+            out.append(rank.get(x)).append(' ');
+        }
     }
 }

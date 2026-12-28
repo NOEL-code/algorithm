@@ -2,8 +2,12 @@
 
 package 백준.백트래킹;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.StringTokenizer;
 
 public class Boj_9663 {
     static final Input in = new Input();
@@ -27,7 +31,9 @@ public class Boj_9663 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -35,15 +41,6 @@ public class Boj_9663 {
 
         int nextInt() throws IOException {
             return Integer.parseInt(next());
-        }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
         }
     }
 
@@ -53,7 +50,9 @@ public class Boj_9663 {
     }
 
     static long queens(int n, int row, int cols, int left, int right) {
-        if (row == n) return 1;
+        if (row == n) {
+            return 1;
+        }
         int available = ((1 << n) - 1) & ~(cols | left | right);
         long ans = 0;
         while (available != 0) {

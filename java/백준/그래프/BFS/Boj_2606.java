@@ -2,8 +2,12 @@
 
 package 백준.그래프.BFS;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.StringTokenizer;
 
 public class Boj_2606 {
     static final Input in = new Input();
@@ -27,7 +31,9 @@ public class Boj_2606 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -35,15 +41,6 @@ public class Boj_2606 {
 
         int nextInt() throws IOException {
             return Integer.parseInt(next());
-        }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
         }
     }
 
@@ -70,7 +67,9 @@ public class Boj_2606 {
         boolean union(int a, int b) {
             a = find(a);
             b = find(b);
-            if (a == b) return false;
+            if (a == b) {
+                return false;
+            }
             if (size[a] < size[b]) {
                 int t = a;
                 a = b;
@@ -85,9 +84,15 @@ public class Boj_2606 {
     static void solve() throws Exception {
         int n = in.nextInt(), m = in.nextInt();
         DSU d = new DSU(n + 1);
-        while (m-- > 0) d.union(in.nextInt(), in.nextInt());
+        while (m-- > 0) {
+            d.union(in.nextInt(), in.nextInt());
+        }
         int ans = 0;
-        for (int i = 2; i <= n; i++) if (d.find(i) == d.find(1)) ans++;
+        for (int i = 2; i <= n; i++) {
+            if (d.find(i) == d.find(1)) {
+                ans++;
+            }
+        }
         println(ans);
     }
 }

@@ -2,8 +2,12 @@
 
 package 백준.집합과_맵.Union_find;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.StringTokenizer;
 
 public class Boj_1976 {
     static final Input in = new Input();
@@ -27,7 +31,9 @@ public class Boj_1976 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -35,15 +41,6 @@ public class Boj_1976 {
 
         int nextInt() throws IOException {
             return Integer.parseInt(next());
-        }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
         }
     }
 
@@ -70,7 +67,9 @@ public class Boj_1976 {
         boolean union(int a, int b) {
             a = find(a);
             b = find(b);
-            if (a == b) return false;
+            if (a == b) {
+                return false;
+            }
             if (size[a] < size[b]) {
                 int t = a;
                 a = b;
@@ -85,11 +84,20 @@ public class Boj_1976 {
     static void solve() throws Exception {
         int n = in.nextInt(), m = in.nextInt();
         DSU d = new DSU(n + 1);
-        for (int i = 1; i <= n; i++)
-            for (int j = 1; j <= n; j++) if (in.nextInt() == 1) d.union(i, j);
+        for (int i = 1; i <= n; i++) {
+            for (int j = 1; j <= n; j++) {
+                if (in.nextInt() == 1) {
+                    d.union(i, j);
+                }
+            }
+        }
         int root = d.find(in.nextInt());
         boolean ok = true;
-        for (int i = 1; i < m; i++) if (d.find(in.nextInt()) != root) ok = false;
+        for (int i = 1; i < m; i++) {
+            if (d.find(in.nextInt()) != root) {
+                ok = false;
+            }
+        }
         println(ok ? "YES" : "NO");
     }
 }

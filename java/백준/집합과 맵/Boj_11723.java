@@ -2,8 +2,12 @@
 
 package 백준.집합과_맵;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.StringTokenizer;
 
 public class Boj_11723 {
     static final Input in = new Input();
@@ -27,7 +31,9 @@ public class Boj_11723 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -36,24 +42,17 @@ public class Boj_11723 {
         int nextInt() throws IOException {
             return Integer.parseInt(next());
         }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
-        }
     }
 
     static void solve() throws Exception {
         int m = in.nextInt(), mask = 0;
         while (m-- > 0) {
             String cmd = in.next();
-            if (cmd.equals("all")) mask = (1 << 21) - 2;
-            else if (cmd.equals("empty")) mask = 0;
-            else {
+            if (cmd.equals("all")) {
+                mask = (1 << 21) - 2;
+            } else if (cmd.equals("empty")) {
+                mask = 0;
+            } else {
                 int bit = 1 << in.nextInt();
                 switch (cmd) {
                     case "add":

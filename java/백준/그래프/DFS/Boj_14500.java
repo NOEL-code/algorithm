@@ -2,8 +2,12 @@
 
 package 백준.그래프.DFS;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.StringTokenizer;
 
 public class Boj_14500 {
     static final Input in = new Input();
@@ -23,13 +27,17 @@ public class Boj_14500 {
 
     static int[] ints(int n) throws IOException {
         int[] a = new int[n];
-        for (int i = 0; i < n; i++) a[i] = in.nextInt();
+        for (int i = 0; i < n; i++) {
+            a[i] = in.nextInt();
+        }
         return a;
     }
 
     static int[][] matrix(int n, int m) throws IOException {
         int[][] a = new int[n][];
-        for (int i = 0; i < n; i++) a[i] = ints(m);
+        for (int i = 0; i < n; i++) {
+            a[i] = ints(m);
+        }
         return a;
     }
 
@@ -40,7 +48,9 @@ public class Boj_14500 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -49,15 +59,6 @@ public class Boj_14500 {
         int nextInt() throws IOException {
             return Integer.parseInt(next());
         }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
-        }
     }
 
     static void solve() throws Exception {
@@ -65,12 +66,13 @@ public class Boj_14500 {
         m = in.nextInt();
         a = matrix(n, m);
         seen = new boolean[n][m];
-        for (int r = 0; r < n; r++)
+        for (int r = 0; r < n; r++) {
             for (int c = 0; c < m; c++) {
                 seen[r][c] = true;
                 tetromino(r, c, 1, a[r][c]);
                 seen[r][c] = false;
             }
+        }
         println(best);
     }
 
@@ -87,7 +89,9 @@ public class Boj_14500 {
             int nr = r + DR[k], nc = c + DC[k];
             if (nr >= 0 && nr < n && nc >= 0 && nc < m && !seen[nr][nc]) {
                 seen[nr][nc] = true;
-                if (depth == 2) tetromino(r, c, depth + 1, sum + a[nr][nc]);
+                if (depth == 2) {
+                    tetromino(r, c, depth + 1, sum + a[nr][nc]);
+                }
                 tetromino(nr, nc, depth + 1, sum + a[nr][nc]);
                 seen[nr][nc] = false;
             }

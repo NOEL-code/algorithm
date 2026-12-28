@@ -2,8 +2,12 @@
 
 package 백준.부르트_포스;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.StringTokenizer;
 
 public class Boj_18111 {
     static final Input in = new Input();
@@ -27,7 +31,9 @@ public class Boj_18111 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -36,28 +42,25 @@ public class Boj_18111 {
         int nextInt() throws IOException {
             return Integer.parseInt(next());
         }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
-        }
     }
 
     static void solve() throws Exception {
         int n = in.nextInt(), m = in.nextInt(), inventory = in.nextInt();
         int[] freq = new int[257];
-        for (int i = 0; i < n * m; i++) freq[in.nextInt()]++;
+        for (int i = 0; i < n * m; i++) {
+            freq[in.nextInt()]++;
+        }
         long best = Long.MAX_VALUE;
         int height = 0;
         for (int h = 0; h <= 256; h++) {
             long take = 0, use = 0;
-            for (int v = 0; v <= 256; v++)
-                if (v > h) take += (long) (v - h) * freq[v];
-                else use += (long) (h - v) * freq[v];
+            for (int v = 0; v <= 256; v++) {
+                if (v > h) {
+                    take += (long) (v - h) * freq[v];
+                } else {
+                    use += (long) (h - v) * freq[v];
+                }
+            }
             if (use <= take + inventory && 2 * take + use <= best) {
                 best = 2 * take + use;
                 height = h;

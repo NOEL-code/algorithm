@@ -2,8 +2,12 @@
 
 package 백준.자료구조.스택_집합;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.StringTokenizer;
 
 public class Boj_9935 {
     static final Input in = new Input();
@@ -27,23 +31,12 @@ public class Boj_9935 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
-        }
-
-        int nextInt() throws IOException {
-            return Integer.parseInt(next());
-        }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
         }
     }
 
@@ -55,12 +48,15 @@ public class Boj_9935 {
             stack[len++] = c;
             if (len >= bomb.length()) {
                 boolean match = true;
-                for (int j = 0; j < bomb.length(); j++)
+                for (int j = 0; j < bomb.length(); j++) {
                     if (stack[len - bomb.length() + j] != bomb.charAt(j)) {
                         match = false;
                         break;
                     }
-                if (match) len -= bomb.length();
+                }
+                if (match) {
+                    len -= bomb.length();
+                }
             }
         }
         println(len == 0 ? "FRULA" : new String(stack, 0, len));

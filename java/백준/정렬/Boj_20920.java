@@ -2,8 +2,17 @@
 
 package 백준.정렬;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.StringTokenizer;
 
 public class Boj_20920 {
     static final Input in = new Input();
@@ -27,7 +36,9 @@ public class Boj_20920 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -36,15 +47,6 @@ public class Boj_20920 {
         int nextInt() throws IOException {
             return Integer.parseInt(next());
         }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
-        }
     }
 
     static void solve() throws Exception {
@@ -52,14 +54,17 @@ public class Boj_20920 {
         Map<String, Integer> freq = new HashMap<>();
         while (n-- > 0) {
             String s = in.next();
-            if (s.length() >= m) freq.merge(s, 1, Integer::sum);
+            if (s.length() >= m) {
+                freq.merge(s, 1, Integer::sum);
+            }
         }
         List<String> a = new ArrayList<>(freq.keySet());
-        a.sort(
-                Comparator.<String>comparingInt(freq::get)
-                        .reversed()
-                        .thenComparing(Comparator.comparingInt(String::length).reversed())
-                        .thenComparing(Comparator.naturalOrder()));
-        for (String s : a) println(s);
+        a.sort(Comparator.<String>comparingInt(freq::get)
+                .reversed()
+                .thenComparing(Comparator.comparingInt(String::length).reversed())
+                .thenComparing(Comparator.naturalOrder()));
+        for (String s : a) {
+            println(s);
+        }
     }
 }

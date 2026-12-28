@@ -2,8 +2,14 @@
 
 package 백준.백트래킹;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.StringTokenizer;
 
 public class Boj_15683 {
     static final Input in = new Input();
@@ -23,13 +29,17 @@ public class Boj_15683 {
 
     static int[] ints(int n) throws IOException {
         int[] a = new int[n];
-        for (int i = 0; i < n; i++) a[i] = in.nextInt();
+        for (int i = 0; i < n; i++) {
+            a[i] = in.nextInt();
+        }
         return a;
     }
 
     static int[][] matrix(int n, int m) throws IOException {
         int[][] a = new int[n][];
-        for (int i = 0; i < n; i++) a[i] = ints(m);
+        for (int i = 0; i < n; i++) {
+            a[i] = ints(m);
+        }
         return a;
     }
 
@@ -40,7 +50,9 @@ public class Boj_15683 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -49,25 +61,19 @@ public class Boj_15683 {
         int nextInt() throws IOException {
             return Integer.parseInt(next());
         }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
-        }
     }
 
     static void solve() throws Exception {
         rows = in.nextInt();
         cols = in.nextInt();
         board = matrix(rows, cols);
-        for (int r = 0; r < rows; r++)
-            for (int c = 0; c < cols; c++)
-                if (board[r][c] >= 1 && board[r][c] <= 5)
+        for (int r = 0; r < rows; r++) {
+            for (int c = 0; c < cols; c++) {
+                if (board[r][c] >= 1 && board[r][c] <= 5) {
                     cameras.add(new int[] {r, c, board[r][c]});
+                }
+            }
+        }
         watch(0);
         println(best);
     }
@@ -75,19 +81,20 @@ public class Boj_15683 {
     static int rows, cols, best = Integer.MAX_VALUE;
     static int[][] board;
     static List<int[]> cameras = new ArrayList<>();
-    static final int[][][] OPTIONS = {
-        {},
-        {{0}, {1}, {2}, {3}},
-        {{0, 2}, {1, 3}},
-        {{0, 1}, {1, 2}, {2, 3}, {3, 0}},
-        {{0, 1, 2}, {1, 2, 3}, {2, 3, 0}, {3, 0, 1}},
-        {{0, 1, 2, 3}}
-    };
+    static final int[][][] OPTIONS = {{}, {{0}, {1}, {2}, {3}}, {{0, 2}, {1, 3}},
+        {{0, 1}, {1, 2}, {2, 3}, {3, 0}}, {{0, 1, 2}, {1, 2, 3}, {2, 3, 0}, {3, 0, 1}},
+        {{0, 1, 2, 3}}};
 
     static void watch(int i) {
         if (i == cameras.size()) {
             int count = 0;
-            for (int[] row : board) for (int v : row) if (v == 0) count++;
+            for (int[] row : board) {
+                for (int v : row) {
+                    if (v == 0) {
+                        count++;
+                    }
+                }
+            }
             best = Math.min(best, count);
             return;
         }
@@ -106,7 +113,9 @@ public class Boj_15683 {
                 }
             }
             watch(i + 1);
-            for (int[] p : changed) board[p[0]][p[1]] = 0;
+            for (int[] p : changed) {
+                board[p[0]][p[1]] = 0;
+            }
         }
     }
 }

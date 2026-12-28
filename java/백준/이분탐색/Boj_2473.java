@@ -2,8 +2,13 @@
 
 package 백준.이분탐색;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.Arrays;
+import java.util.StringTokenizer;
 
 public class Boj_2473 {
     static final Input in = new Input();
@@ -22,7 +27,9 @@ public class Boj_2473 {
 
     static int[] ints(int n) throws IOException {
         int[] a = new int[n];
-        for (int i = 0; i < n; i++) a[i] = in.nextInt();
+        for (int i = 0; i < n; i++) {
+            a[i] = in.nextInt();
+        }
         return a;
     }
 
@@ -33,7 +40,9 @@ public class Boj_2473 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -41,15 +50,6 @@ public class Boj_2473 {
 
         int nextInt() throws IOException {
             return Integer.parseInt(next());
-        }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
         }
     }
 
@@ -69,8 +69,11 @@ public class Boj_2473 {
                     y = a[l];
                     z = a[r];
                 }
-                if (sum < 0) l++;
-                else r--;
+                if (sum < 0) {
+                    l++;
+                } else {
+                    r--;
+                }
             }
         }
         println(x + " " + y + " " + z);

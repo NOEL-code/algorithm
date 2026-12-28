@@ -2,9 +2,13 @@
 
 package 백준.재귀;
 
-import java.io.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
 import java.math.BigInteger;
-import java.util.*;
+import java.util.StringTokenizer;
 
 public class Boj_1914 {
     static final Input in = new Input();
@@ -28,7 +32,9 @@ public class Boj_1914 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -37,25 +43,20 @@ public class Boj_1914 {
         int nextInt() throws IOException {
             return Integer.parseInt(next());
         }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
-        }
     }
 
     static void solve() throws Exception {
         int n = in.nextInt();
         println(BigInteger.ONE.shiftLeft(n).subtract(BigInteger.ONE));
-        if (n <= 20) hanoi(n, 1, 3, 2);
+        if (n <= 20) {
+            hanoi(n, 1, 3, 2);
+        }
     }
 
     static void hanoi(int n, int from, int to, int via) {
-        if (n == 0) return;
+        if (n == 0) {
+            return;
+        }
         hanoi(n - 1, from, via, to);
         println(from + " " + to);
         hanoi(n - 1, via, to, from);

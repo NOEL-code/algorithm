@@ -2,8 +2,15 @@
 
 package 백준.집합과_맵;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.StringTokenizer;
+import java.util.TreeSet;
 
 public class Boj_1764 {
     static final Input in = new Input();
@@ -27,7 +34,9 @@ public class Boj_1764 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -36,27 +45,24 @@ public class Boj_1764 {
         int nextInt() throws IOException {
             return Integer.parseInt(next());
         }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
-        }
     }
 
     static void solve() throws Exception {
         int n = in.nextInt(), m = in.nextInt();
         Set<String> a = new HashSet<>();
-        while (n-- > 0) a.add(in.next());
+        while (n-- > 0) {
+            a.add(in.next());
+        }
         TreeSet<String> ans = new TreeSet<>();
         while (m-- > 0) {
             String s = in.next();
-            if (a.contains(s)) ans.add(s);
+            if (a.contains(s)) {
+                ans.add(s);
+            }
         }
         println(ans.size());
-        for (String s : ans) println(s);
+        for (String s : ans) {
+            println(s);
+        }
     }
 }

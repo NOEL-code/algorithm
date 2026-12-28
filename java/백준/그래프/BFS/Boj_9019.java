@@ -2,8 +2,14 @@
 
 package 백준.그래프.BFS;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.ArrayDeque;
+import java.util.Arrays;
+import java.util.StringTokenizer;
 
 public class Boj_9019 {
     static final Input in = new Input();
@@ -27,7 +33,9 @@ public class Boj_9019 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -35,15 +43,6 @@ public class Boj_9019 {
 
         int nextInt() throws IOException {
             return Integer.parseInt(next());
-        }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
         }
     }
 
@@ -59,21 +58,20 @@ public class Boj_9019 {
             q.add(a);
             while (!q.isEmpty() && parent[b] == -1) {
                 int u = q.remove();
-                int[] vs = {
-                    u * 2 % 10000,
-                    (u + 9999) % 10000,
-                    u % 1000 * 10 + u / 1000,
-                    u % 10 * 1000 + u / 10
-                };
-                for (int i = 0; i < 4; i++)
+                int[] vs = {u * 2 % 10000, (u + 9999) % 10000, u % 1000 * 10 + u / 1000,
+                    u % 10 * 1000 + u / 10};
+                for (int i = 0; i < 4; i++) {
                     if (parent[vs[i]] == -1) {
                         parent[vs[i]] = u;
                         op[vs[i]] = "DSLR".charAt(i);
                         q.add(vs[i]);
                     }
+                }
             }
             StringBuilder path = new StringBuilder();
-            for (int u = b; u != a; u = parent[u]) path.append(op[u]);
+            for (int u = b; u != a; u = parent[u]) {
+                path.append(op[u]);
+            }
             println(path.reverse());
         }
     }

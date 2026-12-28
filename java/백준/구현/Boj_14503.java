@@ -2,8 +2,12 @@
 
 package 백준.구현;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.StringTokenizer;
 
 public class Boj_14503 {
     static final Input in = new Input();
@@ -23,13 +27,17 @@ public class Boj_14503 {
 
     static int[] ints(int n) throws IOException {
         int[] a = new int[n];
-        for (int i = 0; i < n; i++) a[i] = in.nextInt();
+        for (int i = 0; i < n; i++) {
+            a[i] = in.nextInt();
+        }
         return a;
     }
 
     static int[][] matrix(int n, int m) throws IOException {
         int[][] a = new int[n][];
-        for (int i = 0; i < n; i++) a[i] = ints(m);
+        for (int i = 0; i < n; i++) {
+            a[i] = ints(m);
+        }
         return a;
     }
 
@@ -40,7 +48,9 @@ public class Boj_14503 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -49,24 +59,11 @@ public class Boj_14503 {
         int nextInt() throws IOException {
             return Integer.parseInt(next());
         }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
-        }
     }
 
     static void solve() throws Exception {
-        int n = in.nextInt(),
-                m = in.nextInt(),
-                r = in.nextInt(),
-                c = in.nextInt(),
-                d = in.nextInt(),
-                count = 0;
+        int n = in.nextInt(), m = in.nextInt(), r = in.nextInt(), c = in.nextInt(),
+            d = in.nextInt(), count = 0;
         int[][] a = matrix(n, m);
         while (true) {
             if (a[r][c] == 0) {
@@ -84,9 +81,13 @@ public class Boj_14503 {
                     break;
                 }
             }
-            if (moved) continue;
+            if (moved) {
+                continue;
+            }
             int nr = r - DR[d], nc = c - DC[d];
-            if (nr < 0 || nr >= n || nc < 0 || nc >= m || a[nr][nc] == 1) break;
+            if (nr < 0 || nr >= n || nc < 0 || nc >= m || a[nr][nc] == 1) {
+                break;
+            }
             r = nr;
             c = nc;
         }

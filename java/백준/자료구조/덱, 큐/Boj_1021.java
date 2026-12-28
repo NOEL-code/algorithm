@@ -2,8 +2,13 @@
 
 package 백준.자료구조.덱_큐;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.LinkedList;
+import java.util.StringTokenizer;
 
 public class Boj_1021 {
     static final Input in = new Input();
@@ -27,7 +32,9 @@ public class Boj_1021 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -36,29 +43,26 @@ public class Boj_1021 {
         int nextInt() throws IOException {
             return Integer.parseInt(next());
         }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
-        }
     }
 
     static void solve() throws Exception {
         int n = in.nextInt(), m = in.nextInt(), ans = 0;
         LinkedList<Integer> q = new LinkedList<>();
-        for (int i = 1; i <= n; i++) q.add(i);
+        for (int i = 1; i <= n; i++) {
+            q.add(i);
+        }
         while (m-- > 0) {
             int target = in.nextInt(), pos = q.indexOf(target);
             if (pos <= q.size() / 2) {
                 ans += pos;
-                while (q.getFirst() != target) q.addLast(q.removeFirst());
+                while (q.getFirst() != target) {
+                    q.addLast(q.removeFirst());
+                }
             } else {
                 ans += q.size() - pos;
-                while (q.getFirst() != target) q.addFirst(q.removeLast());
+                while (q.getFirst() != target) {
+                    q.addFirst(q.removeLast());
+                }
             }
             q.removeFirst();
         }

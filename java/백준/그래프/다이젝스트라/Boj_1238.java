@@ -2,8 +2,17 @@
 
 package 백준.그래프.다이젝스트라;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.List;
+import java.util.PriorityQueue;
+import java.util.StringTokenizer;
 
 public class Boj_1238 {
     static final Input in = new Input();
@@ -28,7 +37,9 @@ public class Boj_1238 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -37,20 +48,13 @@ public class Boj_1238 {
         int nextInt() throws IOException {
             return Integer.parseInt(next());
         }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
-        }
     }
 
     static List<List<int[]>> graph(int n) {
         List<List<int[]>> g = new ArrayList<>();
-        for (int i = 0; i < n; i++) g.add(new ArrayList<>());
+        for (int i = 0; i < n; i++) {
+            g.add(new ArrayList<>());
+        }
         return g;
     }
 
@@ -63,12 +67,15 @@ public class Boj_1238 {
         while (!q.isEmpty()) {
             long[] cur = q.poll();
             int u = (int) cur[1];
-            if (cur[0] != d[u]) continue;
-            for (int[] e : g.get(u))
+            if (cur[0] != d[u]) {
+                continue;
+            }
+            for (int[] e : g.get(u)) {
                 if (d[e[0]] > d[u] + e[1]) {
                     d[e[0]] = d[u] + e[1];
                     q.add(new long[] {d[e[0]], e[0]});
                 }
+            }
         }
         return d;
     }
@@ -83,8 +90,11 @@ public class Boj_1238 {
         }
         long[] from = dijkstra(g, x), to = dijkstra(rev, x);
         long ans = 0;
-        for (int i = 1; i <= n; i++)
-            if (from[i] != INF && to[i] != INF) ans = Math.max(ans, from[i] + to[i]);
+        for (int i = 1; i <= n; i++) {
+            if (from[i] != INF && to[i] != INF) {
+                ans = Math.max(ans, from[i] + to[i]);
+            }
+        }
         println(ans);
     }
 }

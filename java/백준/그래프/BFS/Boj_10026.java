@@ -2,8 +2,15 @@
 
 package 백준.그래프.BFS;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.StringTokenizer;
 
 public class Boj_10026 {
     static final Input in = new Input();
@@ -28,7 +35,9 @@ public class Boj_10026 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -37,21 +46,14 @@ public class Boj_10026 {
         int nextInt() throws IOException {
             return Integer.parseInt(next());
         }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
-        }
     }
 
     static void solve() throws Exception {
         int n = in.nextInt();
         char[][] a = new char[n][];
-        for (int i = 0; i < n; i++) a[i] = in.next().toCharArray();
+        for (int i = 0; i < n; i++) {
+            a[i] = in.next().toCharArray();
+        }
         println(components(a, '*', false).size() + " " + components(a, '*', true).size());
     }
 
@@ -59,8 +61,8 @@ public class Boj_10026 {
         int n = a.length, m = a[0].length;
         boolean[][] seen = new boolean[n][m];
         List<Integer> sizes = new ArrayList<>();
-        for (int r = 0; r < n; r++)
-            for (int c = 0; c < m; c++)
+        for (int r = 0; r < n; r++) {
+            for (int c = 0; c < m; c++) {
                 if (!seen[r][c] && (target == '*' || a[r][c] == target)) {
                     int count = 0;
                     char color = a[r][c];
@@ -72,7 +74,9 @@ public class Boj_10026 {
                         count++;
                         for (int k = 0; k < 4; k++) {
                             int nr = x + DR[k], nc = y + DC[k];
-                            if (nr < 0 || nr >= n || nc < 0 || nc >= m || seen[nr][nc]) continue;
+                            if (nr < 0 || nr >= n || nc < 0 || nc >= m || seen[nr][nc]) {
+                                continue;
+                            }
                             char next = a[nr][nc];
                             if (next == color || (weak && next != 'B' && color != 'B')) {
                                 seen[nr][nc] = true;
@@ -82,6 +86,8 @@ public class Boj_10026 {
                     }
                     sizes.add(count);
                 }
+            }
+        }
         return sizes;
     }
 }

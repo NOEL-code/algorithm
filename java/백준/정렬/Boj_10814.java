@@ -2,8 +2,14 @@
 
 package 백준.정렬;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.StringTokenizer;
 
 public class Boj_10814 {
     static final Input in = new Input();
@@ -27,7 +33,9 @@ public class Boj_10814 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -35,15 +43,6 @@ public class Boj_10814 {
 
         int nextInt() throws IOException {
             return Integer.parseInt(next());
-        }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
         }
     }
 
@@ -55,6 +54,8 @@ public class Boj_10814 {
             a[i][1] = in.next();
         }
         Arrays.sort(a, Comparator.comparingInt(x -> Integer.parseInt(x[0])));
-        for (String[] x : a) println(x[0] + " " + x[1]);
+        for (String[] x : a) {
+            println(x[0] + " " + x[1]);
+        }
     }
 }

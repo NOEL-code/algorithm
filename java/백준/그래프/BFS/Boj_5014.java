@@ -2,8 +2,14 @@
 
 package 백준.그래프.BFS;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.ArrayDeque;
+import java.util.Arrays;
+import java.util.StringTokenizer;
 
 public class Boj_5014 {
     static final Input in = new Input();
@@ -27,7 +33,9 @@ public class Boj_5014 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -36,23 +44,11 @@ public class Boj_5014 {
         int nextInt() throws IOException {
             return Integer.parseInt(next());
         }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
-        }
     }
 
     static void solve() throws Exception {
-        int f = in.nextInt(),
-                s = in.nextInt(),
-                g = in.nextInt(),
-                up = in.nextInt(),
-                down = in.nextInt();
+        int f = in.nextInt(), s = in.nextInt(), g = in.nextInt(), up = in.nextInt(),
+            down = in.nextInt();
         int[] d = new int[f + 1];
         Arrays.fill(d, -1);
         ArrayDeque<Integer> q = new ArrayDeque<>();
@@ -60,11 +56,12 @@ public class Boj_5014 {
         d[s] = 0;
         while (!q.isEmpty()) {
             int u = q.remove();
-            for (int v : new int[] {u + up, u - down})
+            for (int v : new int[] {u + up, u - down}) {
                 if (v >= 1 && v <= f && d[v] < 0) {
                     d[v] = d[u] + 1;
                     q.add(v);
                 }
+            }
         }
         println(d[g] < 0 ? "use the stairs" : d[g]);
     }

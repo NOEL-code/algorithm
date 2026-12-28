@@ -2,8 +2,12 @@
 
 package 백준.구현;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.StringTokenizer;
 
 public class Boj_20055 {
     static final Input in = new Input();
@@ -22,7 +26,9 @@ public class Boj_20055 {
 
     static int[] ints(int n) throws IOException {
         int[] a = new int[n];
-        for (int i = 0; i < n; i++) a[i] = in.nextInt();
+        for (int i = 0; i < n; i++) {
+            a[i] = in.nextInt();
+        }
         return a;
     }
 
@@ -33,7 +39,9 @@ public class Boj_20055 {
         String next() throws IOException {
             while (tokens == null || !tokens.hasMoreTokens()) {
                 String line = reader.readLine();
-                if (line == null) return null;
+                if (line == null) {
+                    return null;
+                }
                 tokens = new StringTokenizer(line);
             }
             return tokens.nextToken();
@@ -41,15 +49,6 @@ public class Boj_20055 {
 
         int nextInt() throws IOException {
             return Integer.parseInt(next());
-        }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
-
-        String line() throws IOException {
-            tokens = null;
-            return reader.readLine();
         }
     }
 
@@ -63,23 +62,32 @@ public class Boj_20055 {
             int last = belt[2 * n - 1];
             System.arraycopy(belt, 0, belt, 1, 2 * n - 1);
             belt[0] = last;
-            for (int i = n - 1; i > 0; i--) robots[i] = robots[i - 1];
+            for (int i = n - 1; i > 0; i--) {
+                robots[i] = robots[i - 1];
+            }
             robots[0] = false;
             robots[n - 1] = false;
-            for (int i = n - 2; i >= 0; i--)
+            for (int i = n - 2; i >= 0; i--) {
                 if (robots[i] && !robots[i + 1] && belt[i + 1] > 0) {
                     robots[i] = false;
                     robots[i + 1] = true;
                     belt[i + 1]--;
                 }
+            }
             robots[n - 1] = false;
             if (belt[0] > 0) {
                 robots[0] = true;
                 belt[0]--;
             }
             int zero = 0;
-            for (int v : belt) if (v == 0) zero++;
-            if (zero >= k) break;
+            for (int v : belt) {
+                if (v == 0) {
+                    zero++;
+                }
+            }
+            if (zero >= k) {
+                break;
+            }
         }
         println(step);
     }
